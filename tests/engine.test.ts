@@ -358,3 +358,102 @@ describe('Romantic Waltz Musical & Playability Invariants', () => {
     }
   });
 });
+
+describe('Baroque Counterpoint & Playability Invariants', () => {
+  const CONSONANT_MOD12 = new Set([0, 3, 4, 7, 8, 9]);
+
+  function getNoteAtBeat(notes: { durationInQuarterNotes: number; isRest?: boolean; pitch?: NotePitch; tie?: string }[], beat: number) {
+    let offset = 0;
+    for (const n of notes) {
+      if (beat >= offset - 1e-5 && beat < offset + n.durationInQuarterNotes - 1e-5) {
+        return n;
+      }
+      offset += n.durationInQuarterNotes;
+    }
+    return null;
+  }
+
+  it('enforces hand separation, strong-beat consonance, and root-position final PAC across all keys & levels', () => {
+    for (const difficulty of DIFFICULTIES) {
+      for (const keyCenter of ALL_KEYS) {
+        for (const length of LENGTHS) {
+          const { piece } = generateSightReadingPiece({
+            style: 'baroque',
+            keyCenter,
+            length,
+            difficulty
+          });
+
+          for (const m of piece.measures) {
+            for (const n of m.bassNotes) {
+              if (n.isRest || !n.pitch) continue;
+              assert.ok(
+                n.pitch.midi <= 59,
+                `Baroque LH exceeded B3 (${n.pitch.midi}) in ${keyCenter} L${difficulty} bar ${m.measureNumber}`
+              );
+              if (difficulty === 1) {
+                assert.ok(
+                  n.pitch.midi >= 43,
+                  `Baroque L1 LH too low (${n.pitch.midi}) in ${keyCenter} bar ${m.measureNumber}`
+                );
+              }
+            }
+
+            for (const n of m.trebleNotes) {
+              if (n.isRest || !n.pitch) continue;
+              assert.ok(
+                n.pitch.midi >= 60,
+                `Baroque RH dipped below C4 (${n.pitch.midi}) in ${keyCenter} L${difficulty} bar ${m.measureNumber}`
+              );
+              if (difficulty === 1) {
+                assert.ok(
+                  n.pitch.midi <= 76,
+                  `Baroque L1 RH too high (${n.pitch.midi}) in ${keyCenter} bar ${m.measureNumber}`
+                );
+              }
+            }
+
+            // Strong beats (beat 1 = 0.0, beat 3 = 2.0) must be consonant unless prepared as a tied suspension
+            for (const beat of [0, 2]) {
+              const rh = getNoteAtBeat(m.trebleNotes, beat);
+              const lh = getNoteAtBeat(m.bassNotes, beat);
+              if (
+                rh &&
+                lh &&
+                !rh.isRest &&
+                !lh.isRest &&
+                rh.pitch &&
+                lh.pitch &&
+                rh.tie !== 'stop' &&
+                lh.tie !== 'stop'
+              ) {
+                const iv = Math.abs(rh.pitch.midi - lh.pitch.midi) % 12;
+                assert.ok(
+                  CONSONANT_MOD12.has(iv),
+                  `Baroque strong-beat dissonance (mod12=${iv}, RH=${rh.pitch.midi}, LH=${lh.pitch.midi}) on beat ${beat + 1} in ${keyCenter} L${difficulty} bar ${m.measureNumber}`
+                );
+              }
+            }
+          }
+
+          // Final bar must end on root-position tonic in both hands (PAC)
+          const finalBar = piece.measures[piece.measures.length - 1];
+          const finalBass = finalBar.bassNotes[finalBar.bassNotes.length - 1];
+          const finalTreble = finalBar.trebleNotes[finalBar.trebleNotes.length - 1];
+          const palette = buildKeyChordPalette(keyCenter);
+          const tonicChord = palette.I || palette.i;
+          assert.equal(
+            finalBass.pitch?.step,
+            tonicChord.rootStep,
+            `Baroque final bass not tonic root in ${keyCenter} L${difficulty}`
+          );
+          assert.equal(
+            finalTreble.pitch?.step,
+            tonicChord.rootStep,
+            `Baroque final treble not tonic in ${keyCenter} L${difficulty}`
+          );
+        }
+      }
+    }
+  });
+});

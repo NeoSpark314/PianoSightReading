@@ -188,7 +188,8 @@ export function buildKeyChordPalette(keyKey: string): Record<string, ChordDefini
       vi: buildChord(`${r(5)}m`, s[5], a[5], 'minor', 3),
       vi7: buildChord(`${r(5)}m7`, s[5], a[5], 'minor7', 3),
       VI7: buildChord(`${r(5)}7`, s[5], a[5], 'dominant7', 3),
-      'vii°': buildChord(`${r(6)}dim`, s[6], a[6], 'diminished', 3)
+      'vii°': buildChord(`${r(6)}dim`, s[6], a[6], 'diminished', 3),
+      'vii°6': buildChord(`${r(6)}dim/3`, s[6], a[6], 'diminished', 3, 1)
     };
   }
 
@@ -212,7 +213,8 @@ export function buildKeyChordPalette(keyKey: string): Record<string, ChordDefini
     Vsus4: buildChord(`${r(4)}sus4`, s[4], a[4], 'sus4', 3),
     VI: buildChord(`${r(5)}maj`, s[5], a[5], 'major', 3),
     VII: buildChord(`${r(6)}maj`, s[6], a[6], 'major', 3),
-    'vii°': buildChord(`${hr(6)}dim`, s[6], ha[6], 'diminished', 3)
+    'vii°': buildChord(`${hr(6)}dim`, s[6], ha[6], 'diminished', 3),
+    'vii°6': buildChord(`${hr(6)}dim/3`, s[6], ha[6], 'diminished', 3, 1)
   };
 }
 
@@ -444,38 +446,139 @@ function getPhraseCandidates(
   if (style === 'baroque') {
     if (!isMinor) {
       if (sectionId === 'B') {
+        if (!isHalf) {
+          return [
+            ['vi', 'ii', 'V7', 'I'],
+            ['IV', 'ii6', 'V7', 'I']
+          ];
+        }
+        if (difficulty === 1) {
+          return [
+            ['vi', 'IV', 'ii', 'V'],
+            ['IV', 'I', 'ii', 'V']
+          ];
+        }
+        if (difficulty === 3) {
+          return [
+            ['vi', 'ii6', 'V/V', 'V'],
+            ['IV', 'ii6', 'V/V', 'V'],
+            ['vi', 'iii', 'IV|ii6', 'V']
+          ];
+        }
         return [
-          ['vi', 'ii', 'V', 'I'],
-          ['IV', 'ii6', 'V', 'I']
+          ['vi', 'ii6', 'I6', 'V'],
+          ['IV', 'I6', 'ii6', 'V'],
+          ['vi', 'iii', 'IV|ii6', 'V']
         ];
       }
+
+      if (difficulty === 1) {
+        return isHalf
+          ? [
+              ['I', 'V', 'vi', 'V'],
+              ['I', 'IV', 'ii', 'V'],
+              ['I', 'vi', 'IV', 'V']
+            ]
+          : [
+              ['I', 'IV', 'V', 'I'],
+              ['I', 'ii', 'V', 'I'],
+              ['vi', 'IV', 'V', 'I']
+            ];
+      }
+
+      if (difficulty === 3) {
+        return isHalf
+          ? [
+              ['I', 'V6', 'vi|ii6', 'V'],
+              ['I', 'IV', 'V/V', 'V'],
+              ['I', 'vii°6', 'I6|ii6', 'V']
+            ]
+          : [
+              ['I', 'IV', 'ii6|V7', 'I'],
+              ['vi', 'ii6', 'I64|V7', 'I'],
+              ['I', 'IV', 'V/V|V7', 'I'],
+              ['I6', 'IV', 'ii6|V7', 'I']
+            ];
+      }
+
       return isHalf
         ? [
             ['I', 'V6', 'vi', 'V'],
-            ['I', 'IV', 'vii°', 'V']
+            ['I', 'IV', 'ii6', 'V'],
+            ['I', 'vii°6', 'I6', 'V'],
+            ['I', 'vi', 'ii6', 'V']
           ]
         : [
             ['I', 'IV', 'ii6|V7', 'I'],
             ['vi', 'ii', 'V7', 'I'],
-            ['I6', 'IV', 'V7', 'I']
+            ['I6', 'IV', 'ii6|V7', 'I'],
+            ['I', 'vi', 'ii6|V7', 'I']
           ];
     } else {
       if (sectionId === 'B') {
+        if (!isHalf) {
+          return [
+            ['III', 'VI', 'ii°6|V7', 'i'],
+            ['iv', 'i6', 'V7', 'i']
+          ];
+        }
+        if (difficulty === 1) {
+          return [
+            ['III', 'VI', 'iv', 'V'],
+            ['iv', 'i', 'VI', 'V']
+          ];
+        }
+        if (difficulty === 3) {
+          return [
+            ['III', 'VI', 'V/V', 'V'],
+            ['VI', 'iv', 'V/V', 'V'],
+            ['iv', 'i6', 'ii°6', 'V']
+          ];
+        }
         return [
           ['III', 'VI', 'ii°6', 'V'],
           ['iv', 'i6', 'ii°6', 'V']
         ];
       }
+
+      if (difficulty === 1) {
+        return isHalf
+          ? [
+              ['i', 'iv', 'i', 'V'],
+              ['i', 'VI', 'iv', 'V']
+            ]
+          : [
+              ['i', 'iv', 'V', 'i'],
+              ['i', 'VI', 'V', 'i'],
+              ['i', 'iv', 'V7', 'i']
+            ];
+      }
+
+      if (difficulty === 3) {
+        return isHalf
+          ? [
+              ['i', 'V6', 'i|iv', 'V'],
+              ['i', 'iv', 'V/V', 'V'],
+              ['i', 'vii°6', 'i6|ii°6', 'V']
+            ]
+          : [
+              ['i', 'iv', 'ii°6|V7', 'i'],
+              ['i6', 'iv', 'i64|V7', 'i'],
+              ['VI', 'ii°6', 'V/V|V7', 'i']
+            ];
+      }
+
       return isHalf
         ? [
             ['i', 'V6', 'i', 'V'],
             ['i', 'iv', 'i6', 'V'],
+            ['i', 'vii°6', 'i6', 'V'],
             ['i', 'VI', 'ii°6', 'V']
           ]
         : [
             ['i', 'iv', 'ii°6|V7', 'i'],
-            ['VI', 'ii°', 'V7', 'i'],
-            ['i6', 'iv', 'V7', 'i']
+            ['VI', 'ii°6', 'V7', 'i'],
+            ['i6', 'iv', 'ii°6|V7', 'i']
           ];
     }
   }
