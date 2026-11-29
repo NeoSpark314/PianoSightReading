@@ -104,6 +104,7 @@ function buildKeyChordPalette(keyKey: string): Record<string, ChordDefinition> {
       iii6: buildChord(`${s[2]}m/3`, s[2], a[2], 'minor', keyKey, 3, 1),
       'V/vi': buildChord(`${s[2]}7`, s[2], a[2], 'dominant7', keyKey, 3),
       IV: buildChord(`${s[3]}maj`, s[3], a[3], 'major', keyKey, 3),
+      IVmaj7: buildChord(`${s[3]}maj7`, s[3], a[3], 'major7', keyKey, 3),
       IV7: buildChord(`${s[3]}7`, s[3], a[3], 'dominant7', keyKey, 3),
       iv: buildChord(`${s[3]}m`, s[3], a[3], 'minor', keyKey, 3), // Borrowed minor iv
       V: buildChord(`${s[4]}maj`, s[4], a[4], 'major', keyKey, 3),
@@ -111,6 +112,7 @@ function buildKeyChordPalette(keyKey: string): Record<string, ChordDefinition> {
       V7: buildChord(`${s[4]}7`, s[4], a[4], 'dominant7', keyKey, 3),
       Vsus4: buildChord(`${s[4]}sus4`, s[4], a[4], 'sus4', keyKey, 3),
       vi: buildChord(`${s[5]}m`, s[5], a[5], 'minor', keyKey, 3),
+      vi7: buildChord(`${s[5]}m7`, s[5], a[5], 'minor7', keyKey, 3),
       VI7: buildChord(`${s[5]}7`, s[5], a[5], 'dominant7', keyKey, 3),
       'vii°': buildChord(`${s[6]}dim`, s[6], a[6], 'diminished', keyKey, 3)
     };
@@ -183,34 +185,117 @@ function selectPhraseTemplate(
   if (style === 'pop') {
     if (!isMinor) {
       if (sectionId === 'B') {
+        if (difficulty === 1) {
+          return isHalf
+            ? pick([
+                ['IV', 'V', 'iii', 'vi'],
+                ['ii', 'IV', 'vi', 'V'],
+                ['IV', 'I', 'ii', 'V']
+              ])
+            : pick([
+                ['IV', 'V', 'vi', 'I'],
+                ['ii', 'IV', 'V', 'I']
+              ]);
+        }
         return isHalf
           ? pick([
               ['IV', 'V', 'iii', 'vi'],
-              ['ii', 'IV', 'vi', 'V']
+              ['ii7', 'IV', 'vi', 'Vsus4|V'],
+              ['IV', 'I6', 'ii7', 'V'],
+              ['vi', 'IV', 'ii7', 'V']
             ])
-          : ['IV', 'V', 'vi', 'I'];
+          : pick([
+              ['IV', 'V', 'vi7', 'I'],
+              ['IV', 'iv', 'V', 'I']
+            ]);
       }
+
+      if (difficulty === 1) {
+        return isHalf
+          ? pick([
+              ['I', 'V', 'vi', 'IV'],
+              ['I', 'iii', 'IV', 'V'],
+              ['vi', 'IV', 'I', 'V'],
+              ['I', 'vi', 'IV', 'V']
+            ])
+          : pick([
+              ['I', 'IV', 'V', 'I'],
+              ['vi', 'IV', 'V', 'I'],
+              ['I', 'V', 'IV', 'I'],
+              ['I', 'ii', 'V', 'I']
+            ]);
+      }
+
+      if (difficulty === 2) {
+        return isHalf
+          ? pick([
+              ['I', 'V6', 'vi', 'IV'],
+              ['I', 'V', 'vi', 'IV'],
+              ['I', 'I6', 'IV', 'V'],
+              ['vi', 'IV', 'I', 'V'],
+              ['I', 'iii', 'IV', 'Vsus4|V']
+            ])
+          : pick([
+              ['I', 'V6', 'vi|IV', 'I'],
+              ['vi', 'IV', 'V', 'I'],
+              ['I', 'IV', 'Vsus4|V', 'I'],
+              ['I', 'I6', 'IV|V', 'I']
+            ]);
+      }
+
+      // Level 3: slash chords, add9/maj7 color, sus4 resolutions, borrowed minor iv plagal cadence
       return isHalf
         ? pick([
-            ['I', 'V', 'vi', 'IV'],
-            ['I', 'iii', 'IV', 'V'],
-            ['vi', 'IV', 'I', 'V']
+            ['Iadd9', 'V6', 'vi7', 'IV'],
+            ['Imaj7', 'V6', 'vi', 'IVmaj7'],
+            ['vi7', 'IV', 'I', 'Vsus4|V'],
+            ['I', 'I6', 'IV', 'V']
           ])
         : pick([
-            ['I', 'V', 'vi|IV', 'I'],
-            ['vi', 'IV', 'V', 'I'],
-            ['I', 'IV', 'V', 'I']
+            ['I', 'V6', 'IV|iv', 'I'],
+            ['vi7', 'IV', 'Vsus4|V', 'I'],
+            ['Iadd9', 'V6', 'vi|IV', 'I'],
+            ['I', 'ii7', 'Vsus4|V', 'I']
           ]);
     } else {
-      if (sectionId === 'B') return ['VI', 'VII', 'i', 'V'];
+      if (sectionId === 'B') {
+        return difficulty >= 2
+          ? pick([
+              ['VI', 'VII', 'i', 'Vsus4|V'],
+              ['iv7', 'VI', 'III', 'V']
+            ])
+          : pick([
+              ['VI', 'VII', 'i', 'V'],
+              ['iv', 'VI', 'III', 'V']
+            ]);
+      }
+
+      if (difficulty === 1) {
+        return isHalf
+          ? pick([
+              ['i', 'VI', 'III', 'VII'],
+              ['i', 'iv', 'VI', 'V'],
+              ['i', 'VII', 'VI', 'V']
+            ])
+          : pick([
+              ['i', 'VI', 'VII', 'i'],
+              ['i', 'iv', 'V', 'i'],
+              ['VI', 'iv', 'V', 'i']
+            ]);
+      }
+
       return isHalf
         ? pick([
             ['i', 'VI', 'III', 'VII'],
-            ['i', 'iv', 'VI', 'V']
+            ['i', 'VII', 'VI', 'Vsus4|V'],
+            ['i', 'i6', 'iv', 'V'],
+            ['i', 'iv7', 'VI', 'V']
           ])
         : pick([
-            ['i', 'VI', 'iv|V7', 'i'],
-            ['VI', 'VII', 'V7', 'i']
+            ['i', 'VI', 'iv|V', 'i'],
+            ['i', 'VII', 'VI|V', 'i'],
+            ['VI', 'III', 'VII', 'i'],
+            ['i', 'iv7', 'Vsus4|V', 'i']
           ]);
     }
   }
