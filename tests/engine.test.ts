@@ -457,3 +457,89 @@ describe('Baroque Counterpoint & Playability Invariants', () => {
     }
   });
 });
+
+describe('Lyrical 6/8 Barcarolle Musical & Playability Invariants', () => {
+  it('enforces hand separation, playable spans, L1 registers, and root-position final PAC across all keys & levels', () => {
+    for (const difficulty of DIFFICULTIES) {
+      for (const keyCenter of ALL_KEYS) {
+        for (const length of LENGTHS) {
+          const { piece } = generateSightReadingPiece({
+            style: 'barcarolle',
+            keyCenter,
+            length,
+            difficulty
+          });
+
+          for (const m of piece.measures) {
+            for (const n of m.bassNotes) {
+              if (n.isRest) continue;
+              const ps = n.pitches || (n.pitch ? [n.pitch] : []);
+              for (const p of ps) {
+                assert.ok(
+                  p.midi <= 59,
+                  `Barcarolle LH exceeded B3 (${p.midi}) in ${keyCenter} L${difficulty} bar ${m.measureNumber}`
+                );
+                if (difficulty === 1) {
+                  assert.ok(
+                    p.midi >= 43,
+                    `Barcarolle L1 LH too low (${p.midi}) in ${keyCenter} bar ${m.measureNumber}`
+                  );
+                }
+              }
+              if (ps.length >= 2) {
+                const span = ps[ps.length - 1].midi - ps[0].midi;
+                assert.ok(
+                  span <= 12,
+                  `Barcarolle LH chord span too wide (${span} semitones) in ${keyCenter} L${difficulty} bar ${m.measureNumber}`
+                );
+              }
+            }
+
+            for (const n of m.trebleNotes) {
+              if (n.isRest) continue;
+              const ps = n.pitches || (n.pitch ? [n.pitch] : []);
+              for (const p of ps) {
+                assert.ok(
+                  p.midi >= 60,
+                  `Barcarolle RH dipped below C4 (${p.midi}) in ${keyCenter} L${difficulty} bar ${m.measureNumber}`
+                );
+                if (difficulty === 1) {
+                  assert.ok(
+                    p.midi <= 76,
+                    `Barcarolle L1 RH too high (${p.midi}) in ${keyCenter} bar ${m.measureNumber}`
+                  );
+                }
+              }
+              if (ps.length >= 2) {
+                const span = ps[ps.length - 1].midi - ps[0].midi;
+                assert.ok(
+                  span <= 9,
+                  `Barcarolle RH dyad span too wide (${span} semitones) in ${keyCenter} L${difficulty} bar ${m.measureNumber}`
+                );
+              }
+            }
+          }
+
+          // Final bar must end on root-position tonic in LH and tonic on top in RH
+          const finalBar = piece.measures[piece.measures.length - 1];
+          const finalBass = finalBar.bassNotes[finalBar.bassNotes.length - 1];
+          const finalTreble = finalBar.trebleNotes[finalBar.trebleNotes.length - 1];
+          const bassPitches = finalBass.pitches || (finalBass.pitch ? [finalBass.pitch] : []);
+          const treblePitches = finalTreble.pitches || (finalTreble.pitch ? [finalTreble.pitch] : []);
+          const palette = buildKeyChordPalette(keyCenter);
+          const tonicChord = palette.I || palette.i;
+          assert.equal(
+            bassPitches[0].step,
+            tonicChord.rootStep,
+            `Barcarolle final bass not tonic root in ${keyCenter} L${difficulty}`
+          );
+          assert.equal(
+            treblePitches[treblePitches.length - 1].step,
+            tonicChord.rootStep,
+            `Barcarolle final soprano not tonic in ${keyCenter} L${difficulty}`
+          );
+        }
+      }
+    }
+  });
+});
