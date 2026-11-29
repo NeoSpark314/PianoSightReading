@@ -17,7 +17,8 @@ export function voiceClosePosition(
   prevVoicing: NotePitch[] | null,
   minMidi: number = 45, // A2
   maxMidi: number = 64, // E4
-  noteCount: number = 3
+  noteCount: number = 3,
+  respectBassPitch: boolean = false
 ): NotePitch[] {
   // Select core chord tones (for 7th chords with noteCount=3, keep root, 3rd, 7th or 3rd, 5th, 7th)
   let baseTones = chord.pitches;
@@ -83,10 +84,21 @@ export function voiceClosePosition(
     return fallback.sort((a, b) => a.midi - b.midi);
   }
 
-  let best = candidates[0];
+  let pool = candidates;
+  if (respectBassPitch && chord.bassPitch) {
+    const bp = chord.bassPitch;
+    const invMatches = candidates.filter(
+      c => c[0].step === bp.step && (c[0].alter || 0) === (bp.alter || 0)
+    );
+    if (invMatches.length > 0) {
+      pool = invMatches;
+    }
+  }
+
+  let best = pool[0];
   let bestScore = Infinity;
 
-  for (const cand of candidates) {
+  for (const cand of pool) {
     let score = 0;
     const candCenter = cand.reduce((acc, p) => acc + p.midi, 0) / cand.length;
 
