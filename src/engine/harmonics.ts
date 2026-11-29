@@ -9,60 +9,132 @@ import {
   ResolvedStyleType,
   TimeSignature
 } from './types';
-import { createPitch, getKeyInfo, midiToPitch, pitchToMidi } from './pitchUtils';
+import { STEP_MIDI_OFFSET, createPitch, getKeyInfo, pitchToMidi } from './pitchUtils';
 import { getExpectedMeasureQuarterBeats } from './durationUtils';
+
+const DIATONIC_STEPS: NotePitch['step'][] = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
+
+function formatRootName(step: NotePitch['step'], alter: number): string {
+  if (alter === 1) return `${step}#`;
+  if (alter === -1) return `${step}b`;
+  return step;
+}
+
+/**
+ * Computes an exact enharmonically spelled chord tone from a root letter,
+ * semitone offset, and diatonic letter offset (e.g. 3rd = +2, 5th = +4, 7th = +6).
+ */
+function buildIntervalPitch(
+  rootStep: NotePitch['step'],
+  rootMidi: number,
+  semitones: number,
+  diatonicOffset: number
+): NotePitch {
+  const targetMidi = rootMidi + semitones;
+  const rootIdx = DIATONIC_STEPS.indexOf(rootStep);
+  const step = DIATONIC_STEPS[(rootIdx + diatonicOffset) % 7];
+  const naturalPc = STEP_MIDI_OFFSET[step];
+  const targetPc = ((targetMidi % 12) + 12) % 12;
+
+  let alter = targetPc - naturalPc;
+  if (alter > 6) alter -= 12;
+  if (alter < -6) alter += 12;
+
+  const octave = Math.round((targetMidi - naturalPc - alter) / 12) - 1;
+  return createPitch(step, alter, octave);
+}
 
 function buildChord(
   name: string,
   rootStep: NotePitch['step'],
   rootAlter: number,
   quality: ChordQuality,
-  keyKey: string,
   bassOctave: number = 3,
   inversion: 0 | 1 | 2 | 3 = 0
 ): ChordDefinition {
   const rootMidi = pitchToMidi({ step: rootStep, alter: rootAlter, octave: bassOctave });
 
-  let intervals: number[];
+  // Each entry is [semitonesFromRoot, diatonicLetterOffset]
+  let chordStructure: Array<[number, number]>;
   switch (quality) {
     case 'minor':
-      intervals = [0, 3, 7];
+      chordStructure = [
+        [0, 0],
+        [3, 2],
+        [7, 4]
+      ];
       break;
     case 'diminished':
-      intervals = [0, 3, 6];
+      chordStructure = [
+        [0, 0],
+        [3, 2],
+        [6, 4]
+      ];
       break;
     case 'augmented':
-      intervals = [0, 4, 8];
+      chordStructure = [
+        [0, 0],
+        [4, 2],
+        [8, 4]
+      ];
       break;
     case 'dominant7':
-      intervals = [0, 4, 7, 10];
+      chordStructure = [
+        [0, 0],
+        [4, 2],
+        [7, 4],
+        [10, 6]
+      ];
       break;
     case 'major7':
-      intervals = [0, 4, 7, 11];
+      chordStructure = [
+        [0, 0],
+        [4, 2],
+        [7, 4],
+        [11, 6]
+      ];
       break;
     case 'minor7':
-      intervals = [0, 3, 7, 10];
+      chordStructure = [
+        [0, 0],
+        [3, 2],
+        [7, 4],
+        [10, 6]
+      ];
       break;
     case 'halfDim7':
-      intervals = [0, 3, 6, 10];
+      chordStructure = [
+        [0, 0],
+        [3, 2],
+        [6, 4],
+        [10, 6]
+      ];
       break;
     case 'sus4':
-      intervals = [0, 5, 7];
+      chordStructure = [
+        [0, 0],
+        [5, 3],
+        [7, 4]
+      ];
       break;
     case 'add9':
-      intervals = [0, 4, 7, 14];
+      chordStructure = [
+        [0, 0],
+        [4, 2],
+        [7, 4],
+        [14, 1]
+      ];
       break;
     default:
-      intervals = [0, 4, 7];
+      chordStructure = [
+        [0, 0],
+        [4, 2],
+        [7, 4]
+      ];
   }
 
-  const keyInfo = getKeyInfo(keyKey);
-  const preferFlats = quality === 'minor' || quality === 'dominant7' || quality === 'minor7'
-    ? keyInfo.fifths <= 0
-    : keyInfo.fifths < 0;
-
-  const pitches: NotePitch[] = intervals.map(semitones =>
-    midiToPitch(rootMidi + semitones, keyKey, preferFlats)
+  const pitches: NotePitch[] = chordStructure.map(([semitones, diatonicOffset]) =>
+    buildIntervalPitch(rootStep, rootMidi, semitones, diatonicOffset)
   );
 
   // Ensure root pitch preserves exact spelling
@@ -82,63 +154,65 @@ function buildChord(
   };
 }
 
-function buildKeyChordPalette(keyKey: string): Record<string, ChordDefinition> {
+export function buildKeyChordPalette(keyKey: string): Record<string, ChordDefinition> {
   const key = getKeyInfo(keyKey);
   const s = key.scaleSteps;
   const a = key.scaleAlters;
   const ha = key.harmonicAlters;
+  const r = (i: number) => formatRootName(s[i], a[i]);
+  const hr = (i: number) => formatRootName(s[i], ha[i]);
 
   if (!key.isMinor) {
     return {
-      I: buildChord(`${s[0]}maj`, s[0], a[0], 'major', keyKey, 3),
-      I6: buildChord(`${s[0]}maj/3`, s[0], a[0], 'major', keyKey, 3, 1),
-      I64: buildChord(`${s[0]}maj/5`, s[0], a[0], 'major', keyKey, 3, 2),
-      Imaj7: buildChord(`${s[0]}maj7`, s[0], a[0], 'major7', keyKey, 3),
-      I7: buildChord(`${s[0]}7`, s[0], a[0], 'dominant7', keyKey, 3),
-      Iadd9: buildChord(`${s[0]}add9`, s[0], a[0], 'add9', keyKey, 3),
-      ii: buildChord(`${s[1]}m`, s[1], a[1], 'minor', keyKey, 3),
-      ii6: buildChord(`${s[1]}m/3`, s[1], a[1], 'minor', keyKey, 3, 1),
-      ii7: buildChord(`${s[1]}m7`, s[1], a[1], 'minor7', keyKey, 3),
-      'V/V': buildChord(`${s[1]}7`, s[1], a[1], 'dominant7', keyKey, 3),
-      iii: buildChord(`${s[2]}m`, s[2], a[2], 'minor', keyKey, 3),
-      iii6: buildChord(`${s[2]}m/3`, s[2], a[2], 'minor', keyKey, 3, 1),
-      'V/vi': buildChord(`${s[2]}7`, s[2], a[2], 'dominant7', keyKey, 3),
-      IV: buildChord(`${s[3]}maj`, s[3], a[3], 'major', keyKey, 3),
-      IVmaj7: buildChord(`${s[3]}maj7`, s[3], a[3], 'major7', keyKey, 3),
-      IV7: buildChord(`${s[3]}7`, s[3], a[3], 'dominant7', keyKey, 3),
-      iv: buildChord(`${s[3]}m`, s[3], a[3], 'minor', keyKey, 3), // Borrowed minor iv
-      V: buildChord(`${s[4]}maj`, s[4], a[4], 'major', keyKey, 3),
-      V6: buildChord(`${s[4]}maj/3`, s[4], a[4], 'major', keyKey, 3, 1),
-      V7: buildChord(`${s[4]}7`, s[4], a[4], 'dominant7', keyKey, 3),
-      Vsus4: buildChord(`${s[4]}sus4`, s[4], a[4], 'sus4', keyKey, 3),
-      vi: buildChord(`${s[5]}m`, s[5], a[5], 'minor', keyKey, 3),
-      vi7: buildChord(`${s[5]}m7`, s[5], a[5], 'minor7', keyKey, 3),
-      VI7: buildChord(`${s[5]}7`, s[5], a[5], 'dominant7', keyKey, 3),
-      'vii°': buildChord(`${s[6]}dim`, s[6], a[6], 'diminished', keyKey, 3)
+      I: buildChord(`${r(0)}maj`, s[0], a[0], 'major', 3),
+      I6: buildChord(`${r(0)}maj/3`, s[0], a[0], 'major', 3, 1),
+      I64: buildChord(`${r(0)}maj/5`, s[0], a[0], 'major', 3, 2),
+      Imaj7: buildChord(`${r(0)}maj7`, s[0], a[0], 'major7', 3),
+      I7: buildChord(`${r(0)}7`, s[0], a[0], 'dominant7', 3),
+      Iadd9: buildChord(`${r(0)}add9`, s[0], a[0], 'add9', 3),
+      ii: buildChord(`${r(1)}m`, s[1], a[1], 'minor', 3),
+      ii6: buildChord(`${r(1)}m/3`, s[1], a[1], 'minor', 3, 1),
+      ii7: buildChord(`${r(1)}m7`, s[1], a[1], 'minor7', 3),
+      'V/V': buildChord(`${r(1)}7`, s[1], a[1], 'dominant7', 3),
+      iii: buildChord(`${r(2)}m`, s[2], a[2], 'minor', 3),
+      iii6: buildChord(`${r(2)}m/3`, s[2], a[2], 'minor', 3, 1),
+      'V/vi': buildChord(`${r(2)}7`, s[2], a[2], 'dominant7', 3),
+      IV: buildChord(`${r(3)}maj`, s[3], a[3], 'major', 3),
+      IVmaj7: buildChord(`${r(3)}maj7`, s[3], a[3], 'major7', 3),
+      IV7: buildChord(`${r(3)}7`, s[3], a[3], 'dominant7', 3),
+      iv: buildChord(`${r(3)}m`, s[3], a[3], 'minor', 3), // Borrowed minor iv
+      V: buildChord(`${r(4)}maj`, s[4], a[4], 'major', 3),
+      V6: buildChord(`${r(4)}maj/3`, s[4], a[4], 'major', 3, 1),
+      V7: buildChord(`${r(4)}7`, s[4], a[4], 'dominant7', 3),
+      Vsus4: buildChord(`${r(4)}sus4`, s[4], a[4], 'sus4', 3),
+      vi: buildChord(`${r(5)}m`, s[5], a[5], 'minor', 3),
+      vi7: buildChord(`${r(5)}m7`, s[5], a[5], 'minor7', 3),
+      VI7: buildChord(`${r(5)}7`, s[5], a[5], 'dominant7', 3),
+      'vii°': buildChord(`${r(6)}dim`, s[6], a[6], 'diminished', 3)
     };
   }
 
   // Minor key: Natural minor for i, III, iv, VI, VII; Harmonic minor for V, V7, vii°
   return {
-    i: buildChord(`${s[0]}m`, s[0], a[0], 'minor', keyKey, 3),
-    i6: buildChord(`${s[0]}m/3`, s[0], a[0], 'minor', keyKey, 3, 1),
-    i64: buildChord(`${s[0]}m/5`, s[0], a[0], 'minor', keyKey, 3, 2),
-    i7: buildChord(`${s[0]}m7`, s[0], a[0], 'minor7', keyKey, 3),
-    'ii°': buildChord(`${s[1]}dim`, s[1], a[1], 'diminished', keyKey, 3),
-    'ii°6': buildChord(`${s[1]}dim/3`, s[1], a[1], 'diminished', keyKey, 3, 1),
-    ii7: buildChord(`${s[1]}m7b5`, s[1], a[1], 'halfDim7', keyKey, 3),
-    'V/V': buildChord(`${s[1]}7`, s[1], a[1], 'dominant7', keyKey, 3),
-    III: buildChord(`${s[2]}maj`, s[2], a[2], 'major', keyKey, 3),
-    III6: buildChord(`${s[2]}maj/3`, s[2], a[2], 'major', keyKey, 3, 1),
-    iv: buildChord(`${s[3]}m`, s[3], a[3], 'minor', keyKey, 3),
-    iv7: buildChord(`${s[3]}m7`, s[3], a[3], 'minor7', keyKey, 3),
-    V: buildChord(`${s[4]}maj`, s[4], a[4], 'major', keyKey, 3),
-    V6: buildChord(`${s[4]}maj/3`, s[4], a[4], 'major', keyKey, 3, 1),
-    V7: buildChord(`${s[4]}7`, s[4], a[4], 'dominant7', keyKey, 3),
-    Vsus4: buildChord(`${s[4]}sus4`, s[4], a[4], 'sus4', keyKey, 3),
-    VI: buildChord(`${s[5]}maj`, s[5], a[5], 'major', keyKey, 3),
-    VII: buildChord(`${s[6]}maj`, s[6], a[6], 'major', keyKey, 3),
-    'vii°': buildChord(`${s[6]}dim`, s[6], ha[6], 'diminished', keyKey, 3)
+    i: buildChord(`${r(0)}m`, s[0], a[0], 'minor', 3),
+    i6: buildChord(`${r(0)}m/3`, s[0], a[0], 'minor', 3, 1),
+    i64: buildChord(`${r(0)}m/5`, s[0], a[0], 'minor', 3, 2),
+    i7: buildChord(`${r(0)}m7`, s[0], a[0], 'minor7', 3),
+    'ii°': buildChord(`${r(1)}dim`, s[1], a[1], 'diminished', 3),
+    'ii°6': buildChord(`${r(1)}dim/3`, s[1], a[1], 'diminished', 3, 1),
+    ii7: buildChord(`${r(1)}m7b5`, s[1], a[1], 'halfDim7', 3),
+    'V/V': buildChord(`${r(1)}7`, s[1], a[1], 'dominant7', 3),
+    III: buildChord(`${r(2)}maj`, s[2], a[2], 'major', 3),
+    III6: buildChord(`${r(2)}maj/3`, s[2], a[2], 'major', 3, 1),
+    iv: buildChord(`${r(3)}m`, s[3], a[3], 'minor', 3),
+    iv7: buildChord(`${r(3)}m7`, s[3], a[3], 'minor7', 3),
+    V: buildChord(`${r(4)}maj`, s[4], a[4], 'major', 3),
+    V6: buildChord(`${r(4)}maj/3`, s[4], a[4], 'major', 3, 1),
+    V7: buildChord(`${r(4)}7`, s[4], a[4], 'dominant7', 3),
+    Vsus4: buildChord(`${r(4)}sus4`, s[4], a[4], 'sus4', 3),
+    VI: buildChord(`${r(5)}maj`, s[5], a[5], 'major', 3),
+    VII: buildChord(`${r(6)}maj`, s[6], a[6], 'major', 3),
+    'vii°': buildChord(`${hr(6)}dim`, s[6], ha[6], 'diminished', 3)
   };
 }
 
@@ -149,36 +223,50 @@ function pick<T>(arr: T[]): T {
   return arr[Math.floor(Math.random() * arr.length)];
 }
 
-function selectPhraseTemplate(
+function getPhraseCandidates(
   style: ResolvedStyleType,
   isMinor: boolean,
   sectionId: MeasureBlueprint['sectionId'],
   cadenceType: MeasureBlueprint['cadenceType'],
   difficulty: DifficultyLevel
-): PhraseTemplate {
+): PhraseTemplate[] {
   const isHalf = cadenceType === 'half';
 
   if (style === 'blues') {
     if (!isMinor) {
       if (sectionId === 'B') {
-        return pick([
+        return [
           ['IV7', 'IV7', 'I7', 'VI7'],
           ['ii7', 'V7', 'I7', 'V7']
-        ]);
+        ];
       }
       return isHalf
-        ? pick([
+        ? [
             ['I7', 'IV7', 'I7', 'V7'],
             ['I7', 'I7', 'IV7', 'V7']
-          ])
-        : pick([
+          ]
+        : [
             ['IV7', 'IV7', 'I7|V7', 'I7'],
             ['ii7', 'V7', 'I7', 'I7'],
             ['IV7', 'ii7|V7', 'I7', 'I7']
-          ]);
+          ];
     } else {
-      if (sectionId === 'B') return ['iv7', 'iv7', 'i7', 'V7'];
-      return isHalf ? ['i7', 'iv7', 'i7', 'V7'] : ['iv7', 'ii7|V7', 'i7', 'i7'];
+      if (sectionId === 'B') {
+        return [
+          ['iv7', 'iv7', 'i7', 'V7'],
+          ['VI', 'V7', 'i7', 'V7']
+        ];
+      }
+      return isHalf
+        ? [
+            ['i7', 'iv7', 'i7', 'V7'],
+            ['i7', 'i7', 'iv7', 'V7']
+          ]
+        : [
+            ['iv7', 'ii7|V7', 'i7', 'i7'],
+            ['VI', 'V7', 'i7', 'i7'],
+            ['iv7', 'V7', 'i7', 'i7']
+          ];
     }
   }
 
@@ -187,142 +275,155 @@ function selectPhraseTemplate(
       if (sectionId === 'B') {
         if (difficulty === 1) {
           return isHalf
-            ? pick([
+            ? [
                 ['IV', 'V', 'iii', 'vi'],
                 ['ii', 'IV', 'vi', 'V'],
                 ['IV', 'I', 'ii', 'V']
-              ])
-            : pick([
+              ]
+            : [
                 ['IV', 'V', 'vi', 'I'],
                 ['ii', 'IV', 'V', 'I']
-              ]);
+              ];
         }
         return isHalf
-          ? pick([
+          ? [
               ['IV', 'V', 'iii', 'vi'],
               ['ii7', 'IV', 'vi', 'Vsus4|V'],
               ['IV', 'I6', 'ii7', 'V'],
               ['vi', 'IV', 'ii7', 'V']
-            ])
-          : pick([
+            ]
+          : [
               ['IV', 'V', 'vi7', 'I'],
               ['IV', 'iv', 'V', 'I']
-            ]);
+            ];
       }
 
       if (difficulty === 1) {
         return isHalf
-          ? pick([
+          ? [
               ['I', 'V', 'vi', 'IV'],
               ['I', 'iii', 'IV', 'V'],
               ['vi', 'IV', 'I', 'V'],
               ['I', 'vi', 'IV', 'V']
-            ])
-          : pick([
+            ]
+          : [
               ['I', 'IV', 'V', 'I'],
               ['vi', 'IV', 'V', 'I'],
               ['I', 'V', 'IV', 'I'],
               ['I', 'ii', 'V', 'I']
-            ]);
+            ];
       }
 
       if (difficulty === 2) {
         return isHalf
-          ? pick([
+          ? [
               ['I', 'V6', 'vi', 'IV'],
               ['I', 'V', 'vi', 'IV'],
               ['I', 'I6', 'IV', 'V'],
               ['vi', 'IV', 'I', 'V'],
               ['I', 'iii', 'IV', 'Vsus4|V']
-            ])
-          : pick([
+            ]
+          : [
               ['I', 'V6', 'vi|IV', 'I'],
               ['vi', 'IV', 'V', 'I'],
               ['I', 'IV', 'Vsus4|V', 'I'],
               ['I', 'I6', 'IV|V', 'I']
-            ]);
+            ];
       }
 
       // Level 3: slash chords, add9/maj7 color, sus4 resolutions, borrowed minor iv plagal cadence
       return isHalf
-        ? pick([
+        ? [
             ['Iadd9', 'V6', 'vi7', 'IV'],
             ['Imaj7', 'V6', 'vi', 'IVmaj7'],
             ['vi7', 'IV', 'I', 'Vsus4|V'],
             ['I', 'I6', 'IV', 'V']
-          ])
-        : pick([
+          ]
+        : [
             ['I', 'V6', 'IV|iv', 'I'],
             ['vi7', 'IV', 'Vsus4|V', 'I'],
             ['Iadd9', 'V6', 'vi|IV', 'I'],
             ['I', 'ii7', 'Vsus4|V', 'I']
-          ]);
+          ];
     } else {
       if (sectionId === 'B') {
         return difficulty >= 2
-          ? pick([
+          ? [
               ['VI', 'VII', 'i', 'Vsus4|V'],
               ['iv7', 'VI', 'III', 'V']
-            ])
-          : pick([
+            ]
+          : [
               ['VI', 'VII', 'i', 'V'],
               ['iv', 'VI', 'III', 'V']
-            ]);
+            ];
       }
 
       if (difficulty === 1) {
         return isHalf
-          ? pick([
+          ? [
               ['i', 'VI', 'III', 'VII'],
               ['i', 'iv', 'VI', 'V'],
               ['i', 'VII', 'VI', 'V']
-            ])
-          : pick([
+            ]
+          : [
               ['i', 'VI', 'VII', 'i'],
               ['i', 'iv', 'V', 'i'],
               ['VI', 'iv', 'V', 'i']
-            ]);
+            ];
       }
 
       return isHalf
-        ? pick([
+        ? [
             ['i', 'VI', 'III', 'VII'],
             ['i', 'VII', 'VI', 'Vsus4|V'],
             ['i', 'i6', 'iv', 'V'],
             ['i', 'iv7', 'VI', 'V']
-          ])
-        : pick([
+          ]
+        : [
             ['i', 'VI', 'iv|V', 'i'],
             ['i', 'VII', 'VI|V', 'i'],
             ['VI', 'III', 'VII', 'i'],
             ['i', 'iv7', 'Vsus4|V', 'i']
-          ]);
+          ];
     }
   }
 
   if (style === 'baroque') {
     if (!isMinor) {
       if (sectionId === 'B') {
-        return ['vi', 'ii', 'V', 'I'];
+        return [
+          ['vi', 'ii', 'V', 'I'],
+          ['IV', 'ii6', 'V', 'I']
+        ];
       }
       return isHalf
-        ? pick([
+        ? [
             ['I', 'V6', 'vi', 'V'],
             ['I', 'IV', 'vii°', 'V']
-          ])
-        : pick([
+          ]
+        : [
             ['I', 'IV', 'ii6|V7', 'I'],
             ['vi', 'ii', 'V7', 'I'],
             ['I6', 'IV', 'V7', 'I']
-          ]);
+          ];
     } else {
-      if (sectionId === 'B') return ['III', 'VI', 'ii°6', 'V'];
+      if (sectionId === 'B') {
+        return [
+          ['III', 'VI', 'ii°6', 'V'],
+          ['iv', 'i6', 'ii°6', 'V']
+        ];
+      }
       return isHalf
-        ? ['i', 'V6', 'i', 'V']
-        : pick([
+        ? [
+            ['i', 'V6', 'i', 'V'],
+            ['i', 'iv', 'i6', 'V'],
+            ['i', 'VI', 'ii°6', 'V']
+          ]
+        : [
             ['i', 'iv', 'ii°6|V7', 'i'],
-            ['VI', 'ii°', 'V7', 'i']
-          ]);
+            ['VI', 'ii°', 'V7', 'i'],
+            ['i6', 'iv', 'V7', 'i']
+          ];
     }
   }
 
@@ -330,23 +431,40 @@ function selectPhraseTemplate(
     if (!isMinor) {
       if (sectionId === 'B') {
         return difficulty >= 2
-          ? ['vi', 'ii6', 'V/V', 'V']
-          : ['vi', 'IV', 'ii', 'V'];
+          ? [
+              ['vi', 'ii6', 'V/V', 'V'],
+              ['IV', 'I6', 'ii6', 'V']
+            ]
+          : [
+              ['vi', 'IV', 'ii', 'V'],
+              ['IV', 'I6', 'ii', 'V']
+            ];
       }
       return isHalf
-        ? pick([
+        ? [
             ['I', 'IV|I6', 'ii6', 'V'],
             ['I', 'V6|vi', 'IV', 'V']
-          ])
-        : pick([
+          ]
+        : [
             ['I', 'IV', 'ii6|V7', 'I'],
             ['I6', 'IV|ii', 'I64|V7', 'I']
-          ]);
+          ];
     } else {
-      if (sectionId === 'B') return ['III', 'iv', 'ii°6', 'V'];
+      if (sectionId === 'B') {
+        return [
+          ['III', 'iv', 'ii°6', 'V'],
+          ['VI', 'iv', 'i6', 'V']
+        ];
+      }
       return isHalf
-        ? ['i', 'iv|i6', 'ii°6', 'V']
-        : ['i', 'VI|iv', 'ii°6|V7', 'i'];
+        ? [
+            ['i', 'iv|i6', 'ii°6', 'V'],
+            ['i', 'V6|i', 'iv', 'V']
+          ]
+        : [
+            ['i', 'VI|iv', 'ii°6|V7', 'i'],
+            ['i6', 'iv', 'i64|V7', 'i']
+          ];
     }
   }
 
@@ -354,49 +472,80 @@ function selectPhraseTemplate(
   if (!isMinor) {
     if (sectionId === 'B') {
       if (difficulty >= 3) {
-        return pick([
+        return [
           ['vi', 'V/V', 'V', 'V7'],
           ['IV', 'iv', 'I64', 'V7'],
           ['ii', 'V/vi', 'vi', 'V']
-        ]);
+        ];
       }
-      return pick([
+      return [
         ['IV', 'I', 'ii', 'V'],
         ['vi', 'ii', 'V', 'I'],
         ['IV', 'V', 'vi', 'V']
-      ]);
+      ];
     }
     return isHalf
-      ? pick([
+      ? [
           ['I', 'IV', 'I6', 'V'],
           ['I', 'V', 'vi', 'V'],
           ['I', 'ii', 'I6', 'V'],
           ['I', 'vi', 'IV', 'V']
-        ])
-      : pick([
+        ]
+      : [
           ['I', 'IV', 'ii6|V7', 'I'],
           ['I', 'vi', 'ii|V7', 'I'],
           ['I', 'IV', 'I64|V7', 'I'],
           ['I', 'ii', 'V7', 'I']
-        ]);
+        ];
   } else {
     if (sectionId === 'B') {
-      return pick([
+      return [
         ['III', 'VI', 'ii°6', 'V7'],
         ['iv', 'i', 'VI', 'V']
-      ]);
+      ];
     }
     return isHalf
-      ? pick([
+      ? [
           ['i', 'iv', 'i6', 'V'],
-          ['i', 'VI', 'iv', 'V']
-        ])
-      : pick([
+          ['i', 'VI', 'iv', 'V'],
+          ['i', 'V6', 'i6', 'V']
+        ]
+      : [
           ['i', 'iv', 'ii°6|V7', 'i'],
           ['i', 'VI', 'ii°|V7', 'i'],
           ['i', 'iv', 'V7', 'i']
-        ]);
+        ];
   }
+}
+
+function selectPhraseTemplate(
+  style: ResolvedStyleType,
+  isMinor: boolean,
+  sectionId: MeasureBlueprint['sectionId'],
+  cadenceType: MeasureBlueprint['cadenceType'],
+  difficulty: DifficultyLevel,
+  prevTemplateKey: string | null,
+  prevLastChord: string | null
+): PhraseTemplate {
+  const candidates = getPhraseCandidates(style, isMinor, sectionId, cadenceType, difficulty);
+  if (candidates.length <= 1) return candidates[0];
+
+  const firstChordOf = (t: PhraseTemplate) => t[0].split('|')[0];
+  const keyOf = (t: PhraseTemplate) => t.join(',');
+
+  // Prefer avoiding both an identical back-to-back template AND a stagnant chord across the barline
+  const bestPool = candidates.filter(
+    t => keyOf(t) !== prevTemplateKey && firstChordOf(t) !== prevLastChord
+  );
+  if (bestPool.length > 0) return pick(bestPool);
+
+  const noBoundaryRepeat = candidates.filter(t => firstChordOf(t) !== prevLastChord);
+  if (noBoundaryRepeat.length > 0) return pick(noBoundaryRepeat);
+
+  const noTemplateRepeat = candidates.filter(t => keyOf(t) !== prevTemplateKey);
+  if (noTemplateRepeat.length > 0) return pick(noTemplateRepeat);
+
+  return pick(candidates);
 }
 
 export function generateHarmonicProgression(
@@ -414,6 +563,8 @@ export function generateHarmonicProgression(
   // Build progressions 4-bar phrase by 4-bar phrase
   const barSpecs: string[] = [];
   const totalPhrases = Math.ceil(blueprints.length / 4);
+  let prevTemplateKey: string | null = null;
+  let prevLastChord: string | null = null;
 
   for (let p = 0; p < totalPhrases; p++) {
     const phraseStartIdx = p * 4;
@@ -426,8 +577,12 @@ export function generateHarmonicProgression(
       key.isMinor,
       startBp.sectionId,
       endBp.cadenceType,
-      difficulty
+      difficulty,
+      prevTemplateKey,
+      prevLastChord
     );
+
+    prevTemplateKey = template.join(',');
 
     for (let k = 0; k < 4 && phraseStartIdx + k < blueprints.length; k++) {
       // At Level 1, keep 1 chord per measure except on Chorale/final cadences for easier reading
@@ -437,6 +592,12 @@ export function generateHarmonicProgression(
         spec = parts[parts.length - 1];
       }
       barSpecs.push(spec);
+    }
+
+    const lastSpec = barSpecs[barSpecs.length - 1];
+    if (lastSpec) {
+      const lastParts = lastSpec.split('|');
+      prevLastChord = lastParts[lastParts.length - 1];
     }
   }
 

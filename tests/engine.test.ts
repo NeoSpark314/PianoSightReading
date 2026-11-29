@@ -1,0 +1,177 @@
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import { buildKeyChordPalette } from '../src/engine/harmonics';
+import { generateSightReadingPiece } from '../src/engine/generator';
+import { ALL_STYLES } from '../src/engine/styles';
+import { DifficultyLevel, NotePitch, ResolvedKeyCenter } from '../src/engine/types';
+
+const ALL_KEYS: ResolvedKeyCenter[] = [
+  'C',
+  'Am',
+  'G',
+  'Em',
+  'F',
+  'Dm',
+  'D',
+  'Bm',
+  'Bb',
+  'Gm',
+  'A',
+  'F#m',
+  'Eb',
+  'Cm'
+];
+
+const DIFFICULTIES: DifficultyLevel[] = [1, 2, 3];
+const LENGTHS: (8 | 16 | 32)[] = [8, 16, 32];
+
+function fmt(p: NotePitch): string {
+  const acc = p.alter === 1 ? '#' : p.alter === -1 ? 'b' : '';
+  return `${p.step}${acc}`;
+}
+
+describe('Harmonics & Enharmonic Spelling', () => {
+  it('spells secondary dominants and borrowed chords with textbook enharmonics', () => {
+    const cPal = buildKeyChordPalette('C');
+    assert.deepEqual(cPal['V/V'].pitches.map(fmt), ['D', 'F#', 'A', 'C']);
+    assert.deepEqual(cPal['V/vi'].pitches.map(fmt), ['E', 'G#', 'B', 'D']);
+    assert.deepEqual(cPal.VI7.pitches.map(fmt), ['A', 'C#', 'E', 'G']);
+    assert.deepEqual(cPal.iv.pitches.map(fmt), ['F', 'Ab', 'C']);
+
+    const gPal = buildKeyChordPalette('G');
+    assert.deepEqual(gPal.iv.pitches.map(fmt), ['C', 'Eb', 'G']);
+
+    const bbPal = buildKeyChordPalette('Bb');
+    assert.equal(bbPal.I.name, 'Bbmaj');
+    assert.deepEqual(bbPal.I7.pitches.map(fmt), ['Bb', 'D', 'F', 'Ab']);
+
+    const fsmPal = buildKeyChordPalette('F#m');
+    assert.equal(fsmPal.i.name, 'F#m');
+    assert.deepEqual(fsmPal['vii°'].pitches.map(fmt), ['E#', 'G#', 'B']);
+  });
+
+  it('builds every palette chord with accurate semitone intervals across all 14 keys', () => {
+    const expectedIntervals: Record<string, number[]> = {
+      major: [0, 4, 7],
+      minor: [0, 3, 7],
+      diminished: [0, 3, 6],
+      augmented: [0, 4, 8],
+      dominant7: [0, 4, 7, 10],
+      major7: [0, 4, 7, 11],
+      minor7: [0, 3, 7, 10],
+      halfDim7: [0, 3, 6, 10],
+      sus4: [0, 5, 7],
+      add9: [0, 4, 7, 14]
+    };
+
+    for (const key of ALL_KEYS) {
+      const palette = buildKeyChordPalette(key);
+      for (const [symbol, chord] of Object.entries(palette)) {
+        const actual = chord.pitches.map(p => p.midi - chord.rootMidi);
+        assert.deepEqual(
+          actual,
+          expectedIntervals[chord.quality],
+          `Unexpected intervals for ${symbol} (${chord.name}) in ${key}`
+        );
+      }
+    }
+  });
+});
+
+describe('All Styles Generation Integrity', () => {
+  it('generates valid measures, balanced ties, and MusicXML across all styles, difficulties, and lengths', () => {
+    const sampleKeys: ResolvedKeyCenter[] = ['C', 'Am', 'G', 'Dm', 'Bb', 'F#m'];
+
+    for (const style of ALL_STYLES) {
+      for (const difficulty of DIFFICULTIES) {
+        for (const length of LENGTHS) {
+          const keyCenter = sampleKeys[(difficulty + length) % sampleKeys.length];
+          const { piece, musicXml } = generateSightReadingPiece({
+            style,
+            keyCenter,
+            length,
+            difficulty
+          });
+
+          assert.equal(piece.measures.length, length, `${style} L${difficulty} expected ${length} bars`);
+          assert.ok(musicXml.includes('<score-partwise'), `${style} should emit MusicXML`);
+
+          for (const m of piece.measures) {
+            for (const staff of [m.trebleNotes, m.bassNotes]) {
+              for (let i = 0; i < staff.length; i++) {
+                const n = staff[i];
+                if (n.tie === 'start') {
+                  const next = staff[i + 1];
+                  assert.ok(
+                    next && (next.tie === 'stop' || next.tie === 'continue'),
+                    `Unclosed tie in ${style} bar ${m.measureNumber}`
+                  );
+                  assert.equal(
+                    next.pitch?.midi,
+                    n.pitch?.midi,
+                    `Tied pitch mismatch in ${style} bar ${m.measureNumber}`
+                  );
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  });
+});
+
+describe('Pop Style Musical & Playability Invariants', () => {
+  it('enforces hand separation, clean chord registers, and playable spans across all keys & levels', () => {
+    for (const difficulty of DIFFICULTIES) {
+      for (const keyCenter of ALL_KEYS) {
+        for (const length of LENGTHS) {
+          const { piece } = generateSightReadingPiece({
+            style: 'pop',
+            keyCenter,
+            length,
+            difficulty
+          });
+
+          for (const m of piece.measures) {
+            for (const n of m.bassNotes) {
+              if (n.isRest) continue;
+              const ps = n.pitches || (n.pitch ? [n.pitch] : []);
+              for (const p of ps) {
+                assert.ok(
+                  p.midi <= 59,
+                  `Pop LH exceeded B3 (${p.midi}) in ${keyCenter} L${difficulty} bar ${m.measureNumber}`
+                );
+              }
+              if (ps.length >= 3) {
+                assert.ok(
+                  ps[0].midi >= 45,
+                  `Pop LH 3-note chord too low (${ps[0].midi}) in ${keyCenter} L${difficulty} bar ${m.measureNumber}`
+                );
+              }
+              if (ps.length >= 2) {
+                const span = ps[ps.length - 1].midi - ps[0].midi;
+                assert.ok(span <= 12, `Pop LH chord span too wide (${span} semitones)`);
+              }
+            }
+
+            for (const n of m.trebleNotes) {
+              if (n.isRest) continue;
+              const ps = n.pitches || (n.pitch ? [n.pitch] : []);
+              for (const p of ps) {
+                assert.ok(
+                  p.midi >= 60,
+                  `Pop RH dipped below C4 (${p.midi}) in ${keyCenter} L${difficulty} bar ${m.measureNumber}`
+                );
+              }
+              if (ps.length >= 2) {
+                const span = ps[ps.length - 1].midi - ps[0].midi;
+                assert.ok(span <= 9, `Pop RH dyad span too wide (${span} semitones)`);
+              }
+            }
+          }
+        }
+      }
+    }
+  });
+});
