@@ -235,20 +235,61 @@ function getPhraseCandidates(
   if (style === 'blues') {
     if (!isMinor) {
       if (sectionId === 'B') {
+        if (difficulty === 1) {
+          return [
+            ['IV7', 'IV7', 'I7', 'V7'],
+            ['IV7', 'I7', 'V7', 'V7']
+          ];
+        }
+        if (difficulty === 3) {
+          return [
+            ['IV7', 'IV7', 'I7|VI7', 'ii7|V7'],
+            ['ii7', 'V7', 'I7|VI7', 'ii7|V7']
+          ];
+        }
         return [
           ['IV7', 'IV7', 'I7', 'VI7'],
           ['ii7', 'V7', 'I7', 'V7']
         ];
       }
+
+      if (difficulty === 1) {
+        return isHalf
+          ? [
+              ['I7', 'IV7', 'I7', 'V7'],
+              ['I7', 'I7', 'IV7', 'IV7']
+            ]
+          : [
+              ['IV7', 'IV7', 'V7', 'I7'],
+              ['I7', 'V7', 'IV7', 'I7'],
+              ['IV7', 'V7', 'I7', 'I7']
+            ];
+      }
+
+      if (difficulty === 3) {
+        return isHalf
+          ? [
+              ['I7', 'IV7', 'I7', 'VI7'],
+              ['I7', 'IV7', 'I7|VI7', 'ii7|V7'],
+              ['I7', 'I7', 'IV7', 'V7']
+            ]
+          : [
+              ['IV7', 'ii7|V7', 'I7|V7', 'I7'],
+              ['ii7', 'V7', 'I7|V7', 'I7'],
+              ['IV7', 'IV7', 'ii7|V7', 'I7']
+            ];
+      }
+
       return isHalf
         ? [
             ['I7', 'IV7', 'I7', 'V7'],
-            ['I7', 'I7', 'IV7', 'V7']
+            ['I7', 'I7', 'IV7', 'V7'],
+            ['I7', 'IV7', 'I7', 'I7']
           ]
         : [
             ['IV7', 'IV7', 'I7|V7', 'I7'],
-            ['ii7', 'V7', 'I7', 'I7'],
-            ['IV7', 'ii7|V7', 'I7', 'I7']
+            ['IV7', 'ii7|V7', 'I7', 'I7'],
+            ['IV7', 'V7', 'I7|V7', 'I7']
           ];
     } else {
       if (sectionId === 'B') {
@@ -257,15 +298,27 @@ function getPhraseCandidates(
           ['VI', 'V7', 'i7', 'V7']
         ];
       }
+      if (difficulty === 1) {
+        return isHalf
+          ? [
+              ['i7', 'iv7', 'i7', 'V7'],
+              ['i7', 'i7', 'iv7', 'V7']
+            ]
+          : [
+              ['iv7', 'V7', 'i7', 'i7'],
+              ['VI', 'V7', 'i7', 'i7']
+            ];
+      }
       return isHalf
         ? [
             ['i7', 'iv7', 'i7', 'V7'],
-            ['i7', 'i7', 'iv7', 'V7']
+            ['i7', 'i7', 'iv7', 'V7'],
+            ['i7', 'iv7', 'i7', 'i7']
           ]
         : [
             ['iv7', 'ii7|V7', 'i7', 'i7'],
-            ['VI', 'V7', 'i7', 'i7'],
-            ['iv7', 'V7', 'i7', 'i7']
+            ['VI', 'ii7|V7', 'i7', 'i7'],
+            ['iv7', 'V7', 'i7|V7', 'i7']
           ];
     }
   }
