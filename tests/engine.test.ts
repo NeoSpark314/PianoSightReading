@@ -303,3 +303,58 @@ describe('Chorale SATB Musical & Playability Invariants', () => {
     }
   });
 });
+
+describe('Romantic Waltz Musical & Playability Invariants', () => {
+  it('enforces hand separation, comfortable chord spans, and compact L1 bass leaps across all keys & levels', () => {
+    for (const difficulty of DIFFICULTIES) {
+      for (const keyCenter of ALL_KEYS) {
+        for (const length of LENGTHS) {
+          const { piece } = generateSightReadingPiece({
+            style: 'waltz',
+            keyCenter,
+            length,
+            difficulty
+          });
+
+          for (const m of piece.measures) {
+            for (const n of m.bassNotes) {
+              if (n.isRest) continue;
+              const ps = n.pitches || (n.pitch ? [n.pitch] : []);
+              for (const p of ps) {
+                assert.ok(
+                  p.midi <= 59,
+                  `Waltz LH exceeded B3 (${p.midi}) in ${keyCenter} L${difficulty} bar ${m.measureNumber}`
+                );
+                if (difficulty === 1) {
+                  assert.ok(
+                    p.midi >= 41,
+                    `Waltz L1 LH bass too low (${p.midi}) in ${keyCenter} bar ${m.measureNumber}`
+                  );
+                }
+              }
+              if (ps.length >= 2) {
+                const span = ps[ps.length - 1].midi - ps[0].midi;
+                assert.ok(span <= 12, `Waltz LH chord span too wide (${span} semitones)`);
+              }
+            }
+
+            for (const n of m.trebleNotes) {
+              if (n.isRest) continue;
+              const ps = n.pitches || (n.pitch ? [n.pitch] : []);
+              for (const p of ps) {
+                assert.ok(
+                  p.midi >= 60,
+                  `Waltz RH dipped below C4 (${p.midi}) in ${keyCenter} L${difficulty} bar ${m.measureNumber}`
+                );
+              }
+              if (ps.length >= 2) {
+                const span = ps[ps.length - 1].midi - ps[0].midi;
+                assert.ok(span <= 9, `Waltz RH dyad span too wide (${span} semitones)`);
+              }
+            }
+          }
+        }
+      }
+    }
+  });
+});
