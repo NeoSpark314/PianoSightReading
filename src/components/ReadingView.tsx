@@ -110,9 +110,9 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
 
     const osmd = new OpenSheetMusicDisplay(container, {
       autoResize: false,
-      drawTitle: true,
+      drawTitle: false,
       drawSubtitle: false,
-      drawComposer: true,
+      drawComposer: false,
       drawCredits: false,
       drawPartNames: false,
       drawMetronomeMarks: true,
@@ -127,7 +127,7 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
     const rules = osmd.EngravingRules;
     rules.PageBackgroundColor = '#fdfcf8';
     rules.DefaultFontFamily = "'Playfair Display', Georgia, 'Times New Roman', serif";
-    rules.PageTopMargin = 2.5;
+    rules.PageTopMargin = 2.2;
     rules.PageBottomMargin = 3.5;
     rules.PageLeftMargin = 2.2;
     rules.PageRightMargin = 2.2;
@@ -446,6 +446,10 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
         className="osmd-paper-sheet"
         onClick={() => setShowToolbar(prev => !prev)}
       >
+        <header className="score-header">
+          <h1 className="score-title">{currentPieceResult.piece.title}</h1>
+          <p className="score-subtitle">{currentPieceResult.piece.composer}</p>
+        </header>
         <div ref={osmdContainerRef} style={{ width: '100%' }} />
       </div>
     </div>

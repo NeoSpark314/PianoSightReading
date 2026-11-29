@@ -316,6 +316,33 @@ html, body, #root {
   padding: 0.5rem 0.25rem 2rem;
 }
 
+.score-header {
+  text-align: center;
+  padding: 0.9rem 1.25rem 0.25rem;
+  max-width: 100%;
+}
+
+.score-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 3.2vw, 1.95rem);
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.3rem;
+  overflow-wrap: break-word;
+}
+
+.score-subtitle {
+  font-family: var(--font-heading);
+  font-size: clamp(0.85rem, 2vw, 1rem);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink-secondary);
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
 @media (min-width: 1024px) {
   .sheet-music-container {
     background-color: var(--desk-bg);
