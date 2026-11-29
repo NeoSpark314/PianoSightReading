@@ -227,3 +227,79 @@ describe('Blues / Jazz Style Musical & Playability Invariants', () => {
     }
   });
 });
+
+describe('Chorale SATB Musical & Playability Invariants', () => {
+  it('enforces playable hand spans, non-crossing SATB voices, and root-position final tonic', () => {
+    for (const difficulty of DIFFICULTIES) {
+      for (const keyCenter of ALL_KEYS) {
+        for (const length of LENGTHS) {
+          const { piece } = generateSightReadingPiece({
+            style: 'chorale',
+            keyCenter,
+            length,
+            difficulty
+          });
+
+          for (const m of piece.measures) {
+            for (const n of m.bassNotes) {
+              if (n.isRest) continue;
+              const ps = n.pitches || (n.pitch ? [n.pitch] : []);
+              if (ps.length >= 2) {
+                const span = ps[ps.length - 1].midi - ps[0].midi;
+                assert.ok(
+                  span <= 10,
+                  `Chorale LH span too wide (${span} semitones) in ${keyCenter} L${difficulty} bar ${m.measureNumber}`
+                );
+              }
+            }
+
+            for (const n of m.trebleNotes) {
+              if (n.isRest) continue;
+              const ps = n.pitches || (n.pitch ? [n.pitch] : []);
+              if (ps.length >= 2) {
+                const span = ps[ps.length - 1].midi - ps[0].midi;
+                assert.ok(
+                  span <= 9,
+                  `Chorale RH span too wide (${span} semitones) in ${keyCenter} L${difficulty} bar ${m.measureNumber}`
+                );
+              }
+            }
+
+            // Check beat-1 non-crossing between LH top (tenor/bass) and RH bottom (alto)
+            const firstLh = m.bassNotes[0];
+            const firstRh = m.trebleNotes[0];
+            if (firstLh && !firstLh.isRest && firstRh && !firstRh.isRest) {
+              const lhPitches = firstLh.pitches || (firstLh.pitch ? [firstLh.pitch] : []);
+              const rhPitches = firstRh.pitches || (firstRh.pitch ? [firstRh.pitch] : []);
+              if (lhPitches.length > 0 && rhPitches.length > 0) {
+                assert.ok(
+                  lhPitches[lhPitches.length - 1].midi < rhPitches[0].midi,
+                  `Chorale voice crossing on beat 1 in ${keyCenter} L${difficulty} bar ${m.measureNumber}`
+                );
+              }
+            }
+          }
+
+          // Final bar must end on tonic root in bass and tonic in soprano (PAC)
+          const finalBar = piece.measures[piece.measures.length - 1];
+          const finalBassNote = finalBar.bassNotes[finalBar.bassNotes.length - 1];
+          const finalTrebleNote = finalBar.trebleNotes[finalBar.trebleNotes.length - 1];
+          const bassPitches = finalBassNote.pitches || (finalBassNote.pitch ? [finalBassNote.pitch] : []);
+          const treblePitches = finalTrebleNote.pitches || (finalTrebleNote.pitch ? [finalTrebleNote.pitch] : []);
+          const keyPalette = buildKeyChordPalette(keyCenter);
+          const tonicChord = keyPalette.I || keyPalette.i;
+          assert.equal(
+            bassPitches[0].step,
+            tonicChord.rootStep,
+            `Chorale final bass not tonic root in ${keyCenter} L${difficulty}`
+          );
+          assert.equal(
+            treblePitches[treblePitches.length - 1].step,
+            tonicChord.rootStep,
+            `Chorale final soprano not tonic in ${keyCenter} L${difficulty}`
+          );
+        }
+      }
+    }
+  });
+});

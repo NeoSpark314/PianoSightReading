@@ -170,24 +170,41 @@ export function chooseBassNote(
   });
 }
 
+export interface ChoraleVoiceOptions {
+  forceRootBass?: boolean;
+  preferredSopranoPitch?: NotePitch;
+  preferSeventh?: boolean;
+}
+
 /**
  * Generates a playable 4-part piano chorale voicing (LH: Bass+Tenor, RH: Alto+Soprano)
- * with smooth voice leading, no voice crossings, and comfortable hand spans (<= 9 semitones/hand).
+ * with smooth voice leading, no voice crossings, and comfortable hand spans (<= 9-10 semitones/hand).
  */
 export function voiceFourPartChorale(
   chord: ChordDefinition,
   prev: SATBVoicing | null,
-  targetSopranoMidi?: number
+  targetSopranoMidi?: number,
+  options: ChoraleVoiceOptions = {}
 ): SATBVoicing {
-  const bass = chooseBassNote(chord, prev ? prev.bass.midi : null, 40, 55, Boolean(prev));
+  const allowInversion = options.forceRootBass ? false : Boolean(prev);
+  const bass = chooseBassNote(chord, prev ? prev.bass.midi : null, 40, 55, allowInversion);
 
-  const tenorCandidates = getChordTonesInRange(chord.pitches, bass.midi + 3, Math.min(62, bass.midi + 10));
+  const tenorCandidates = getChordTonesInRange(
+    chord.pitches,
+    bass.midi + 3,
+    Math.min(62, bass.midi + 10)
+  );
   const sopranoMin = 62; // D4
   const sopranoMax = 76; // E5
   const sopranoCandidates = getChordTonesInRange(chord.pitches, sopranoMin, sopranoMax);
   const altoCandidates = getChordTonesInRange(chord.pitches, 55, 69);
 
-  const desiredSop = targetSopranoMidi ?? (prev ? prev.soprano.midi : 69);
+  const desiredSop = options.preferredSopranoPitch
+    ? options.preferredSopranoPitch.midi
+    : targetSopranoMidi ?? (prev ? prev.soprano.midi : 69);
+
+  const hasSeventh = chord.pitches.length >= 4;
+  const preferSeventh = options.preferSeventh ?? hasSeventh;
 
   let best: SATBVoicing | null = null;
   let bestCost = Infinity;
@@ -202,30 +219,44 @@ export function voiceFourPartChorale(
         if (tenor.midi - bass.midi > 10) continue; // Comfortable LH span
         if (alto.midi - tenor.midi > 12) continue; // Avoid huge gap in middle
 
-        // Check chord completeness (prefer having both 3rd and root present)
+        // Check chord completeness (prefer having root, 3rd, and 7th when applicable)
         const stepsPresent = new Set([bass.step, tenor.step, alto.step, soprano.step]);
         let cost = 0;
         if (!stepsPresent.has(chord.pitches[0].step)) cost += 8;
         if (chord.pitches[1] && !stepsPresent.has(chord.pitches[1].step)) cost += 10;
-        if (chord.pitches[2] && !stepsPresent.has(chord.pitches[2].step)) cost += 3;
+        if (chord.pitches[2] && !stepsPresent.has(chord.pitches[2].step)) cost += hasSeventh ? 1 : 3;
+        if (preferSeventh && hasSeventh && !stepsPresent.has(chord.pitches[3].step)) cost += 9;
 
-        // Soprano target pull
-        cost += Math.abs(soprano.midi - desiredSop) * 1.1;
+        // Strong pull toward preferred soprano pitch (e.g., tonic on final PAC)
+        if (options.preferredSopranoPitch) {
+          if (soprano.step !== options.preferredSopranoPitch.step) {
+            cost += 18;
+          }
+          cost += Math.abs(soprano.midi - options.preferredSopranoPitch.midi) * 1.2;
+        } else {
+          cost += Math.abs(soprano.midi - desiredSop) * 1.1;
+        }
 
         if (prev) {
           cost += Math.abs(soprano.midi - prev.soprano.midi) * 1.0;
           cost += Math.abs(alto.midi - prev.alto.midi) * 1.2;
           cost += Math.abs(tenor.midi - prev.tenor.midi) * 1.2;
 
-          // Avoid parallel 5ths/octaves between outer voices (bass & soprano)
-          const prevOuter = (prev.soprano.midi - prev.bass.midi) % 12;
-          const currOuter = (soprano.midi - bass.midi) % 12;
-          if (
-            (currOuter === 0 || currOuter === 7) &&
-            currOuter === prevOuter &&
-            bass.midi !== prev.bass.midi
-          ) {
-            cost += 12;
+          // Penalize parallel 5ths and octaves across voice pairs
+          const pairs: Array<[NotePitch, NotePitch, NotePitch, NotePitch, number]> = [
+            [prev.bass, prev.soprano, bass, soprano, 14],
+            [prev.bass, prev.alto, bass, alto, 8],
+            [prev.bass, prev.tenor, bass, tenor, 8],
+            [prev.tenor, prev.soprano, tenor, soprano, 8],
+            [prev.alto, prev.soprano, alto, soprano, 8]
+          ];
+          for (const [pLow, pHigh, cLow, cHigh, penalty] of pairs) {
+            if (cLow.midi === pLow.midi && cHigh.midi === pHigh.midi) continue;
+            const prevInt = (((pHigh.midi - pLow.midi) % 12) + 12) % 12;
+            const currInt = (((cHigh.midi - cLow.midi) % 12) + 12) % 12;
+            if ((currInt === 0 || currInt === 7) && currInt === prevInt) {
+              cost += penalty;
+            }
           }
         }
 
@@ -239,14 +270,18 @@ export function voiceFourPartChorale(
 
   if (best) return best;
 
-  // Safe fallback if constraints were tight
-  const fallbackRh = voiceClosePosition(chord, prev ? [prev.alto, prev.soprano] : null, 60, 74, 2);
-  const fallbackTenor = getChordTonesInRange(chord.pitches, bass.midi + 3, Math.min(60, bass.midi + 10))[0] ||
+  // Safe non-crossing fallback within comfortable hand spans
+  const fallbackTenor =
+    tenorCandidates[0] ||
     createPitch(chord.pitches[1]?.step || chord.rootStep, chord.pitches[1]?.alter || 0, bass.octave + 1);
+  const rhMin = Math.max(60, fallbackTenor.midi + 2);
+  const fallbackRh = voiceClosePosition(chord, prev ? [prev.alto, prev.soprano] : null, rhMin, rhMin + 12, 2);
+  const alto = fallbackRh[0];
+  const soprano = fallbackRh[fallbackRh.length - 1];
   return {
     bass,
     tenor: fallbackTenor,
-    alto: fallbackRh[0],
-    soprano: fallbackRh[fallbackRh.length - 1]
+    alto,
+    soprano: soprano.midi > alto.midi ? soprano : createPitch(soprano.step, soprano.alter || 0, soprano.octave + 1)
   };
 }
