@@ -1,4 +1,4 @@
-import { DifficultyLevel, NoteDuration, NotePitch, ResolvedKeyCenter } from './types';
+import { DifficultyLevel, HarmonicEvent, NoteDuration, NotePitch, ResolvedKeyCenter } from './types';
 export type { NotePitch, NoteDuration };
 
 export type ScaleMode = 'natural' | 'harmonic' | 'melodic';
@@ -62,13 +62,38 @@ export const KEYS_MAP: Record<ResolvedKeyCenter, KeyInfo> = {
   A: makeKey('A', 'A Major', 3, false, 57, ['A', 'B', 'C', 'D', 'E', 'F', 'G'], [0, 0, 1, 0, 0, 1, 1]),
   'F#m': makeKey('F#m', 'F♯ Minor', 3, true, 54, ['F', 'G', 'A', 'B', 'C', 'D', 'E'], [1, 1, 0, 0, 1, 0, 0]),
   Eb: makeKey('Eb', 'E♭ Major', -3, false, 63, ['E', 'F', 'G', 'A', 'B', 'C', 'D'], [-1, 0, 0, -1, -1, 0, 0]),
-  Cm: makeKey('Cm', 'C Minor', -3, true, 60, ['C', 'D', 'E', 'F', 'G', 'A', 'B'], [0, 0, -1, 0, 0, -1, -1])
+  Cm: makeKey('Cm', 'C Minor', -3, true, 60, ['C', 'D', 'E', 'F', 'G', 'A', 'B'], [0, 0, -1, 0, 0, -1, -1]),
+  E: makeKey('E', 'E Major', 4, false, 64, ['E', 'F', 'G', 'A', 'B', 'C', 'D'], [0, 1, 1, 0, 0, 1, 1]),
+  'C#m': makeKey('C#m', 'C♯ Minor', 4, true, 61, ['C', 'D', 'E', 'F', 'G', 'A', 'B'], [1, 0, 0, 1, 1, 0, 0]),
+  Ab: makeKey('Ab', 'A♭ Major', -4, false, 56, ['A', 'B', 'C', 'D', 'E', 'F', 'G'], [-1, -1, 0, -1, -1, 0, 0]),
+  Fm: makeKey('Fm', 'F Minor', -4, true, 53, ['F', 'G', 'A', 'B', 'C', 'D', 'E'], [0, 0, -1, -1, 0, -1, -1])
 };
+
+export const ALL_KEYS: ResolvedKeyCenter[] = Object.keys(KEYS_MAP) as ResolvedKeyCenter[];
 
 export const KEYS_BY_DIFFICULTY: Record<DifficultyLevel, ResolvedKeyCenter[]> = {
   1: ['C', 'Am', 'G', 'Em', 'F', 'Dm'],
   2: ['C', 'Am', 'G', 'Em', 'F', 'Dm', 'D', 'Bm', 'Bb', 'Gm'],
-  3: ['C', 'Am', 'G', 'Em', 'F', 'Dm', 'D', 'Bm', 'Bb', 'Gm', 'A', 'F#m', 'Eb', 'Cm']
+  3: [
+    'C',
+    'Am',
+    'G',
+    'Em',
+    'F',
+    'Dm',
+    'D',
+    'Bm',
+    'Bb',
+    'Gm',
+    'A',
+    'F#m',
+    'Eb',
+    'Cm',
+    'E',
+    'C#m',
+    'Ab',
+    'Fm'
+  ]
 };
 
 export const STEP_MIDI_OFFSET: Record<NotePitch['step'], number> = {
@@ -181,6 +206,8 @@ export function getDurationQuarterValue(duration: NoteDuration): number {
       return 0.75;
     case 'eighth':
       return 0.5;
+    case 'eighth-triplet':
+      return 1 / 3;
     case 'sixteenth':
       return 0.25;
   }
@@ -233,6 +260,106 @@ export function stepOffsetToPitch(
   }
   const targetIndex = Math.max(0, Math.min(diatonicPitches.length - 1, baseIndex + stepOffset));
   return diatonicPitches[targetIndex];
+}
+
+/**
+ * Mode- and secondary-dominant-aware diatonic stepping strictly within [minMidi, maxMidi]:
+ * - Reflects direction instead of octave-wrapping when hitting a range boundary.
+ * - Avoids melodic augmented 2nds in minor keys by switching to melodic/natural mode.
+ * - Preserves chordal chromatic alterations (e.g. F# in V/V, G# in V/vi, Ab in borrowed iv,
+ *   natural 7th in V/III) so melodies never clash against tonicized harmonies!
+ */
+export function stepScaleForEvent(
+  current: NotePitch,
+  stepDelta: number,
+  keyKey: string,
+  ev: HarmonicEvent,
+  minMidi: number,
+  maxMidi: number
+): NotePitch {
+  if (stepDelta === 0) return current;
+  const keyInfo = getKeyInfo(keyKey);
+  const fn = ev.functionName;
+  const isDominantMinor =
+    keyInfo.isMinor &&
+    !fn.includes('III') &&
+    (fn === 'V' || fn === 'V6' || fn === 'V7' || fn === 'Vsus4' || fn.startsWith('vii'));
+
+  const pickMode = (dir: number): ScaleMode => {
+    if (!isDominantMinor) return 'natural';
+    return dir > 0 ? 'melodic' : 'harmonic';
+  };
+
+  let next = stepOffsetToPitch(current, stepDelta, keyKey, pickMode(stepDelta));
+
+  // Avoid melodic augmented 2nd (3 semitones for a single diatonic step in harmonic minor)
+  if (keyInfo.isMinor && Math.abs(stepDelta) === 1 && Math.abs(next.midi - current.midi) === 3) {
+    const altMode: ScaleMode = stepDelta > 0 ? 'melodic' : 'natural';
+    next = stepOffsetToPitch(current, stepDelta, keyKey, altMode);
+  }
+
+  // Reflect direction if crossing range bounds instead of octave-teleporting
+  if (next.midi < minMidi || next.midi > maxMidi) {
+    const reflected = stepOffsetToPitch(current, -stepDelta, keyKey, pickMode(-stepDelta));
+    if (reflected.midi >= minMidi && reflected.midi <= maxMidi) {
+      next = reflected;
+    } else {
+      return current;
+    }
+  }
+
+  // Preserve chromatic chord tones of secondary dominants & borrowed chords (e.g. V/V, V/vi, V/III, iv, VI7, I7)
+  const hasChromaticChordTones =
+    fn.includes('/') || fn === 'iv' || fn === 'VI7' || fn === 'I7';
+  if (hasChromaticChordTones) {
+    const matchingChordTone = ev.chord.pitches.find(cp => cp.step === next.step);
+    if (matchingChordTone && (matchingChordTone.alter || 0) !== (next.alter || 0)) {
+      const adjusted = createPitch(next.step, matchingChordTone.alter || 0, next.octave);
+      if (adjusted.midi >= minMidi && adjusted.midi <= maxMidi) {
+        return adjusted;
+      }
+    }
+  }
+
+  return next;
+}
+
+/**
+ * Returns a musically spelled lower chromatic neighbor (1 semitone below `target`),
+ * spelled cleanly with a different diatonic letter or raised alteration so it resolves upward naturally.
+ * Returns null if out of range or if the spelling would require a double-sharp/double-flat.
+ */
+export function getChromaticLowerNeighbor(
+  target: NotePitch,
+  keyKey: string,
+  minMidi: number,
+  maxMidi: number
+): NotePitch | null {
+  const neighborMidi = target.midi - 1;
+  if (neighborMidi < minMidi || neighborMidi > maxMidi) return null;
+
+  // Prefer spelling using the diatonic letter just below target (e.g. D# -> E, F# -> G, C# -> D)
+  // unless target itself is flatted (e.g. D -> Eb, A -> Bb), where natural of step below works cleanly!
+  const steps: NotePitch['step'][] = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
+  const targetIdx = steps.indexOf(target.step);
+  const belowStep = steps[(targetIdx + 6) % 7];
+  const naturalPc = STEP_MIDI_OFFSET[belowStep];
+  const targetNeighborPc = ((neighborMidi % 12) + 12) % 12;
+
+  let alter = targetNeighborPc - naturalPc;
+  if (alter > 6) alter -= 12;
+  if (alter < -6) alter += 12;
+
+  // Only allow single sharp / natural / single flat (no double-sharps in intermediate sight-reading!)
+  if (Math.abs(alter) <= 1) {
+    const octave = Math.round((neighborMidi - naturalPc - alter) / 12) - 1;
+    const pitch = createPitch(belowStep, alter, octave);
+    if (pitch.midi === neighborMidi) return pitch;
+  }
+
+  // Fallback to clean key-aware spelling (preferring sharps for upward resolution)
+  const fallback = midiToPitch(neighborMidi, keyKey, false);
+  return Math.abs(fallback.alter || 0) <= 1 ? fallback : null;
 }
 
 export function getScaleDegreePitch(

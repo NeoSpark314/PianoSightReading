@@ -32,7 +32,7 @@ function alterToAccidentalName(alter: number): string {
   return 'natural';
 }
 
-function isBeamable(note: NoteData): boolean {
+function isRegularBeamable(note: NoteData): boolean {
   return (
     !note.isRest &&
     (note.duration === 'eighth' ||
@@ -42,24 +42,66 @@ function isBeamable(note: NoteData): boolean {
 }
 
 /**
- * Dynamically computes standard musical beam groupings for 4/4, 3/4, 2/4, and 6/8.
+ * Dynamically computes standard musical beam groupings for 4/4, 3/4, 2/4, and 6/8,
+ * keeping eighth-note triplets strictly beamed within their own 3-note tuplet group.
  */
-function applyAutomaticBeaming(rawNotes: NoteData[], timeSignature: TimeSignature): NoteData[] {
+function applyAutomaticBeaming(
+  rawNotes: NoteData[],
+  timeSignature: TimeSignature,
+  isPickup: boolean = false
+): NoteData[] {
   const notes = rawNotes.map(n => ({ ...n, beam: undefined as NoteData['beam'] }));
 
+  // 1. Beam triplet groups strictly as self-contained 3-note units
+  let iTriplet = 0;
+  while (iTriplet < notes.length) {
+    if (notes[iTriplet].duration === 'eighth-triplet') {
+      const start = iTriplet;
+      while (iTriplet < notes.length && notes[iTriplet].duration === 'eighth-triplet') {
+        iTriplet++;
+      }
+      const len = iTriplet - start;
+      // Group in chunks of 3 (each chunk = 1 quarter beat)
+      for (let chunk = 0; chunk + 2 < len; chunk += 3) {
+        const a = start + chunk;
+        const b = a + 1;
+        const c = a + 2;
+        if (!notes[a].isRest && !notes[b].isRest && !notes[c].isRest) {
+          notes[a].beam = [{ number: 1, value: 'begin' }];
+          notes[b].beam = [{ number: 1, value: 'continue' }];
+          notes[c].beam = [{ number: 1, value: 'end' }];
+        }
+      }
+    } else {
+      iTriplet++;
+    }
+  }
+
+  // 2. Beam regular subdivisions within metric beat groups
   let currentOffset = 0;
   const offsets = notes.map(n => {
     const start = currentOffset;
-    const end = start + n.durationInQuarterNotes;
+    const end = start + DURATION_SPECS[n.duration].quarterBeats;
     currentOffset = end;
     return { start, end };
   });
 
-  // Determine primary beam-group size in quarter beats
-  // 6/8 -> 1.5 quarter beats (3 eighths per macro-beat)
-  // 4/4 -> 2.0 quarter beats (beats 1-2, beats 3-4; never crosses the middle of the bar)
-  // 3/4 -> 1.0 quarter beat
-  // 2/4 -> 1.0 quarter beat
+  if (isPickup) {
+    // Pickup bar: beam contiguous regular beamable notes (e.g. two pickup eighths)
+    const run: number[] = [];
+    for (let i = 0; i < notes.length; i++) {
+      if (isRegularBeamable(notes[i])) run.push(i);
+    }
+    if (run.length >= 2) {
+      run.forEach((noteIdx, pos) => {
+        const val: 'begin' | 'continue' | 'end' =
+          pos === 0 ? 'begin' : pos === run.length - 1 ? 'end' : 'continue';
+        notes[noteIdx].beam = [{ number: 1, value: val }];
+      });
+    }
+    return notes;
+  }
+
   let groupSize = 1.0;
   if (timeSignature.name === '6/8') {
     groupSize = 1.5;
@@ -69,25 +111,21 @@ function applyAutomaticBeaming(rawNotes: NoteData[], timeSignature: TimeSignatur
 
   const totalQuarterBeats = timeSignature.beats * (4 / timeSignature.beatType);
   const numGroups = Math.round(totalQuarterBeats / groupSize);
-
-  const EPS = 1e-5;
+  const EPS = 1e-4;
 
   for (let g = 0; g < numGroups; g++) {
     const gStart = g * groupSize;
     const gEnd = (g + 1) * groupSize;
 
-    // Collect contiguous runs of beamable notes strictly inside [gStart, gEnd]
     let run: number[] = [];
     const flushRun = () => {
       if (run.length >= 2) {
-        // Assign level-1 beams across the run
         run.forEach((noteIdx, pos) => {
           const val: 'begin' | 'continue' | 'end' =
             pos === 0 ? 'begin' : pos === run.length - 1 ? 'end' : 'continue';
           notes[noteIdx].beam = [{ number: 1, value: val }];
         });
 
-        // Assign level-2 beams for contiguous sixteenth runs within the group
         let subRun: number[] = [];
         const flushSubRun = () => {
           if (subRun.length >= 2) {
@@ -97,14 +135,10 @@ function applyAutomaticBeaming(rawNotes: NoteData[], timeSignature: TimeSignatur
               notes[noteIdx].beam = [...(notes[noteIdx].beam || []), { number: 2, value: val }];
             });
           } else if (subRun.length === 1) {
-            // Single 16th paired with dotted-eighth gets a hook (backward if at end, forward if at start)
             const idx = subRun[0];
             const posInRun = run.indexOf(idx);
-            const hookVal = posInRun > 0 ? 'end' : 'begin';
-            // OSMD handles backward/forward hooks cleanly via standard beam when needed,
-            // omit single-note beam 2 if ambiguous to keep rendering rock-solid
             if (posInRun > 0 && notes[run[posInRun - 1]].duration === 'dotted-eighth') {
-              notes[idx].beam = [...(notes[idx].beam || []), { number: 2, value: hookVal }];
+              notes[idx].beam = [...(notes[idx].beam || []), { number: 2, value: 'end' }];
             }
           }
           subRun = [];
@@ -125,7 +159,7 @@ function applyAutomaticBeaming(rawNotes: NoteData[], timeSignature: TimeSignatur
     for (let i = 0; i < notes.length; i++) {
       const off = offsets[i];
       const insideGroup = off.start >= gStart - EPS && off.end <= gEnd + EPS;
-      if (insideGroup && isBeamable(notes[i])) {
+      if (insideGroup && isRegularBeamable(notes[i])) {
         run.push(i);
       } else {
         flushRun();
@@ -153,9 +187,11 @@ function compileSingleNoteElement(
   staff: number,
   isChordMember: boolean,
   accidentalState: Map<string, number>,
+  prevBarAltered: Map<string, number>,
+  currentBarAltered: Map<string, number>,
   keyFifths: number
 ): string {
-  const { divisions, xmlType, hasDot } = DURATION_SPECS[note.duration];
+  const { divisions, xmlType, hasDot, isTriplet } = DURATION_SPECS[note.duration];
 
   let xml = '      <note>\n';
 
@@ -163,20 +199,28 @@ function compileSingleNoteElement(
     xml += '        <chord/>\n';
   }
 
-  let accidentalTag: string | null = null;
+  let accidentalTag: { name: string; cautionary: boolean } | null = null;
 
   if (!pitch) {
     xml += '        <rest/>\n';
   } else {
     const alter = pitch.alter || 0;
     const stateKey = `${pitch.step}${pitch.octave}`;
-    const activeAlter = accidentalState.has(stateKey)
-      ? accidentalState.get(stateKey)!
-      : getKeySigStepAlter(pitch.step, keyFifths);
+    const keySigAlter = getKeySigStepAlter(pitch.step, keyFifths);
+    const hasBarState = accidentalState.has(stateKey);
+    const activeAlter = hasBarState ? accidentalState.get(stateKey)! : keySigAlter;
 
     if (alter !== activeAlter) {
-      accidentalTag = alterToAccidentalName(alter);
+      accidentalTag = { name: alterToAccidentalName(alter), cautionary: false };
       accidentalState.set(stateKey, alter);
+    } else if (!hasBarState && alter === keySigAlter && prevBarAltered.has(stateKey)) {
+      // Courtesy accidental: pitch returns to key signature in the measure immediately following an alteration
+      accidentalTag = { name: alterToAccidentalName(alter), cautionary: true };
+      accidentalState.set(stateKey, alter);
+    }
+
+    if (alter !== keySigAlter) {
+      currentBarAltered.set(stateKey, alter);
     }
 
     xml += '        <pitch>\n';
@@ -206,7 +250,15 @@ function compileSingleNoteElement(
     xml += '        <dot/>\n';
   }
   if (accidentalTag) {
-    xml += `        <accidental>${accidentalTag}</accidental>\n`;
+    xml += accidentalTag.cautionary
+      ? `        <accidental cautionary="yes">${accidentalTag.name}</accidental>\n`
+      : `        <accidental>${accidentalTag.name}</accidental>\n`;
+  }
+  if (isTriplet) {
+    xml += '        <time-modification>\n';
+    xml += '          <actual-notes>3</actual-notes>\n';
+    xml += '          <normal-notes>2</normal-notes>\n';
+    xml += '        </time-modification>\n';
   }
   xml += `        <staff>${staff}</staff>\n`;
 
@@ -217,13 +269,14 @@ function compileSingleNoteElement(
     });
   }
 
-  // Notations: ties, slurs, articulations
+  // Notations: ties, slurs, tuplets, articulations
   const hasTieNotation = Boolean(pitch && note.tie);
   const hasSlurNotation = !isChordMember && Boolean(note.slurStart || note.slurStop);
+  const hasTupletNotation = !isChordMember && Boolean(note.tuplet);
   const hasArticulations =
     !isChordMember && Boolean(note.articulations && note.articulations.length > 0);
 
-  if (hasTieNotation || hasSlurNotation || hasArticulations) {
+  if (hasTieNotation || hasSlurNotation || hasTupletNotation || hasArticulations) {
     xml += '        <notations>\n';
     if (hasTieNotation) {
       if (note.tie === 'stop' || note.tie === 'continue') {
@@ -236,6 +289,12 @@ function compileSingleNoteElement(
     if (hasSlurNotation) {
       if (note.slurStart) xml += '          <slur type="start" number="1"/>\n';
       if (note.slurStop) xml += '          <slur type="stop" number="1"/>\n';
+    }
+    if (hasTupletNotation && note.tuplet) {
+      xml +=
+        note.tuplet === 'start'
+          ? '          <tuplet type="start" bracket="no"/>\n'
+          : '          <tuplet type="stop"/>\n';
     }
     if (hasArticulations && note.articulations) {
       xml += '          <articulations>\n';
@@ -256,11 +315,23 @@ function compileNoteDataXml(
   voice: number,
   staff: number,
   accidentalState: Map<string, number>,
+  prevBarAltered: Map<string, number>,
+  currentBarAltered: Map<string, number>,
   keyFifths: number
 ): string {
   const pitches = resolvePitchList(note);
   if (pitches.length === 0) {
-    return compileSingleNoteElement(null, note, voice, staff, false, accidentalState, keyFifths);
+    return compileSingleNoteElement(
+      null,
+      note,
+      voice,
+      staff,
+      false,
+      accidentalState,
+      prevBarAltered,
+      currentBarAltered,
+      keyFifths
+    );
   }
 
   let xml = '';
@@ -272,6 +343,8 @@ function compileNoteDataXml(
       staff,
       idx > 0,
       accidentalState,
+      prevBarAltered,
+      currentBarAltered,
       keyFifths
     );
   });
@@ -303,11 +376,18 @@ export function compileMusicXml(piece: MusicPiece): string {
   xml += '  <part id="P1">\n';
 
   const totalMeasures = piece.measures.length;
+  let prevTrebleAltered = new Map<string, number>();
+  let prevBassAltered = new Map<string, number>();
 
   piece.measures.forEach((measure, idx) => {
     const isFirst = idx === 0;
     const isLast = idx === totalMeasures - 1;
-    xml += `    <measure number="${measure.measureNumber}">\n`;
+    const implicitAttr = measure.isPickup ? ' implicit="yes"' : '';
+    xml += `    <measure number="${measure.measureNumber}"${implicitAttr}>\n`;
+
+    if (measure.systemBreak && !isFirst) {
+      xml += '      <print new-system="yes"/>\n';
+    }
 
     // Measure attributes (First measure setup)
     if (isFirst) {
@@ -344,11 +424,10 @@ export function compileMusicXml(piece: MusicPiece): string {
 
     // Metronome mark on the opening measure
     if (isFirst && piece.tempo) {
-      const beatUnit = piece.timeSignature.name === '6/8' ? 'quarter' : 'quarter';
       xml += '      <direction placement="above">\n';
       xml += '        <direction-type>\n';
       xml += '          <metronome parentheses="yes">\n';
-      xml += `            <beat-unit>${beatUnit}</beat-unit>\n`;
+      xml += '            <beat-unit>quarter</beat-unit>\n';
       if (piece.timeSignature.name === '6/8') {
         xml += '            <beat-unit-dot/>\n';
       }
@@ -357,6 +436,16 @@ export function compileMusicXml(piece: MusicPiece): string {
       xml += '        </direction-type>\n';
       xml += '        <staff>1</staff>\n';
       xml += `        <sound tempo="${piece.tempo}"/>\n`;
+      xml += '      </direction>\n';
+    }
+
+    // Expressive italic text (e.g. rit., cantabile, espressivo)
+    if (measure.expressionText) {
+      xml += '      <direction placement="below">\n';
+      xml += '        <direction-type>\n';
+      xml += `          <words font-style="italic">${escapeXml(measure.expressionText)}</words>\n`;
+      xml += '        </direction-type>\n';
+      xml += '        <staff>1</staff>\n';
       xml += '      </direction>\n';
     }
 
@@ -391,31 +480,80 @@ export function compileMusicXml(piece: MusicPiece): string {
       }
     }
 
-    // Track accidentals independently per staff per measure
+    // Track accidentals independently per staff per measure (plus previous bar for courtesy accidentals)
     const trebleAccidentals = new Map<string, number>();
     const bassAccidentals = new Map<string, number>();
+    const currTrebleAltered = new Map<string, number>();
+    const currBassAltered = new Map<string, number>();
 
     // Apply automatic metric beaming to Treble Notes
-    const beamedTrebleNotes = applyAutomaticBeaming(measure.trebleNotes, piece.timeSignature);
+    const beamedTrebleNotes = applyAutomaticBeaming(
+      measure.trebleNotes,
+      piece.timeSignature,
+      Boolean(measure.isPickup)
+    );
 
     // Treble Notes (Voice 1, Staff 1)
     let trebleTotalDivisions = 0;
     beamedTrebleNotes.forEach(n => {
       const { divisions } = DURATION_SPECS[n.duration];
       trebleTotalDivisions += divisions;
-      xml += compileNoteDataXml(n, 1, 1, trebleAccidentals, piece.keyFifths);
+      xml += compileNoteDataXml(
+        n,
+        1,
+        1,
+        trebleAccidentals,
+        prevTrebleAltered,
+        currTrebleAltered,
+        piece.keyFifths
+      );
     });
 
     // Backup to start of measure for Bass Clef
     xml += `      <backup>\n        <duration>${trebleTotalDivisions}</duration>\n      </backup>\n`;
 
+    // Pedal start/change marker right at beat 1 of Staff 2
+    if (measure.pedal === 'start' || measure.pedal === 'change') {
+      xml += '      <direction placement="below">\n';
+      xml += '        <direction-type>\n';
+      xml += `          <pedal type="${measure.pedal}" line="yes"/>\n`;
+      xml += '        </direction-type>\n';
+      xml += '        <staff>2</staff>\n';
+      xml += '      </direction>\n';
+    }
+
     // Apply automatic metric beaming to Bass Notes
-    const beamedBassNotes = applyAutomaticBeaming(measure.bassNotes, piece.timeSignature);
+    const beamedBassNotes = applyAutomaticBeaming(
+      measure.bassNotes,
+      piece.timeSignature,
+      Boolean(measure.isPickup)
+    );
 
     // Bass Notes (Voice 2, Staff 2)
     beamedBassNotes.forEach(n => {
-      xml += compileNoteDataXml(n, 2, 2, bassAccidentals, piece.keyFifths);
+      xml += compileNoteDataXml(
+        n,
+        2,
+        2,
+        bassAccidentals,
+        prevBassAltered,
+        currBassAltered,
+        piece.keyFifths
+      );
     });
+
+    // Pedal stop marker at the end of Staff 2 so the bracket covers the full measure
+    if (measure.pedal === 'stop') {
+      xml += '      <direction placement="below">\n';
+      xml += '        <direction-type>\n';
+      xml += '          <pedal type="stop" line="yes"/>\n';
+      xml += '        </direction-type>\n';
+      xml += '        <staff>2</staff>\n';
+      xml += '      </direction>\n';
+    }
+
+    prevTrebleAltered = currTrebleAltered;
+    prevBassAltered = currBassAltered;
 
     // Final double barline on last measure
     if (isLast) {

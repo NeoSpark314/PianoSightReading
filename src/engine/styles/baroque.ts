@@ -11,48 +11,38 @@ import {
   TimeSignature
 } from '../types';
 import { StyleRealizer } from './types';
-import { DURATION_SPECS, makeNote, makeRest } from '../durationUtils';
+import { DURATION_SPECS, getFullMeasureDuration, makeNote, makeRest, makeTriplet } from '../durationUtils';
 import { chooseBassNote } from '../voiceLeading';
 import {
-  ScaleMode,
-  createPitch,
   getChordTonesInRange,
   getClosestChordTone,
   getKeyInfo,
   getScaleDegreePitch,
-  stepOffsetToPitch
+  stepScaleForEvent
 } from '../pitchUtils';
-
-// Strict hand separation: LH never crosses above B3, RH never dips below C4
-const LH_MAX_MIDI = 59; // B3
-const RH_MIN_MIDI = 60; // C4
 
 interface BaroqueSubjectCell {
   duration: NoteDuration;
   isRest?: boolean;
-  /**
-   * 'anchor'     : chord tone near target register (beats 1 & 3)
-   * 'chordStep'  : move by delta chord tones
-   * 'scaleStep'  : move by delta diatonic steps (bounded without octave-wrapping)
-   * 'returnAnchor': return to the initial beat-1 anchor pitch (bariolage / mordent)
-   */
+  isTripletBeat?: boolean;
   motion: 'anchor' | 'chordStep' | 'scaleStep' | 'returnAnchor';
   delta?: number;
 }
 
 interface BaroqueSubject {
   id: string;
+  meter: '4/4' | '3/4';
   minDifficulty: DifficultyLevel;
   maxDifficulty?: DifficultyLevel;
   cells: BaroqueSubjectCell[];
 }
 
-// Curated idiomatic Baroque 4/4 subjects (Anna Magdalena -> Little Preludes -> Two-Part Inventions).
-// Every subject sums to exactly 4.0 quarter beats and anchors beat 3 (offset 2.0) to a chord tone.
+// Curated idiomatic Baroque 4/4 & 3/4 subjects (Anna Magdalena -> Little Preludes -> Two-Part Inventions).
 const BAROQUE_SUBJECTS: BaroqueSubject[] = [
-  // --- Level 1: Anna Magdalena / Easy Canon ---
+  // --- 4/4 Level 1 ---
   {
     id: 'canon-walk',
+    meter: '4/4',
     minDifficulty: 1,
     maxDifficulty: 2,
     cells: [
@@ -65,6 +55,7 @@ const BAROQUE_SUBJECTS: BaroqueSubject[] = [
   },
   {
     id: 'rest-entry-canon',
+    meter: '4/4',
     minDifficulty: 1,
     maxDifficulty: 2,
     cells: [
@@ -76,7 +67,8 @@ const BAROQUE_SUBJECTS: BaroqueSubject[] = [
     ]
   },
   {
-    id: 'triadic-minuet',
+    id: 'triadic-minuet-44',
+    meter: '4/4',
     minDifficulty: 1,
     maxDifficulty: 2,
     cells: [
@@ -89,6 +81,7 @@ const BAROQUE_SUBJECTS: BaroqueSubject[] = [
   },
   {
     id: 'dotted-baroque',
+    meter: '4/4',
     minDifficulty: 1,
     maxDifficulty: 2,
     cells: [
@@ -99,9 +92,10 @@ const BAROQUE_SUBJECTS: BaroqueSubject[] = [
     ]
   },
 
-  // --- Level 2: Little Preludes / Easy Two-Part Inventions ---
+  // --- 4/4 Level 2 ---
   {
     id: 'invention-rest-eighths',
+    meter: '4/4',
     minDifficulty: 2,
     cells: [
       { duration: 'eighth', isRest: true, motion: 'anchor' },
@@ -116,6 +110,7 @@ const BAROQUE_SUBJECTS: BaroqueSubject[] = [
   },
   {
     id: 'arpeggio-wave',
+    meter: '4/4',
     minDifficulty: 2,
     cells: [
       { duration: 'eighth', motion: 'anchor' },
@@ -129,19 +124,8 @@ const BAROQUE_SUBJECTS: BaroqueSubject[] = [
     ]
   },
   {
-    id: 'dotted-imitation',
-    minDifficulty: 2,
-    cells: [
-      { duration: 'dotted-quarter', motion: 'anchor' },
-      { duration: 'eighth', motion: 'scaleStep', delta: 1 },
-      { duration: 'eighth', motion: 'anchor' },
-      { duration: 'eighth', motion: 'scaleStep', delta: -1 },
-      { duration: 'eighth', motion: 'scaleStep', delta: -1 },
-      { duration: 'eighth', motion: 'scaleStep', delta: 1 }
-    ]
-  },
-  {
     id: 'bariolage-figure',
+    meter: '4/4',
     minDifficulty: 2,
     cells: [
       { duration: 'eighth', motion: 'anchor' },
@@ -155,9 +139,10 @@ const BAROQUE_SUBJECTS: BaroqueSubject[] = [
     ]
   },
 
-  // --- Level 3: Two-Part Inventions (16ths, Mordents, Turns, Dotted-8th+16th) ---
+  // --- 4/4 Level 3 ---
   {
     id: 'invention-mordent-entry',
+    meter: '4/4',
     minDifficulty: 3,
     cells: [
       { duration: 'eighth', isRest: true, motion: 'anchor' },
@@ -172,14 +157,12 @@ const BAROQUE_SUBJECTS: BaroqueSubject[] = [
     ]
   },
   {
-    id: 'invention-sixteenth-run',
+    id: 'invention-triplet-subject',
+    meter: '4/4',
     minDifficulty: 3,
     cells: [
       { duration: 'quarter', motion: 'anchor' },
-      { duration: 'sixteenth', motion: 'scaleStep', delta: 1 },
-      { duration: 'sixteenth', motion: 'scaleStep', delta: 1 },
-      { duration: 'sixteenth', motion: 'scaleStep', delta: 1 },
-      { duration: 'sixteenth', motion: 'scaleStep', delta: 1 },
+      { duration: 'quarter', isTripletBeat: true, motion: 'scaleStep', delta: 1 },
       { duration: 'eighth', motion: 'anchor' },
       { duration: 'eighth', motion: 'scaleStep', delta: -1 },
       { duration: 'quarter', motion: 'chordStep', delta: -1 }
@@ -187,6 +170,7 @@ const BAROQUE_SUBJECTS: BaroqueSubject[] = [
   },
   {
     id: 'french-dotted-invention',
+    meter: '4/4',
     minDifficulty: 3,
     cells: [
       { duration: 'dotted-eighth', motion: 'anchor' },
@@ -199,6 +183,7 @@ const BAROQUE_SUBJECTS: BaroqueSubject[] = [
   },
   {
     id: 'bach-turn-subject',
+    meter: '4/4',
     minDifficulty: 3,
     cells: [
       { duration: 'quarter', motion: 'anchor' },
@@ -210,6 +195,79 @@ const BAROQUE_SUBJECTS: BaroqueSubject[] = [
       { duration: 'eighth', motion: 'scaleStep', delta: -1 },
       { duration: 'eighth', motion: 'scaleStep', delta: -1 },
       { duration: 'eighth', motion: 'scaleStep', delta: 1 }
+    ]
+  },
+
+  // --- 3/4 Baroque Minuet / Dance Subjects ---
+  {
+    id: 'bach-minuet-step',
+    meter: '3/4',
+    minDifficulty: 1,
+    maxDifficulty: 2,
+    cells: [
+      { duration: 'quarter', motion: 'anchor' },
+      { duration: 'eighth', motion: 'scaleStep', delta: 1 },
+      { duration: 'eighth', motion: 'scaleStep', delta: 1 },
+      { duration: 'eighth', motion: 'scaleStep', delta: 1 },
+      { duration: 'eighth', motion: 'scaleStep', delta: -1 }
+    ]
+  },
+  {
+    id: 'bach-minuet-triad',
+    meter: '3/4',
+    minDifficulty: 1,
+    maxDifficulty: 2,
+    cells: [
+      { duration: 'quarter', motion: 'anchor' },
+      { duration: 'quarter', motion: 'chordStep', delta: 1 },
+      { duration: 'quarter', motion: 'chordStep', delta: -1 }
+    ]
+  },
+  {
+    id: 'baroque-sarabande-34',
+    meter: '3/4',
+    minDifficulty: 2,
+    cells: [
+      { duration: 'dotted-quarter', motion: 'anchor' },
+      { duration: 'eighth', motion: 'scaleStep', delta: 1 },
+      { duration: 'eighth', motion: 'scaleStep', delta: -1 },
+      { duration: 'eighth', motion: 'scaleStep', delta: -1 }
+    ]
+  },
+  {
+    id: 'baroque-passepied-34',
+    meter: '3/4',
+    minDifficulty: 2,
+    cells: [
+      { duration: 'eighth', motion: 'anchor' },
+      { duration: 'eighth', motion: 'chordStep', delta: 1 },
+      { duration: 'eighth', motion: 'scaleStep', delta: -1 },
+      { duration: 'eighth', motion: 'scaleStep', delta: -1 },
+      { duration: 'quarter', motion: 'chordStep', delta: -1 }
+    ]
+  },
+  {
+    id: 'invention-minuet-triplet',
+    meter: '3/4',
+    minDifficulty: 3,
+    cells: [
+      { duration: 'quarter', motion: 'anchor' },
+      { duration: 'quarter', isTripletBeat: true, motion: 'scaleStep', delta: 1 },
+      { duration: 'eighth', motion: 'scaleStep', delta: -1 },
+      { duration: 'eighth', motion: 'scaleStep', delta: -1 }
+    ]
+  },
+  {
+    id: 'polonaise-flourish-34',
+    meter: '3/4',
+    minDifficulty: 3,
+    cells: [
+      { duration: 'eighth', motion: 'anchor' },
+      { duration: 'sixteenth', motion: 'scaleStep', delta: 1 },
+      { duration: 'sixteenth', motion: 'scaleStep', delta: -1 },
+      { duration: 'eighth', motion: 'chordStep', delta: 1 },
+      { duration: 'eighth', motion: 'scaleStep', delta: -1 },
+      { duration: 'quarter', motion: 'chordStep', delta: -1 }
     ]
   }
 ];
@@ -234,6 +292,22 @@ function getLastPitch(notes: NoteData[]): NotePitch | null {
   return null;
 }
 
+function getMaxMidi(notes: NoteData[]): number {
+  let max = -1;
+  for (const n of notes) {
+    if (!n.isRest && n.pitch && n.pitch.midi > max) max = n.pitch.midi;
+  }
+  return max;
+}
+
+function getMinMidi(notes: NoteData[]): number {
+  let min = 999;
+  for (const n of notes) {
+    if (!n.isRest && n.pitch && n.pitch.midi < min) min = n.pitch.midi;
+  }
+  return min;
+}
+
 function getPitchAtBeat(notes: NoteData[], targetBeat: number): NotePitch | null {
   let offset = 0;
   for (const n of notes) {
@@ -246,69 +320,6 @@ function getPitchAtBeat(notes: NoteData[], targetBeat: number): NotePitch | null
   return null;
 }
 
-function getScaleModeForBaroque(
-  functionName: string,
-  isMinor: boolean,
-  stepDir: number
-): ScaleMode {
-  if (!isMinor) return 'natural';
-  if (functionName.startsWith('V') || functionName.startsWith('vii')) {
-    return stepDir > 0 ? 'melodic' : 'harmonic';
-  }
-  return 'natural';
-}
-
-/**
- * Steps diatonically within [minMidi, maxMidi] WITHOUT octave-teleporting.
- * Also avoids augmented 2nds in minor keys by switching to melodic/natural mode if a step spans 3 semitones.
- */
-function stepBaroqueScale(
-  current: NotePitch,
-  stepDelta: number,
-  keyKey: string,
-  ev: HarmonicEvent,
-  minMidi: number,
-  maxMidi: number
-): NotePitch {
-  if (stepDelta === 0) return current;
-  const keyInfo = getKeyInfo(keyKey);
-  const mode = getScaleModeForBaroque(ev.functionName, keyInfo.isMinor, stepDelta);
-
-  let next = stepOffsetToPitch(current, stepDelta, keyKey, mode);
-
-  // Avoid melodic augmented 2nd (3 semitones for a single diatonic step in harmonic minor)
-  if (keyInfo.isMinor && Math.abs(stepDelta) === 1 && Math.abs(next.midi - current.midi) === 3) {
-    const altMode: ScaleMode = stepDelta > 0 ? 'melodic' : 'natural';
-    next = stepOffsetToPitch(current, stepDelta, keyKey, altMode);
-  }
-
-  // If stepping out of range, reflect direction instead of wrapping by 12 semitones
-  if (next.midi < minMidi || next.midi > maxMidi) {
-    const altMode = getScaleModeForBaroque(ev.functionName, keyInfo.isMinor, -stepDelta);
-    const reflected = stepOffsetToPitch(current, -stepDelta, keyKey, altMode);
-    if (reflected.midi >= minMidi && reflected.midi <= maxMidi) {
-      return reflected;
-    }
-    return current;
-  }
-
-  // Preserve secondary-dominant accidental if stepping onto the chord's altered degree (e.g. F# in V/V)
-  if (ev.functionName.includes('/')) {
-    const matchingChordTone = ev.chord.pitches.find(cp => cp.step === next.step);
-    if (matchingChordTone && (matchingChordTone.alter || 0) !== (next.alter || 0)) {
-      const adjusted = createPitch(next.step, matchingChordTone.alter || 0, next.octave);
-      if (adjusted.midi >= minMidi && adjusted.midi <= maxMidi) {
-        return adjusted;
-      }
-    }
-  }
-
-  return next;
-}
-
-/**
- * Moves by delta chord tones strictly within [minMidi, maxMidi] without wrapping.
- */
 function stepChordToneBounded(
   current: NotePitch,
   chordPitches: NotePitch[],
@@ -364,11 +375,6 @@ function isParallelPerfect(
   return lowDir !== 0 && lowDir === highDir;
 }
 
-/**
- * Selects the best consonant chord tone for a voice against an optional other-voice pitch,
- * preferring imperfect consonances (3rds/6ths/10ths), smooth voice-leading, contrary motion,
- * and avoiding parallel 5ths/octaves.
- */
 function pickConsonantChordTone(
   chord: ChordDefinition,
   targetMidi: number,
@@ -385,8 +391,6 @@ function pickConsonantChordTone(
     return getClosestChordTone(targetMidi, chord.pitches, minMidi, maxMidi);
   }
 
-  // On beat 1 for bass, strongly respect explicit chord inversions (e.g. ii6, V6, I64)
-  // as long as at least one inverted bass candidate is consonant with the upper voice
   if (isBassVoice && preferBassPitch && chord.bassPitch) {
     const bp = chord.bassPitch;
     const invCandidates = candidates.filter(
@@ -417,13 +421,13 @@ function pickConsonantChordTone(
     if (otherPitch) {
       const iv = Math.abs(otherPitch.midi - cand.midi) % 12;
       if (!isConsonantInterval(cand.midi, otherPitch.midi)) {
-        score += 120; // Hard avoidance of strong-beat dissonance
+        score += 120;
       } else if (iv === 3 || iv === 4 || iv === 8 || iv === 9) {
-        score -= 4.5; // Reward rich Baroque 3rds, 6ths, and 10ths
+        score -= 4.5;
       } else if (iv === 0) {
-        score += 3.5; // Slight penalty for hollow octaves mid-phrase
+        score += 3.5;
       } else if (iv === 7) {
-        score += 1.5; // Slight preference for 3rds/6ths over bare 5ths
+        score += 1.5;
       }
 
       if (prevSelfMidi !== null && prevOtherMidi !== null) {
@@ -433,10 +437,9 @@ function pickConsonantChordTone(
         const cHigh = Math.max(cand.midi, otherPitch.midi);
 
         if (isParallelPerfect(pLow, pHigh, cLow, cHigh)) {
-          score += 80; // Avoid parallel 5ths and octaves
+          score += 80;
         }
 
-        // Reward contrary motion!
         const selfDir = Math.sign(cand.midi - prevSelfMidi);
         const otherDir = Math.sign(otherPitch.midi - prevOtherMidi);
         if (selfDir !== 0 && otherDir !== 0 && selfDir === -otherDir) {
@@ -454,10 +457,6 @@ function pickConsonantChordTone(
   return best;
 }
 
-/**
- * Applies idiomatic Baroque keyboard articulation:
- * detach quarter-note leaps (>= 3 semitones), keep stepwise runs legato.
- */
 function applyBaroqueArticulation(notes: NoteData[]): NoteData[] {
   return notes.map((n, idx) => {
     if (n.isRest || n.tie || n.duration !== 'quarter') return n;
@@ -479,10 +478,6 @@ function applyBaroqueArticulation(notes: NoteData[]): NoteData[] {
   });
 }
 
-/**
- * Realizes a 1-bar Baroque subject in either RH or LH, strictly honoring split-harmony events
- * and keeping strong beats anchored to chord tones.
- */
 function realizeBaroqueSubject(
   subject: BaroqueSubject,
   events: HarmonicEvent[],
@@ -515,17 +510,29 @@ function realizeBaroqueSubject(
       continue;
     }
 
+    if (cell.isTripletBeat) {
+      const d = (cell.delta ?? 1) * dirSign;
+      const t1 = !hasSounded
+        ? curr
+        : stepScaleForEvent(curr, d, keyKey, ev, minMidi, maxMidi);
+      const t2 = stepScaleForEvent(t1, d, keyKey, ev, minMidi, maxMidi);
+      const t3 = stepScaleForEvent(t2, -d, keyKey, ev, minMidi, maxMidi);
+      notes.push(...makeTriplet([t1, t2, t3]));
+      curr = t3;
+      hasSounded = true;
+      beatOffset += 1.0;
+      continue;
+    }
+
     let nextPitch: NotePitch;
     const triadTones = ev.chord.pitches.slice(0, 3);
     if (!hasSounded) {
-      // First sounding note: anchor cleanly to active triad
       nextPitch = isBassVoice
         ? chooseBassNote(ev.chord, startTargetMidi, minMidi, maxMidi, true)
         : getClosestChordTone(startTargetMidi, triadTones, minMidi, maxMidi);
       initialAnchor = nextPitch;
       hasSounded = true;
     } else if (cell.motion === 'anchor') {
-      // Strong-beat (e.g. beat 3) triad anchor: stay smoothly connected to previous note
       nextPitch = getClosestChordTone(curr.midi, triadTones, minMidi, maxMidi);
     } else if (cell.motion === 'returnAnchor') {
       nextPitch = initialAnchor;
@@ -534,7 +541,7 @@ function realizeBaroqueSubject(
       nextPitch = stepChordToneBounded(curr, ev.chord.pitches, delta, minMidi, maxMidi);
     } else {
       const delta = (cell.delta ?? 1) * dirSign;
-      nextPitch = stepBaroqueScale(curr, delta, keyKey, ev, minMidi, maxMidi);
+      nextPitch = stepScaleForEvent(curr, delta, keyKey, ev, minMidi, maxMidi);
     }
 
     notes.push(makeNote(nextPitch, cell.duration));
@@ -545,13 +552,10 @@ function realizeBaroqueSubject(
   return applyBaroqueArticulation(notes);
 }
 
-/**
- * Builds a counterpoint-checked companion voice (countersubject / bass foundation / suspension)
- * against an already-realized active subject voice.
- */
 function buildCompanionLine(
   activeVoice: NoteData[],
   events: HarmonicEvent[],
+  timeSignature: TimeSignature,
   prevSelfMidi: number,
   prevOtherMidi: number | null,
   keyKey: string,
@@ -562,13 +566,10 @@ function buildCompanionLine(
   styleVariant: 'foundation' | 'walking' | 'suspension' | 'restEntry'
 ): NoteData[] {
   const ev1 = getActiveHarmonicEvent(events, 0);
-  const ev3 = getActiveHarmonicEvent(events, 2.0);
   const activeBeat1 = getPitchAtBeat(activeVoice, 0);
   const activeBeat2 = getPitchAtBeat(activeVoice, 1.0);
   const activeBeat3 = getPitchAtBeat(activeVoice, 2.0);
-  const activeBeat4 = getPitchAtBeat(activeVoice, 3.0);
 
-  // Beat 1 consonant chord tone
   const b1 = pickConsonantChordTone(
     ev1.chord,
     prevSelfMidi,
@@ -578,10 +579,49 @@ function buildCompanionLine(
     prevSelfMidi,
     prevOtherMidi,
     isBassVoice,
-    isBassVoice // respect chord inversions in bass
+    isBassVoice
   );
 
-  // Determine preferred contrary direction for beat 3
+  // --- 3/4 Meter Companion Line ---
+  if (timeSignature.name === '3/4') {
+    const ev3 = getActiveHarmonicEvent(events, 2.0);
+    if (styleVariant === 'foundation' && difficulty === 1 && events.length === 1) {
+      return [makeNote(b1, 'dotted-half')];
+    }
+    if (styleVariant === 'foundation') {
+      const b3 = pickConsonantChordTone(
+        ev3.chord,
+        b1.midi + (b1.midi > (minMidi + maxMidi) / 2 ? -3 : 3),
+        minMidi,
+        maxMidi,
+        activeBeat3,
+        b1.midi,
+        activeBeat1?.midi ?? prevOtherMidi,
+        isBassVoice,
+        isBassVoice && events.length === 2
+      );
+      return applyBaroqueArticulation([makeNote(b1, 'half'), makeNote(b3, 'quarter')]);
+    }
+    const dir = activeBeat1 && activeBeat3 ? -Math.sign(activeBeat3.midi - activeBeat1.midi) || 1 : 1;
+    const b2 = stepScaleForEvent(b1, dir, keyKey, ev1, minMidi, maxMidi);
+    const b3 = pickConsonantChordTone(
+      ev3.chord,
+      b2.midi + dir * 2,
+      minMidi,
+      maxMidi,
+      activeBeat3,
+      b2.midi,
+      activeBeat2?.midi ?? null,
+      isBassVoice,
+      isBassVoice && events.length === 2
+    );
+    return applyBaroqueArticulation([makeNote(b1, 'quarter'), makeNote(b2, 'quarter'), makeNote(b3, 'quarter')]);
+  }
+
+  // --- 4/4 Meter Companion Line ---
+  const ev3 = getActiveHarmonicEvent(events, 2.0);
+  const activeBeat4 = getPitchAtBeat(activeVoice, 3.0);
+
   const activeDir =
     activeBeat1 && activeBeat3 ? Math.sign(activeBeat3.midi - activeBeat1.midi) : 0;
   const targetBeat3Midi =
@@ -599,7 +639,6 @@ function buildCompanionLine(
     isBassVoice && events.length === 2
   );
 
-  // Variant 1: L1 clean half-note bass foundation (or half + two quarters)
   if (styleVariant === 'foundation') {
     if (difficulty === 1 && events.length === 1 && Math.random() < 0.55) {
       return [makeNote(b1, 'half'), makeNote(b3, 'half')];
@@ -623,9 +662,8 @@ function buildCompanionLine(
     ]);
   }
 
-  // Variant 2: Crisp Baroque rest-entry bass (half rest -> beat 3-4 pickup into bar 2 imitation)
   if (styleVariant === 'restEntry' && isBassVoice) {
-    const b4 = stepBaroqueScale(
+    const b4 = stepScaleForEvent(
       b3,
       b3.midi > (minMidi + maxMidi) / 2 ? -1 : 1,
       keyKey,
@@ -633,16 +671,10 @@ function buildCompanionLine(
       minMidi,
       maxMidi
     );
-    return applyBaroqueArticulation([
-      makeRest('half'),
-      makeNote(b3, 'quarter'),
-      makeNote(b4, 'quarter')
-    ]);
+    return applyBaroqueArticulation([makeRest('half'), makeNote(b3, 'quarter'), makeNote(b4, 'quarter')]);
   }
 
-  // Variant 3: Prepared Baroque Suspension (beat 2 tied across beat 3, resolving down by step on beat 4)
   if (styleVariant === 'suspension' && !isBassVoice && difficulty >= 2) {
-    // Pick a beat-2 pitch that is 1 step ABOVE a consonant beat-4 chord tone (classic 4-3 or 7-6 suspension)
     const b4Target = pickConsonantChordTone(
       ev3.chord,
       b1.midi - 2,
@@ -654,7 +686,7 @@ function buildCompanionLine(
       false,
       false
     );
-    const prepPitch = stepBaroqueScale(b4Target, 1, keyKey, ev1, minMidi, maxMidi);
+    const prepPitch = stepScaleForEvent(b4Target, 1, keyKey, ev1, minMidi, maxMidi);
     const prepIsValid =
       prepPitch.midi > b4Target.midi &&
       prepPitch.midi <= maxMidi &&
@@ -670,14 +702,11 @@ function buildCompanionLine(
     }
   }
 
-  // Variant 4 (default): Smooth walking quarter-note countersubject in contrary motion
   const stepDir12 = b3.midi > b1.midi ? 1 : b3.midi < b1.midi ? -1 : activeDir <= 0 ? 1 : -1;
-  let b2 = stepBaroqueScale(b1, stepDir12, keyKey, ev1, minMidi, maxMidi);
-  // If beat 1 and beat 3 are the same pitch, use a neat neighbor or chord skip on beat 2
+  let b2 = stepScaleForEvent(b1, stepDir12, keyKey, ev1, minMidi, maxMidi);
   if (b2.midi === b1.midi) {
     b2 = stepChordToneBounded(b1, ev1.chord.pitches, stepDir12, minMidi, maxMidi);
   }
-  // Avoid parallel perfect intervals on beat 2 if both voices move
   if (
     activeBeat1 &&
     activeBeat2 &&
@@ -723,33 +752,90 @@ function buildCompanionLine(
   ]);
 }
 
-/**
- * Realizes a Baroque 2-beat sequential episode (Fortspinnung) on bar 3 (phrasePos === 2),
- * strictly honoring split chords (e.g. ii6|V7, I64|V7, V/V|V7) with interlocking counterpoint.
- */
 function realizeBaroqueSequenceBar(
   hm: HarmonicMeasure,
+  timeSignature: TimeSignature,
   prevRhMidi: number,
   prevLhMidi: number,
   keyKey: string,
   difficulty: DifficultyLevel,
   lhMinMidi: number,
+  lhMaxMidi: number,
+  rhMinMidi: number,
   rhMaxMidi: number,
   isPreFinalDrive: boolean
 ): { trebleNotes: NoteData[]; bassNotes: NoteData[] } {
   const { events } = hm;
   const keyInfo = getKeyInfo(keyKey);
   const ev1 = getActiveHarmonicEvent(events, 0);
-  const ev2 = getActiveHarmonicEvent(events, 2.0);
+  const ev2 = getActiveHarmonicEvent(events, timeSignature.name === '3/4' ? 2.0 : 2.0);
 
-  // --- Special case: Bar 7 (pre-final authentic cadence drive) ---
+  // --- 3/4 Meter Sequence / Pre-Cadential Bar ---
+  if (timeSignature.name === '3/4') {
+    const lh1 = chooseBassNote(ev1.chord, prevLhMidi, lhMinMidi, lhMaxMidi, true);
+    const lh2 = stepScaleForEvent(lh1, lh1.midi > 52 ? -1 : 1, keyKey, ev1, lhMinMidi, lhMaxMidi);
+    const lh3 = chooseBassNote(ev2.chord, lh2.midi, lhMinMidi, lhMaxMidi, false);
+    const bassNotes = applyBaroqueArticulation([
+      makeNote(lh1, 'quarter'),
+      makeNote(lh2, 'quarter'),
+      makeNote(lh3, 'quarter')
+    ]);
+
+    const dynamicRhMin = Math.max(rhMinMidi, getMaxMidi(bassNotes) + 2);
+    const rh1 = pickConsonantChordTone(
+      ev1.chord,
+      prevRhMidi,
+      dynamicRhMin,
+      rhMaxMidi,
+      lh1,
+      prevRhMidi,
+      prevLhMidi,
+      false,
+      false
+    );
+    const dir = rh1.midi > rhMaxMidi - 5 ? -1 : 1;
+
+    if (isPreFinalDrive) {
+      const ltBase = getScaleDegreePitch(keyKey, 7, 4, keyInfo.isMinor ? 'harmonic' : 'natural');
+      const lt = getClosestChordTone(rh1.midi, [ltBase], dynamicRhMin, rhMaxMidi - 2);
+      const rh1b = stepScaleForEvent(rh1, dir, keyKey, ev1, dynamicRhMin, rhMaxMidi);
+      const rh2 = stepScaleForEvent(rh1b, -dir, keyKey, ev1, dynamicRhMin, rhMaxMidi);
+      const rh2b = stepScaleForEvent(rh2, -1, keyKey, ev1, dynamicRhMin, rhMaxMidi);
+      const trebleNotes =
+        difficulty === 1
+          ? [makeNote(rh1, 'quarter'), makeNote(rh2, 'quarter'), makeNote(lt, 'quarter')]
+          : [
+              makeNote(rh1, 'eighth'),
+              makeNote(rh1b, 'eighth'),
+              makeNote(rh2, 'eighth'),
+              makeNote(rh2b, 'eighth'),
+              makeNote(lt, 'quarter')
+            ];
+      return { trebleNotes, bassNotes };
+    }
+
+    const r2 = stepScaleForEvent(rh1, dir, keyKey, ev1, dynamicRhMin, rhMaxMidi);
+    const r3 = stepScaleForEvent(r2, dir, keyKey, ev1, dynamicRhMin, rhMaxMidi);
+    const r4 = stepScaleForEvent(r3, -dir, keyKey, ev1, dynamicRhMin, rhMaxMidi);
+    const r5 = pickConsonantChordTone(ev2.chord, r4.midi, dynamicRhMin, rhMaxMidi, lh3, r4.midi, lh2.midi, false, false);
+    const trebleNotes =
+      difficulty === 1
+        ? [makeNote(rh1, 'quarter'), makeNote(r2, 'eighth'), makeNote(r3, 'eighth'), makeNote(r5, 'quarter')]
+        : [
+            makeNote(rh1, 'eighth'),
+            makeNote(r2, 'eighth'),
+            makeNote(r3, 'eighth'),
+            makeNote(r4, 'eighth'),
+            makeNote(r5, 'quarter')
+          ];
+    return { trebleNotes, bassNotes };
+  }
+
+  // --- 4/4 Pre-final authentic cadence drive ---
   if (isPreFinalDrive) {
-    // LH plays crisp bass motion: beats 1-2 on ev1 (e.g. ii6 / IV / I64), beats 3-4 on V7/V with octave drop or stepwise dominant
-    const lh1 = chooseBassNote(ev1.chord, prevLhMidi, lhMinMidi, LH_MAX_MIDI, true);
-    const lh2 = stepBaroqueScale(lh1, lh1.midi > 52 ? -1 : 1, keyKey, ev1, lhMinMidi, LH_MAX_MIDI);
-
-    // Dominant root on beat 3 (e.g., G3 -> G2 octave drop or G2 -> B2 leading motion)
-    const domRootHigh = getClosestChordTone(55, [ev2.chord.pitches[0]], lhMinMidi, LH_MAX_MIDI);
+    const lh1 = chooseBassNote(ev1.chord, prevLhMidi, lhMinMidi, lhMaxMidi, true);
+    const lh2 = stepScaleForEvent(lh1, lh1.midi > 52 ? -1 : 1, keyKey, ev1, lhMinMidi, lhMaxMidi);
+    const domRootHigh = getClosestChordTone(55, [ev2.chord.pitches[0]], lhMinMidi, lhMaxMidi);
     const domRootLow = getClosestChordTone(
       domRootHigh.midi - 12,
       [ev2.chord.pitches[0]],
@@ -760,7 +846,7 @@ function realizeBaroqueSequenceBar(
     const lh4 =
       domRootLow.midi < lh3.midi && domRootLow.midi >= lhMinMidi
         ? domRootLow
-        : getClosestChordTone(lh3.midi + 4, ev2.chord.pitches, lhMinMidi, LH_MAX_MIDI);
+        : getClosestChordTone(lh3.midi + 4, ev2.chord.pitches, lhMinMidi, lhMaxMidi);
 
     const bassNotes = applyBaroqueArticulation([
       makeNote(lh1, 'quarter'),
@@ -769,11 +855,11 @@ function realizeBaroqueSequenceBar(
       makeNote(lh4, 'quarter')
     ]);
 
-    // RH: beats 1-2 consonant approach over ev1; beats 3-4 idiomatic Baroque cadential formula ending on leading tone (scale degree 7)
+    const dynamicRhMin = Math.max(rhMinMidi, getMaxMidi(bassNotes) + 2);
     const rh1 = pickConsonantChordTone(
       ev1.chord,
       prevRhMidi,
-      RH_MIN_MIDI,
+      dynamicRhMin,
       rhMaxMidi,
       lh1,
       prevRhMidi,
@@ -791,17 +877,16 @@ function realizeBaroqueSequenceBar(
     const leadingTone = getClosestChordTone(
       rh1.midi,
       [leadingToneBase],
-      RH_MIN_MIDI,
+      dynamicRhMin,
       rhMaxMidi - 2
     );
-    const supertonic = stepBaroqueScale(leadingTone, 2, keyKey, ev2, RH_MIN_MIDI, rhMaxMidi);
-    const tonicAbove = stepBaroqueScale(leadingTone, 1, keyKey, ev2, RH_MIN_MIDI, rhMaxMidi);
+    const supertonic = stepScaleForEvent(leadingTone, 2, keyKey, ev2, dynamicRhMin, rhMaxMidi);
+    const tonicAbove = stepScaleForEvent(leadingTone, 1, keyKey, ev2, dynamicRhMin, rhMaxMidi);
 
-    // Pick beat-3 RH pitch consonant with lh3 (dominant root -> supertonic 2 or dominant 5 or leading tone 7)
     const rh3 = pickConsonantChordTone(
       ev2.chord,
       supertonic.midi,
-      RH_MIN_MIDI,
+      dynamicRhMin,
       rhMaxMidi,
       lh3,
       rh1.midi,
@@ -812,13 +897,12 @@ function realizeBaroqueSequenceBar(
 
     let trebleNotes: NoteData[];
     if (difficulty === 1) {
-      // L1: clean quarter-note cadential drive ending on leading tone
-      const rh2 = stepBaroqueScale(
+      const rh2 = stepScaleForEvent(
         rh1,
         rh3.midi >= rh1.midi ? 1 : -1,
         keyKey,
         ev1,
-        RH_MIN_MIDI,
+        dynamicRhMin,
         rhMaxMidi
       );
       trebleNotes = [
@@ -828,17 +912,15 @@ function realizeBaroqueSequenceBar(
         makeNote(leadingTone, 'quarter')
       ];
     } else if (difficulty === 3) {
-      // L3: Baroque written-out cadential trill/turn into the leading tone!
-      const rh1b = stepBaroqueScale(rh1, 1, keyKey, ev1, RH_MIN_MIDI, rhMaxMidi);
-      const rh1c = stepBaroqueScale(rh1b, -1, keyKey, ev1, RH_MIN_MIDI, rhMaxMidi);
-      const rh1d = stepBaroqueScale(rh1c, -1, keyKey, ev1, RH_MIN_MIDI, rhMaxMidi);
-      const upperAux = stepBaroqueScale(rh3, 1, keyKey, ev2, RH_MIN_MIDI, rhMaxMidi);
+      const rh1b = stepScaleForEvent(rh1, 1, keyKey, ev1, dynamicRhMin, rhMaxMidi);
+      const rh1c = stepScaleForEvent(rh1b, -1, keyKey, ev1, dynamicRhMin, rhMaxMidi);
+      const rh1d = stepScaleForEvent(rh1c, -1, keyKey, ev1, dynamicRhMin, rhMaxMidi);
+      const upperAux = stepScaleForEvent(rh3, 1, keyKey, ev2, dynamicRhMin, rhMaxMidi);
       trebleNotes = [
         makeNote(rh1, 'eighth'),
         makeNote(rh1b, 'eighth'),
         makeNote(rh1c, 'eighth'),
         makeNote(rh1d, 'eighth'),
-        // Beat 3: written-out Baroque trill (four 16ths on rh3/upperAux) -> Beat 4: dotted-8th + 16th or two 8ths to leading tone
         makeNote(rh3, 'sixteenth'),
         makeNote(upperAux, 'sixteenth'),
         makeNote(rh3, 'sixteenth'),
@@ -847,11 +929,10 @@ function realizeBaroqueSequenceBar(
         makeNote(leadingTone, 'eighth')
       ];
     } else {
-      // L2: Flowing eighth-note Baroque cadential turn landing on leading tone
-      const rh1b = stepBaroqueScale(rh1, 1, keyKey, ev1, RH_MIN_MIDI, rhMaxMidi);
-      const rh1c = stepBaroqueScale(rh1b, -1, keyKey, ev1, RH_MIN_MIDI, rhMaxMidi);
-      const rh1d = stepBaroqueScale(rh1c, -1, keyKey, ev1, RH_MIN_MIDI, rhMaxMidi);
-      const rh3b = stepBaroqueScale(rh3, -1, keyKey, ev2, RH_MIN_MIDI, rhMaxMidi);
+      const rh1b = stepScaleForEvent(rh1, 1, keyKey, ev1, dynamicRhMin, rhMaxMidi);
+      const rh1c = stepScaleForEvent(rh1b, -1, keyKey, ev1, dynamicRhMin, rhMaxMidi);
+      const rh1d = stepScaleForEvent(rh1c, -1, keyKey, ev1, dynamicRhMin, rhMaxMidi);
+      const rh3b = stepScaleForEvent(rh3, -1, keyKey, ev2, dynamicRhMin, rhMaxMidi);
       trebleNotes = [
         makeNote(rh1, 'eighth'),
         makeNote(rh1b, 'eighth'),
@@ -866,15 +947,14 @@ function realizeBaroqueSequenceBar(
     return { trebleNotes, bassNotes };
   }
 
-  // --- Standard Bar 3: 2-Beat Sequential Episode ---
-  // Choose a direction for the 2-beat sequence (step down or up from beats 1-2 to beats 3-4)
-  const seqDir: 1 | -1 = prevRhMidi > 71 ? -1 : 1;
+  // --- 4/4 Standard Bar 3: 2-Beat Sequential Episode ---
+  const seqDir: 1 | -1 = prevRhMidi > 72 ? -1 : 1;
+  const safeRhMin = Math.max(rhMinMidi, 62);
 
-  // Build RH 2-beat sequence first, keeping beats 1 & 3 consonant with any explicit bass inversion
   const rh1 = pickConsonantChordTone(
     ev1.chord,
     prevRhMidi,
-    RH_MIN_MIDI,
+    safeRhMin,
     rhMaxMidi,
     ev1.chord.bassPitch ?? null,
     prevRhMidi,
@@ -885,7 +965,7 @@ function realizeBaroqueSequenceBar(
   const rh3 = pickConsonantChordTone(
     ev2.chord,
     rh1.midi + seqDir * 2,
-    RH_MIN_MIDI,
+    safeRhMin,
     rhMaxMidi,
     ev2.chord.bassPitch ?? null,
     rh1.midi,
@@ -896,11 +976,10 @@ function realizeBaroqueSequenceBar(
 
   let trebleNotes: NoteData[];
   if (difficulty === 1) {
-    // L1: quarter + eighth + eighth sequenced cleanly across beats 1-2 and 3-4
-    const rh1b = stepBaroqueScale(rh1, seqDir, keyKey, ev1, RH_MIN_MIDI, rhMaxMidi);
-    const rh1c = stepBaroqueScale(rh1b, -seqDir, keyKey, ev1, RH_MIN_MIDI, rhMaxMidi);
-    const rh3b = stepBaroqueScale(rh3, seqDir, keyKey, ev2, RH_MIN_MIDI, rhMaxMidi);
-    const rh3c = stepBaroqueScale(rh3b, -seqDir, keyKey, ev2, RH_MIN_MIDI, rhMaxMidi);
+    const rh1b = stepScaleForEvent(rh1, seqDir, keyKey, ev1, safeRhMin, rhMaxMidi);
+    const rh1c = stepScaleForEvent(rh1b, -seqDir, keyKey, ev1, safeRhMin, rhMaxMidi);
+    const rh3b = stepScaleForEvent(rh3, seqDir, keyKey, ev2, safeRhMin, rhMaxMidi);
+    const rh3c = stepScaleForEvent(rh3b, -seqDir, keyKey, ev2, safeRhMin, rhMaxMidi);
     trebleNotes = [
       makeNote(rh1, 'quarter'),
       makeNote(rh1b, 'eighth'),
@@ -910,16 +989,15 @@ function realizeBaroqueSequenceBar(
       makeNote(rh3c, 'eighth')
     ];
   } else if (difficulty === 3 && Math.random() < 0.5) {
-    // L3: 2-beat Baroque 16th-note sequential cell (eighth + 16th + 16th + eighth + eighth)
-    const a2 = stepBaroqueScale(rh1, 1, keyKey, ev1, RH_MIN_MIDI, rhMaxMidi);
+    const a2 = stepScaleForEvent(rh1, 1, keyKey, ev1, safeRhMin, rhMaxMidi);
     const a3 = rh1;
-    const a4 = stepBaroqueScale(rh1, -1, keyKey, ev1, RH_MIN_MIDI, rhMaxMidi);
-    const a5 = stepChordToneBounded(rh1, ev1.chord.pitches, seqDir, RH_MIN_MIDI, rhMaxMidi);
+    const a4 = stepScaleForEvent(rh1, -1, keyKey, ev1, safeRhMin, rhMaxMidi);
+    const a5 = stepChordToneBounded(rh1, ev1.chord.pitches, seqDir, safeRhMin, rhMaxMidi);
 
-    const b2 = stepBaroqueScale(rh3, 1, keyKey, ev2, RH_MIN_MIDI, rhMaxMidi);
+    const b2 = stepScaleForEvent(rh3, 1, keyKey, ev2, safeRhMin, rhMaxMidi);
     const b3 = rh3;
-    const b4 = stepBaroqueScale(rh3, -1, keyKey, ev2, RH_MIN_MIDI, rhMaxMidi);
-    const b5 = stepChordToneBounded(rh3, ev2.chord.pitches, seqDir, RH_MIN_MIDI, rhMaxMidi);
+    const b4 = stepScaleForEvent(rh3, -1, keyKey, ev2, safeRhMin, rhMaxMidi);
+    const b5 = stepChordToneBounded(rh3, ev2.chord.pitches, seqDir, safeRhMin, rhMaxMidi);
 
     trebleNotes = [
       makeNote(rh1, 'eighth'),
@@ -934,14 +1012,13 @@ function realizeBaroqueSequenceBar(
       makeNote(b5, 'eighth')
     ];
   } else {
-    // L2-L3: Classic 4-eighth Baroque neighbor/arpeggio sequence (beats 1-2 & 3-4)
-    const a2 = stepBaroqueScale(rh1, seqDir, keyKey, ev1, RH_MIN_MIDI, rhMaxMidi);
-    const a3 = stepBaroqueScale(a2, seqDir, keyKey, ev1, RH_MIN_MIDI, rhMaxMidi);
-    const a4 = stepBaroqueScale(a3, -seqDir, keyKey, ev1, RH_MIN_MIDI, rhMaxMidi);
+    const a2 = stepScaleForEvent(rh1, seqDir, keyKey, ev1, safeRhMin, rhMaxMidi);
+    const a3 = stepScaleForEvent(a2, seqDir, keyKey, ev1, safeRhMin, rhMaxMidi);
+    const a4 = stepScaleForEvent(a3, -seqDir, keyKey, ev1, safeRhMin, rhMaxMidi);
 
-    const b2 = stepBaroqueScale(rh3, seqDir, keyKey, ev2, RH_MIN_MIDI, rhMaxMidi);
-    const b3 = stepBaroqueScale(b2, seqDir, keyKey, ev2, RH_MIN_MIDI, rhMaxMidi);
-    const b4 = stepBaroqueScale(b3, -seqDir, keyKey, ev2, RH_MIN_MIDI, rhMaxMidi);
+    const b2 = stepScaleForEvent(rh3, seqDir, keyKey, ev2, safeRhMin, rhMaxMidi);
+    const b3 = stepScaleForEvent(b2, seqDir, keyKey, ev2, safeRhMin, rhMaxMidi);
+    const b4 = stepScaleForEvent(b3, -seqDir, keyKey, ev2, safeRhMin, rhMaxMidi);
 
     trebleNotes = [
       makeNote(rh1, 'eighth'),
@@ -955,15 +1032,16 @@ function realizeBaroqueSequenceBar(
     ];
   }
 
-  // Build LH in guaranteed contrary-motion consonance against RH
+  const dynamicLhMax = Math.min(lhMaxMidi, getMinMidi(trebleNotes) - 2);
   const bassNotes = buildCompanionLine(
     trebleNotes,
     events,
+    timeSignature,
     prevLhMidi,
     prevRhMidi,
     keyKey,
     lhMinMidi,
-    LH_MAX_MIDI,
+    dynamicLhMax,
     true,
     difficulty,
     difficulty === 1 ? 'foundation' : 'walking'
@@ -972,46 +1050,45 @@ function realizeBaroqueSequenceBar(
   return { trebleNotes, bassNotes };
 }
 
-/**
- * Realizes a clean, idiomatic Baroque cadence bar (internal Half/Authentic or Final PAC).
- * Never places an unresolved half-note 7th on beat 1!
- */
 function realizeBaroqueCadenceBar(
   hm: HarmonicMeasure,
+  timeSignature: TimeSignature,
   prevRhMidi: number,
   prevLhMidi: number,
   keyKey: string,
   difficulty: DifficultyLevel,
   lhMinMidi: number,
+  lhMaxMidi: number,
+  rhMinMidi: number,
   rhMaxMidi: number
 ): { trebleNotes: NoteData[]; bassNotes: NoteData[] } {
   const { blueprint, events } = hm;
   const ev = events[events.length - 1];
   const chord = ev.chord;
+  const fullDur = getFullMeasureDuration(timeSignature);
 
-  // --- Final Bar (Root-position Perfect Authentic Cadence) ---
   if (blueprint.isFinal) {
-    const lhTonic = chooseBassNote(chord, prevLhMidi, lhMinMidi, 52, false);
-    const rhTonic = getClosestChordTone(prevRhMidi, [chord.pitches[0]], RH_MIN_MIDI, rhMaxMidi);
+    const lhTonic = chooseBassNote(chord, prevLhMidi, lhMinMidi, Math.min(52, lhMaxMidi), false);
+    const dynamicRhMin = Math.max(rhMinMidi, lhTonic.midi + 2);
+    const rhTonic = getClosestChordTone(prevRhMidi, [chord.pitches[0]], dynamicRhMin, rhMaxMidi);
     return {
-      trebleNotes: [makeNote(rhTonic, 'whole')],
-      bassNotes: [makeNote(lhTonic, 'whole')]
+      trebleNotes: [makeNote(rhTonic, fullDur)],
+      bassNotes: [makeNote(lhTonic, fullDur)]
     };
   }
 
-  // --- Internal Half Cadence (V) or Internal Authentic Cadence (I / i) ---
-  const lhRoot = chooseBassNote(chord, prevLhMidi, lhMinMidi, LH_MAX_MIDI, false);
+  const lhRoot = chooseBassNote(chord, prevLhMidi, lhMinMidi, lhMaxMidi, false);
+  const dynamicRhMin = Math.max(rhMinMidi, lhRoot.midi + 2);
 
-  // Pick a consonant chord tone for beat 1 (preferring 3rd or 5th on HC, tonic or 3rd on internal AC)
   const preferredGoalPitch =
     blueprint.cadenceType === 'half'
-      ? chord.pitches[1] || chord.pitches[0] // 3rd (leading tone) or root of V
-      : chord.pitches[0]; // tonic
+      ? chord.pitches[1] || chord.pitches[0]
+      : chord.pitches[0];
 
   const rhGoal = pickConsonantChordTone(
     chord,
-    getClosestChordTone(prevRhMidi, [preferredGoalPitch], RH_MIN_MIDI, rhMaxMidi).midi,
-    RH_MIN_MIDI,
+    getClosestChordTone(prevRhMidi, [preferredGoalPitch], dynamicRhMin, rhMaxMidi).midi,
+    dynamicRhMin,
     rhMaxMidi,
     lhRoot,
     prevRhMidi,
@@ -1020,11 +1097,10 @@ function realizeBaroqueCadenceBar(
     false
   );
 
-  // Beat 1 starts on a consonant chord tone (different from rhGoal if possible, or same with crisp ornament)
   const rhBeat1 = pickConsonantChordTone(
     chord,
     prevRhMidi,
-    RH_MIN_MIDI,
+    dynamicRhMin,
     rhMaxMidi,
     lhRoot,
     prevRhMidi,
@@ -1033,7 +1109,19 @@ function realizeBaroqueCadenceBar(
     false
   );
 
-  // LH cadence punctuation: half + quarter + rest (or L2-L3 octave drop + breath rest)
+  if (timeSignature.name === '3/4') {
+    const bassNotes = [makeNote(lhRoot, 'half'), makeRest('quarter')];
+    const trebleNotes =
+      difficulty === 1
+        ? [makeNote(rhGoal, 'half'), makeRest('quarter')]
+        : [
+            makeNote(rhBeat1, 'quarter'),
+            makeNote(rhGoal, 'quarter', { articulations: ['staccato'] }),
+            makeRest('quarter')
+          ];
+    return { trebleNotes, bassNotes };
+  }
+
   const lhLow = getClosestChordTone(lhRoot.midi - 12, [chord.pitches[0]], lhMinMidi, lhRoot.midi);
   const lhBeat3 =
     difficulty >= 2 && lhLow.midi < lhRoot.midi && lhLow.midi >= lhMinMidi ? lhLow : lhRoot;
@@ -1044,29 +1132,23 @@ function realizeBaroqueCadenceBar(
     makeRest('quarter')
   ];
 
-  // RH cadence arrival + coordinated beat-4 breath rest (or L2-L3 clean 2-eighth pickup into next phrase)
   let trebleNotes: NoteData[];
   if (difficulty === 1) {
-    trebleNotes = [
-      makeNote(rhBeat1, 'quarter'),
-      makeNote(rhGoal, 'half'),
-      makeRest('quarter')
-    ];
+    trebleNotes = [makeNote(rhBeat1, 'quarter'), makeNote(rhGoal, 'half'), makeRest('quarter')];
   } else {
-    // Smooth stepwise/chordal Baroque cadence figure resolving onto beat 3, followed by beat-4 rest
-    const midStep = stepBaroqueScale(
+    const midStep = stepScaleForEvent(
       rhBeat1,
       rhGoal.midi >= rhBeat1.midi ? 1 : -1,
       keyKey,
       ev,
-      RH_MIN_MIDI,
+      dynamicRhMin,
       rhMaxMidi
     );
     trebleNotes = [
       makeNote(rhBeat1, 'quarter'),
       makeNote(midStep, 'eighth'),
       makeNote(
-        stepBaroqueScale(midStep, rhGoal.midi >= midStep.midi ? 1 : -1, keyKey, ev, RH_MIN_MIDI, rhMaxMidi),
+        stepScaleForEvent(midStep, rhGoal.midi >= midStep.midi ? 1 : -1, keyKey, ev, dynamicRhMin, rhMaxMidi),
         'eighth'
       ),
       makeNote(rhGoal, 'quarter', { articulations: ['staccato'] }),
@@ -1079,13 +1161,28 @@ function realizeBaroqueCadenceBar(
 
 export const baroqueStyle: StyleRealizer = {
   id: 'baroque',
-  displayName: 'Baroque Two-Part Invention (Counterpoint)',
-  shortLabel: 'Baroque Invention',
+  displayName: 'Baroque Two-Part Counterpoint',
+  shortLabel: 'Baroque Counterpoint',
   titlePrefix: 'Two-Part Invention',
   tempoText: 'Allegro moderato',
-  tempoByDifficulty: { 1: 84, 2: 96, 3: 108 },
+  tempoByDifficulty: { 1: 82, 2: 96, 3: 108 },
   timeSignature: { beats: 4, beatType: 4, name: '4/4' },
-  pedagogicalTags: ['Two-Part Imitation', 'Contrary Motion', 'Baroque Sequences'],
+  pedagogicalTags: ['Two-Part Imitation', '4/4 Invention & 3/4 Minuet', 'Contrary Motion'],
+
+  chooseTimeSignature(): TimeSignature {
+    return Math.random() < 0.62
+      ? { beats: 4, beatType: 4, name: '4/4' }
+      : { beats: 3, beatType: 4, name: '3/4' };
+  },
+
+  getTitlePrefix(timeSignature: TimeSignature): string {
+    return timeSignature.name === '3/4' ? 'Baroque Minuet' : 'Two-Part Invention';
+  },
+
+  getPickupQuarterBeats(_timeSignature: TimeSignature, difficulty: DifficultyLevel): number {
+    if (difficulty === 1) return 0;
+    return Math.random() < 0.3 ? 1.0 : 0;
+  },
 
   realizePiece(
     harmonicMeasures: HarmonicMeasure[],
@@ -1094,34 +1191,37 @@ export const baroqueStyle: StyleRealizer = {
     difficulty: DifficultyLevel
   ): MeasureData[] {
     const measures: MeasureData[] = [];
-    const lhMinMidi = difficulty === 1 ? 43 : 40; // L1: G2..B3 (compact), L2-L3: E2..B3
-    const rhMaxMidi = difficulty === 1 ? 76 : 81; // L1: C4..E5, L2-L3: C4..A5
+    // Level-scaled register geography with dynamic non-crossing bounds
+    const lhMinMidi = difficulty === 1 ? 43 : difficulty === 2 ? 40 : 36;
+    const lhMaxMidi = difficulty === 1 ? 59 : difficulty === 2 ? 60 : 62;
+    const rhMinMidi = difficulty === 1 ? 60 : 58;
+    const rhMaxMidi = difficulty === 1 ? 77 : difficulty === 2 ? 81 : 83;
 
-    // Pick primary subject appropriate for difficulty level
+    const meterKey = timeSignature.name === '3/4' ? '3/4' : '4/4';
     const eligibleSubjects = BAROQUE_SUBJECTS.filter(
-      s => s.minDifficulty <= difficulty && (s.maxDifficulty === undefined || difficulty <= s.maxDifficulty)
+      s =>
+        s.meter === meterKey &&
+        s.minDifficulty <= difficulty &&
+        (s.maxDifficulty === undefined || difficulty <= s.maxDifficulty)
     );
     const subjectA = pick(eligibleSubjects);
-
-    // Optional secondary subject for longer forms or B section contrast
     const altSubjects = eligibleSubjects.filter(s => s.id !== subjectA.id);
     const subjectB = altSubjects.length > 0 ? pick(altSubjects) : subjectA;
 
-    // Decide whether Bar 1 uses a crisp rest-entry bass (classic Invention opening) at L2-L3
-    const useRestEntryOpening = difficulty >= 2 && Math.random() < 0.45;
+    const useRestEntryOpening = timeSignature.name === '4/4' && difficulty >= 2 && Math.random() < 0.45;
 
-    let prevRhMidi = 67; // G4
-    let prevLhMidi = 48; // C3
+    let prevRhMidi = 67;
+    let prevLhMidi = 48;
 
     for (let i = 0; i < harmonicMeasures.length; i++) {
       const hm = harmonicMeasures[i];
       const { blueprint, events } = hm;
 
-      // Use inverted contour in Section B, or in Phrase 2 of an 8-bar piece for genuine variety
       const isSectionB = blueprint.sectionId === 'B';
       const isSecondPhraseSwap = blueprint.phraseIndex % 2 === 1;
       const activeSubject = isSectionB ? subjectB : subjectA;
-      const invertContour = isSectionB || (difficulty >= 2 && isSecondPhraseSwap && blueprint.phrasePos === 1);
+      const invertContour =
+        isSectionB || (difficulty >= 2 && isSecondPhraseSwap && blueprint.phrasePos === 1);
 
       let trebleNotes: NoteData[];
       let bassNotes: NoteData[];
@@ -1129,11 +1229,14 @@ export const baroqueStyle: StyleRealizer = {
       if (blueprint.isFinal || blueprint.phrasePos === 3) {
         const cad = realizeBaroqueCadenceBar(
           hm,
+          timeSignature,
           prevRhMidi,
           prevLhMidi,
           keyKey,
           difficulty,
           lhMinMidi,
+          lhMaxMidi,
+          rhMinMidi,
           rhMaxMidi
         );
         trebleNotes = cad.trebleNotes;
@@ -1142,11 +1245,14 @@ export const baroqueStyle: StyleRealizer = {
         const isPreFinalDrive = i === harmonicMeasures.length - 2;
         const seq = realizeBaroqueSequenceBar(
           hm,
+          timeSignature,
           prevRhMidi,
           prevLhMidi,
           keyKey,
           difficulty,
           lhMinMidi,
+          lhMaxMidi,
+          rhMinMidi,
           rhMaxMidi,
           isPreFinalDrive
         );
@@ -1154,7 +1260,7 @@ export const baroqueStyle: StyleRealizer = {
         bassNotes = seq.bassNotes;
       } else if (blueprint.phrasePos === 0) {
         if (isSecondPhraseSwap) {
-          // Phrase 2 / 4: Voice-swapped exposition! LH leads with the subject; RH plays countersubject (or suspension)
+          // LH states the subject; RH plays companion strictly above LH!
           bassNotes = realizeBaroqueSubject(
             activeSubject,
             events,
@@ -1162,33 +1268,36 @@ export const baroqueStyle: StyleRealizer = {
             invertContour,
             keyKey,
             lhMinMidi,
-            LH_MAX_MIDI,
+            lhMaxMidi,
             true
           );
+          const dynamicRhMin = Math.max(rhMinMidi, getMaxMidi(bassNotes) + 2);
           trebleNotes = buildCompanionLine(
             bassNotes,
             events,
-            prevRhMidi,
+            timeSignature,
+            Math.max(prevRhMidi, dynamicRhMin + 2),
             prevLhMidi,
             keyKey,
-            RH_MIN_MIDI,
+            dynamicRhMin,
             rhMaxMidi,
             false,
             difficulty,
-            difficulty >= 2 ? 'suspension' : 'walking'
+            difficulty >= 2 && timeSignature.name === '4/4' ? 'suspension' : 'walking'
           );
         } else {
-          // Phrase 1 / 3: RH states the subject; LH provides clean bass foundation or rest-entry pickup
+          // RH states the subject; LH plays companion strictly below RH!
           trebleNotes = realizeBaroqueSubject(
             activeSubject,
             events,
             prevRhMidi,
             invertContour,
             keyKey,
-            RH_MIN_MIDI,
+            Math.max(rhMinMidi, 62),
             rhMaxMidi,
             false
           );
+          const dynamicLhMax = Math.min(lhMaxMidi, getMinMidi(trebleNotes) - 2);
           const lhStyle =
             i === 0 && useRestEntryOpening
               ? 'restEntry'
@@ -1198,44 +1307,45 @@ export const baroqueStyle: StyleRealizer = {
           bassNotes = buildCompanionLine(
             trebleNotes,
             events,
-            prevLhMidi,
+            timeSignature,
+            Math.min(prevLhMidi, dynamicLhMax - 2),
             prevRhMidi,
             keyKey,
             lhMinMidi,
-            LH_MAX_MIDI,
+            dynamicLhMax,
             true,
             difficulty,
             lhStyle
           );
         }
       } else {
-        // phrasePos === 1: TRUE IMITATION! The answering hand takes the subject
+        // phrasePos === 1: Imitation!
         if (isSecondPhraseSwap) {
-          // RH answers LH's subject from bar 5
           trebleNotes = realizeBaroqueSubject(
             activeSubject,
             events,
             prevRhMidi,
             invertContour,
             keyKey,
-            RH_MIN_MIDI,
+            Math.max(rhMinMidi, 62),
             rhMaxMidi,
             false
           );
+          const dynamicLhMax = Math.min(lhMaxMidi, getMinMidi(trebleNotes) - 2);
           bassNotes = buildCompanionLine(
             trebleNotes,
             events,
-            prevLhMidi,
+            timeSignature,
+            Math.min(prevLhMidi, dynamicLhMax - 2),
             prevRhMidi,
             keyKey,
             lhMinMidi,
-            LH_MAX_MIDI,
+            dynamicLhMax,
             true,
             difficulty,
             difficulty === 1 ? 'foundation' : 'walking'
           );
         } else {
-          // LH answers RH's subject from bar 1; RH plays countersubject (with suspension at L2-L3)
           bassNotes = realizeBaroqueSubject(
             activeSubject,
             events,
@@ -1243,20 +1353,22 @@ export const baroqueStyle: StyleRealizer = {
             invertContour,
             keyKey,
             lhMinMidi,
-            LH_MAX_MIDI,
+            lhMaxMidi,
             true
           );
+          const dynamicRhMin = Math.max(rhMinMidi, getMaxMidi(bassNotes) + 2);
           trebleNotes = buildCompanionLine(
             bassNotes,
             events,
-            prevRhMidi,
+            timeSignature,
+            Math.max(prevRhMidi, dynamicRhMin + 2),
             prevLhMidi,
             keyKey,
-            RH_MIN_MIDI,
+            dynamicRhMin,
             rhMaxMidi,
             false,
             difficulty,
-            difficulty >= 2 ? 'suspension' : 'walking'
+            difficulty >= 2 && timeSignature.name === '4/4' ? 'suspension' : 'walking'
           );
         }
       }

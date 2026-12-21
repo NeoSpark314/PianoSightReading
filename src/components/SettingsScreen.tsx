@@ -15,10 +15,30 @@ interface SettingsScreenProps {
   onStartReading: () => void;
 }
 
-const DIFFICULTY_OPTIONS: { level: DifficultyLevel; label: string; desc: string }[] = [
-  { level: 1, label: 'Level I', desc: 'Early Int.' },
-  { level: 2, label: 'Level II', desc: 'Intermediate' },
-  { level: 3, label: 'Level III', desc: 'Late Int.' }
+const DIFFICULTY_OPTIONS: {
+  level: DifficultyLevel;
+  label: string;
+  desc: string;
+  details: string;
+}[] = [
+  {
+    level: 1,
+    label: 'Level I',
+    desc: 'Early Int.',
+    details: '0–1 ♯/♭ · Compact hand positions · Straightforward rhythms'
+  },
+  {
+    level: 2,
+    label: 'Level II',
+    desc: 'Intermediate',
+    details: '0–2 ♯/♭ · Ledger lines, pickups, triplets & occasional LH melodies'
+  },
+  {
+    level: 3,
+    label: 'Level III',
+    desc: 'Late Int.',
+    details: '0–4 ♯/♭ · Wide register shifts, LH melodies, modulations & richer voicings'
+  }
 ];
 
 export const SettingsScreen: React.FC<SettingsScreenProps> = ({
@@ -27,6 +47,8 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   onStartReading
 }) => {
   const currentDifficulty: DifficultyLevel = config.difficulty || 2;
+  const activeDifficultyMeta =
+    DIFFICULTY_OPTIONS.find(d => d.level === currentDifficulty) || DIFFICULTY_OPTIONS[1];
 
   const handleStyleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     onChangeConfig({ ...config, style: e.target.value as StyleType });
@@ -46,6 +68,20 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
 
   const selectedStyleMeta =
     config.style !== 'random' ? STYLE_REGISTRY[config.style] : undefined;
+
+  const isBlues = config.style === 'blues';
+  const lengthOptions: { value: 'short' | 'standard' | 'extended'; label: string; sub: string }[] = [
+    { value: 'short', label: 'Short', sub: '8 Bars' },
+    { value: 'standard', label: '1 Page', sub: isBlues ? '12 Bars' : '16 Bars' },
+    { value: 'extended', label: '2 Pages', sub: isBlues ? '24 Bars' : '32 Bars' }
+  ];
+
+  const activeLength: 'short' | 'standard' | 'extended' =
+    config.length === 'short' || config.length === 8
+      ? 'short'
+      : config.length === 'extended' || config.length === 24 || config.length === 32
+        ? 'extended'
+        : 'standard';
 
   return (
     <div className="settings-page">
@@ -69,7 +105,11 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           <label htmlFor="style-select" className="field-label">
             <span>Style</span>
             {selectedStyleMeta && (
-              <span className="field-hint">{selectedStyleMeta.timeSignature.name}</span>
+              <span className="field-hint">
+                {selectedStyleMeta.chooseTimeSignature
+                  ? 'Varied Meters'
+                  : selectedStyleMeta.timeSignature.name}
+              </span>
             )}
           </label>
           <div className="select-wrapper">
@@ -104,7 +144,11 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           <span className="field-label">
             <span>Difficulty</span>
           </span>
-          <div className="segmented-control segmented-control--3" role="group" aria-label="Difficulty level">
+          <div
+            className="segmented-control segmented-control--3"
+            role="group"
+            aria-label="Difficulty level"
+          >
             {DIFFICULTY_OPTIONS.map(opt => {
               const active = currentDifficulty === opt.level;
               return (
@@ -121,6 +165,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               );
             })}
           </div>
+          <p className="field-caption">{activeDifficultyMeta.details}</p>
         </div>
 
         {/* Key Signature */}
@@ -156,28 +201,40 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                 <option value="Eb">E♭ Major (3♭)</option>
                 <option value="Cm">C Minor (3♭)</option>
               </optgroup>
+              <optgroup label="4 Sharps / Flats">
+                <option value="E">E Major (4♯)</option>
+                <option value="C#m">C♯ Minor (4♯)</option>
+                <option value="Ab">A♭ Major (4♭)</option>
+                <option value="Fm">F Minor (4♭)</option>
+              </optgroup>
             </select>
             <ChevronDown size={16} className="select-chevron" />
           </div>
         </div>
 
-        {/* Exercise Length */}
+        {/* Study Length */}
         <div className="field-group" style={{ marginBottom: 0 }}>
           <span className="field-label">
-            <span>Length</span>
+            <span>Study Length</span>
+            <span className="field-hint">Single-tap page turn on 2-page studies</span>
           </span>
-          <div className="segmented-control segmented-control--4" role="group" aria-label="Exercise length">
-            {(['random', 8, 16, 32] as LengthOption[]).map(len => {
-              const active = config.length === len;
+          <div
+            className="segmented-control segmented-control--3"
+            role="group"
+            aria-label="Study length"
+          >
+            {lengthOptions.map(opt => {
+              const active = activeLength === opt.value;
               return (
                 <button
-                  key={String(len)}
+                  key={opt.value}
                   type="button"
-                  onClick={() => handleLengthChange(len)}
+                  onClick={() => handleLengthChange(opt.value)}
                   className={`segment-btn ${active ? 'segment-btn--active' : ''}`}
                   aria-pressed={active}
                 >
-                  {len === 'random' ? 'Auto' : `${len} Bars`}
+                  <span>{opt.label}</span>
+                  <span className="segment-sub">{opt.sub}</span>
                 </button>
               );
             })}
@@ -195,7 +252,10 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
 
       {/* Footer Note */}
       <footer className="settings-footer">
-        <p>Tap the left or right page margins to navigate studies. Tap the center to toggle controls.</p>
+        <p>
+          Tap the left or right page margins to turn pages and navigate studies. Tap the center to
+          toggle controls.
+        </p>
       </footer>
     </div>
   );

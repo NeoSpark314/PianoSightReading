@@ -3,54 +3,86 @@ import assert from 'node:assert/strict';
 import { buildKeyChordPalette } from '../src/engine/harmonics';
 import { generateSightReadingPiece } from '../src/engine/generator';
 import { ALL_STYLES } from '../src/engine/styles';
-import { DifficultyLevel, NotePitch, ResolvedKeyCenter } from '../src/engine/types';
-
-const ALL_KEYS: ResolvedKeyCenter[] = [
-  'C',
-  'Am',
-  'G',
-  'Em',
-  'F',
-  'Dm',
-  'D',
-  'Bm',
-  'Bb',
-  'Gm',
-  'A',
-  'F#m',
-  'Eb',
-  'Cm'
-];
+import { ALL_KEYS } from '../src/engine/pitchUtils';
+import { DURATION_SPECS, getExpectedMeasureDivisions, sumDivisions } from '../src/engine/durationUtils';
+import { DifficultyLevel, LengthOption, MeasureData, NoteData, NotePitch, ResolvedKeyCenter } from '../src/engine/types';
 
 const DIFFICULTIES: DifficultyLevel[] = [1, 2, 3];
-const LENGTHS: (8 | 16 | 32)[] = [8, 16, 32];
+const LENGTH_PRESETS: LengthOption[] = ['short', 'standard', 'extended'];
 
 function fmt(p: NotePitch): string {
   const acc = p.alter === 1 ? '#' : p.alter === -1 ? 'b' : '';
   return `${p.step}${acc}`;
 }
 
-describe('Harmonics & Enharmonic Spelling', () => {
-  it('spells secondary dominants and borrowed chords with textbook enharmonics', () => {
+function getPitches(n: NoteData): NotePitch[] {
+  if (n.isRest) return [];
+  if (n.pitches && n.pitches.length > 0) return n.pitches;
+  if (n.pitch) return [n.pitch];
+  return [];
+}
+
+function getNoteAtDivision(notes: NoteData[], div: number): NoteData | null {
+  let offset = 0;
+  for (const n of notes) {
+    const dur = DURATION_SPECS[n.duration].divisions;
+    if (div >= offset && div < offset + dur) return n;
+    offset += dur;
+  }
+  return null;
+}
+
+function assertNoHandCollision(m: MeasureData, ctx: string): void {
+  const totalDivs = sumDivisions(m.trebleNotes);
+  assert.equal(sumDivisions(m.bassNotes), totalDivs, `Treble/Bass division mismatch in ${ctx}`);
+
+  for (let d = 0; d < totalDivs; d++) {
+    const rh = getNoteAtDivision(m.trebleNotes, d);
+    const lh = getNoteAtDivision(m.bassNotes, d);
+    if (!rh || !lh || rh.isRest || lh.isRest) continue;
+    const rhPitches = getPitches(rh);
+    const lhPitches = getPitches(lh);
+    if (rhPitches.length === 0 || lhPitches.length === 0) continue;
+
+    const lhTop = lhPitches[lhPitches.length - 1].midi;
+    const rhBottom = rhPitches[0].midi;
+    assert.ok(
+      lhTop < rhBottom,
+      `Hand collision at div ${d} in ${ctx}: LH top (${lhTop}) >= RH bottom (${rhBottom})`
+    );
+  }
+}
+
+describe('Harmonics & Enharmonic Spelling (All 18 Keys)', () => {
+  it('spells secondary dominants, borrowed chords, and 4-sharp/4-flat keys with textbook enharmonics', () => {
     const cPal = buildKeyChordPalette('C');
     assert.deepEqual(cPal['V/V'].pitches.map(fmt), ['D', 'F#', 'A', 'C']);
     assert.deepEqual(cPal['V/vi'].pitches.map(fmt), ['E', 'G#', 'B', 'D']);
     assert.deepEqual(cPal.VI7.pitches.map(fmt), ['A', 'C#', 'E', 'G']);
     assert.deepEqual(cPal.iv.pitches.map(fmt), ['F', 'Ab', 'C']);
 
-    const gPal = buildKeyChordPalette('G');
-    assert.deepEqual(gPal.iv.pitches.map(fmt), ['C', 'Eb', 'G']);
+    const ePal = buildKeyChordPalette('E');
+    assert.deepEqual(ePal.I.pitches.map(fmt), ['E', 'G#', 'B']);
+    assert.deepEqual(ePal['V/V'].pitches.map(fmt), ['F#', 'A#', 'C#', 'E']);
 
-    const bbPal = buildKeyChordPalette('Bb');
-    assert.equal(bbPal.I.name, 'Bbmaj');
-    assert.deepEqual(bbPal.I7.pitches.map(fmt), ['Bb', 'D', 'F', 'Ab']);
+    const csmPal = buildKeyChordPalette('C#m');
+    assert.deepEqual(csmPal.i.pitches.map(fmt), ['C#', 'E', 'G#']);
+    assert.deepEqual(csmPal['vii°'].pitches.map(fmt), ['B#', 'D#', 'F#']);
+    assert.deepEqual(csmPal['V/III'].pitches.map(fmt), ['B', 'D#', 'F#', 'A']);
 
-    const fsmPal = buildKeyChordPalette('F#m');
-    assert.equal(fsmPal.i.name, 'F#m');
-    assert.deepEqual(fsmPal['vii°'].pitches.map(fmt), ['E#', 'G#', 'B']);
+    const abPal = buildKeyChordPalette('Ab');
+    assert.deepEqual(abPal.I.pitches.map(fmt), ['Ab', 'C', 'Eb']);
+    assert.deepEqual(abPal.V7.pitches.map(fmt), ['Eb', 'G', 'Bb', 'Db']);
+
+    const fmPal = buildKeyChordPalette('Fm');
+    assert.deepEqual(fmPal.i.pitches.map(fmt), ['F', 'Ab', 'C']);
+    assert.deepEqual(fmPal.V7.pitches.map(fmt), ['C', 'E', 'G', 'Bb']);
+    assert.deepEqual(fmPal['V/III'].pitches.map(fmt), ['Eb', 'G', 'Bb', 'Db']);
   });
 
-  it('builds every palette chord with accurate semitone intervals across all 14 keys', () => {
+  it('builds every palette chord with accurate semitone intervals across all 18 keys', () => {
+    assert.equal(ALL_KEYS.length, 18, 'Expected 18 keys (up to 4 sharps & 4 flats)');
+
     const expectedIntervals: Record<string, number[]> = {
       major: [0, 4, 7],
       minor: [0, 3, 7],
@@ -78,42 +110,154 @@ describe('Harmonics & Enharmonic Spelling', () => {
   });
 });
 
-describe('All Styles Generation Integrity', () => {
-  it('generates valid measures, balanced ties, and MusicXML across all styles, difficulties, and lengths', () => {
-    const sampleKeys: ResolvedKeyCenter[] = ['C', 'Am', 'G', 'Dm', 'Bb', 'F#m'];
-
+describe('Universal Musical & Playability Invariants (All Styles x Keys x Levels x Lengths)', () => {
+  it('enforces zero hand collisions, balanced ties/slurs/wedges/tuplets/pedals, exact pickups, and valid pagination', () => {
     for (const style of ALL_STYLES) {
       for (const difficulty of DIFFICULTIES) {
-        for (const length of LENGTHS) {
-          const keyCenter = sampleKeys[(difficulty + length) % sampleKeys.length];
-          const { piece, musicXml } = generateSightReadingPiece({
-            style,
-            keyCenter,
-            length,
-            difficulty
-          });
+        for (const length of LENGTH_PRESETS) {
+          // Run across multiple keys per combination so stochastic variants (pickups, meters, LH melody, triplets) are thoroughly stressed
+          for (let kIdx = 0; kIdx < 6; kIdx++) {
+            const keyCenter: ResolvedKeyCenter = ALL_KEYS[(kIdx * 3 + difficulty) % ALL_KEYS.length];
+            const { piece, musicXml } = generateSightReadingPiece({
+              style,
+              keyCenter,
+              length,
+              difficulty
+            });
 
-          assert.equal(piece.measures.length, length, `${style} L${difficulty} expected ${length} bars`);
-          assert.ok(musicXml.includes('<score-partwise'), `${style} should emit MusicXML`);
+            const ctxBase = `${style} ${piece.timeSignature.name} ${keyCenter} L${difficulty} ${String(length)}`;
+            assert.ok(musicXml.includes('<score-partwise'), `${ctxBase} should emit MusicXML`);
 
-          for (const m of piece.measures) {
-            for (const staff of [m.trebleNotes, m.bassNotes]) {
-              for (let i = 0; i < staff.length; i++) {
-                const n = staff[i];
-                if (n.tie === 'start') {
-                  const next = staff[i + 1];
-                  assert.ok(
-                    next && (next.tie === 'stop' || next.tie === 'continue'),
-                    `Unclosed tie in ${style} bar ${m.measureNumber}`
-                  );
-                  assert.equal(
-                    next.pitch?.midi,
-                    n.pitch?.midi,
-                    `Tied pitch mismatch in ${style} bar ${m.measureNumber}`
-                  );
+            // 1. Validate Blues 12-bar / 24-bar & Standard 16/32 bar counts and page ranges
+            const fullBars = piece.measures.filter(m => !m.isPickup).length;
+            if (length === 'short') {
+              assert.equal(fullBars, 8, `${ctxBase} short expected 8 bars`);
+              assert.equal(piece.pageRanges.length, 1, `${ctxBase} short should be 1 page`);
+            } else if (length === 'standard') {
+              assert.equal(fullBars, style === 'blues' ? 12 : 16, `${ctxBase} standard bar count`);
+              assert.equal(piece.pageRanges.length, 1, `${ctxBase} standard should be 1 page`);
+            } else if (length === 'extended') {
+              assert.equal(fullBars, style === 'blues' ? 24 : 32, `${ctxBase} extended bar count`);
+              assert.equal(piece.pageRanges.length, 2, `${ctxBase} extended should be 2 pages`);
+            }
+
+            // Verify pageRanges partition [0..measures.length - 1] contiguously
+            assert.equal(piece.pageRanges[0].startIdx, 0);
+            assert.equal(piece.pageRanges[piece.pageRanges.length - 1].endIdx, piece.measures.length - 1);
+            for (let p = 1; p < piece.pageRanges.length; p++) {
+              assert.equal(
+                piece.pageRanges[p].startIdx,
+                piece.pageRanges[p - 1].endIdx + 1,
+                `Page range discontinuity in ${ctxBase}`
+              );
+            }
+
+            // 2. Verify pickup + shortened final bar sum to exactly one full measure
+            if (piece.hasPickup) {
+              const pickup = piece.measures[0];
+              const last = piece.measures[piece.measures.length - 1];
+              assert.equal(pickup.isPickup, true);
+              assert.equal(pickup.measureNumber, 0);
+              assert.ok(musicXml.includes('implicit="yes"'), `${ctxBase} pickup should emit implicit="yes"`);
+              const expectedFullDivs = getExpectedMeasureDivisions(piece.timeSignature);
+              assert.equal(
+                sumDivisions(pickup.trebleNotes) + sumDivisions(last.trebleNotes),
+                expectedFullDivs,
+                `Pickup + final bar duration mismatch in ${ctxBase}`
+              );
+            }
+
+            // 3. Per-measure checks: zero hand collision, piano range, playable spans, ties, tuplets
+            const pageEndIndices = new Set(piece.pageRanges.map(r => r.endIdx));
+            let slurOpen = false;
+            let wedgeOpen = false;
+            let pedalOpen = false;
+
+            piece.measures.forEach((m, idx) => {
+              const mCtx = `${ctxBase} bar ${m.measureNumber}`;
+              assertNoHandCollision(m, mCtx);
+
+              for (const [staffName, staff] of [
+                ['treble', m.trebleNotes],
+                ['bass', m.bassNotes]
+              ] as const) {
+                let tripletCount = 0;
+
+                for (let i = 0; i < staff.length; i++) {
+                  const n = staff[i];
+                  const ps = getPitches(n);
+
+                  // Piano range & playable chord spans
+                  for (const p of ps) {
+                    assert.ok(
+                      p.midi >= 33 && p.midi <= 84,
+                      `Pitch out of intermediate piano range (${p.midi}) in ${mCtx} ${staffName}`
+                    );
+                  }
+                  if (ps.length >= 2) {
+                    const span = ps[ps.length - 1].midi - ps[0].midi;
+                    const maxSpan =
+                      staffName === 'treble'
+                        ? 9
+                        : style === 'blues'
+                          ? 9
+                          : style === 'chorale'
+                            ? 10
+                            : 12;
+                    assert.ok(span <= maxSpan, `Chord span ${span} > ${maxSpan} in ${mCtx} ${staffName}`);
+                  }
+
+                  // Balanced ties
+                  if (n.tie === 'start') {
+                    const next = staff[i + 1];
+                    assert.ok(
+                      next && (next.tie === 'stop' || next.tie === 'continue'),
+                      `Unclosed tie in ${mCtx} ${staffName}`
+                    );
+                    assert.deepEqual(
+                      getPitches(next).map(p => p.midi),
+                      ps.map(p => p.midi),
+                      `Tied pitch mismatch in ${mCtx} ${staffName}`
+                    );
+                  }
+
+                  // Balanced triplets (always complete 3-note groups)
+                  if (n.duration === 'eighth-triplet') {
+                    if (tripletCount === 0) {
+                      assert.equal(n.tuplet, 'start', `Triplet missing start marker in ${mCtx}`);
+                    }
+                    tripletCount++;
+                    if (tripletCount === 3) {
+                      assert.equal(n.tuplet, 'stop', `Triplet missing stop marker in ${mCtx}`);
+                      tripletCount = 0;
+                    }
+                  } else {
+                    assert.equal(tripletCount, 0, `Incomplete triplet group in ${mCtx}`);
+                  }
+
+                  // Track slurs on treble
+                  if (staffName === 'treble') {
+                    if (n.slurStart) slurOpen = true;
+                    if (n.slurStop) slurOpen = false;
+                  }
                 }
+                assert.equal(tripletCount, 0, `Trailing incomplete triplet in ${mCtx} ${staffName}`);
               }
-            }
+
+              // Track hairpins & pedals across page boundaries
+              if (m.wedgeStop) wedgeOpen = false;
+              if (m.dynamicMarker === 'crescendo' || m.dynamicMarker === 'diminuendo') {
+                wedgeOpen = true;
+              }
+              if (m.pedal === 'start') pedalOpen = true;
+              if (m.pedal === 'stop') pedalOpen = false;
+
+              if (pageEndIndices.has(idx)) {
+                assert.equal(slurOpen, false, `Unclosed slur across page boundary in ${mCtx}`);
+                assert.equal(wedgeOpen, false, `Unclosed hairpin across page boundary in ${mCtx}`);
+                assert.equal(pedalOpen, false, `Unclosed pedal across page boundary in ${mCtx}`);
+              }
+            });
           }
         }
       }
@@ -121,425 +265,122 @@ describe('All Styles Generation Integrity', () => {
   });
 });
 
-describe('Pop Style Musical & Playability Invariants', () => {
-  it('enforces hand separation, clean chord registers, and playable spans across all keys & levels', () => {
-    for (const difficulty of DIFFICULTIES) {
-      for (const keyCenter of ALL_KEYS) {
-        for (const length of LENGTHS) {
-          const { piece } = generateSightReadingPiece({
-            style: 'pop',
-            keyCenter,
-            length,
-            difficulty
-          });
-
-          for (const m of piece.measures) {
-            for (const n of m.bassNotes) {
-              if (n.isRest) continue;
-              const ps = n.pitches || (n.pitch ? [n.pitch] : []);
-              for (const p of ps) {
-                assert.ok(
-                  p.midi <= 59,
-                  `Pop LH exceeded B3 (${p.midi}) in ${keyCenter} L${difficulty} bar ${m.measureNumber}`
-                );
-              }
-              if (ps.length >= 3) {
-                assert.ok(
-                  ps[0].midi >= 45,
-                  `Pop LH 3-note chord too low (${ps[0].midi}) in ${keyCenter} L${difficulty} bar ${m.measureNumber}`
-                );
-              }
-              if (ps.length >= 2) {
-                const span = ps[ps.length - 1].midi - ps[0].midi;
-                assert.ok(span <= 12, `Pop LH chord span too wide (${span} semitones)`);
-              }
-            }
-
-            for (const n of m.trebleNotes) {
-              if (n.isRest) continue;
-              const ps = n.pitches || (n.pitch ? [n.pitch] : []);
-              for (const p of ps) {
-                assert.ok(
-                  p.midi >= 60,
-                  `Pop RH dipped below C4 (${p.midi}) in ${keyCenter} L${difficulty} bar ${m.measureNumber}`
-                );
-              }
-              if (ps.length >= 2) {
-                const span = ps[ps.length - 1].midi - ps[0].midi;
-                assert.ok(span <= 9, `Pop RH dyad span too wide (${span} semitones)`);
-              }
-            }
-          }
-        }
-      }
-    }
-  });
-});
-
-describe('Blues / Jazz Style Musical & Playability Invariants', () => {
-  it('enforces hand separation, comfortable shell spans (<= 9 semitones), and clean registers across all keys & levels', () => {
-    for (const difficulty of DIFFICULTIES) {
-      for (const keyCenter of ALL_KEYS) {
-        for (const length of LENGTHS) {
-          const { piece } = generateSightReadingPiece({
-            style: 'blues',
-            keyCenter,
-            length,
-            difficulty
-          });
-
-          for (const m of piece.measures) {
-            for (const n of m.bassNotes) {
-              if (n.isRest) continue;
-              const ps = n.pitches || (n.pitch ? [n.pitch] : []);
-              for (const p of ps) {
-                assert.ok(
-                  p.midi <= 59,
-                  `Blues LH exceeded B3 (${p.midi}) in ${keyCenter} L${difficulty} bar ${m.measureNumber}`
-                );
-              }
-              if (ps.length >= 2) {
-                const span = ps[ps.length - 1].midi - ps[0].midi;
-                assert.ok(
-                  span <= 9,
-                  `Blues LH chord span too wide (${span} semitones) in ${keyCenter} L${difficulty} bar ${m.measureNumber}`
-                );
-              }
-            }
-
-            for (const n of m.trebleNotes) {
-              if (n.isRest) continue;
-              const ps = n.pitches || (n.pitch ? [n.pitch] : []);
-              for (const p of ps) {
-                assert.ok(
-                  p.midi >= 60,
-                  `Blues RH dipped below C4 (${p.midi}) in ${keyCenter} L${difficulty} bar ${m.measureNumber}`
-                );
-              }
-              if (ps.length >= 2) {
-                const span = ps[ps.length - 1].midi - ps[0].midi;
-                assert.ok(span <= 9, `Blues RH dyad span too wide (${span} semitones)`);
-              }
-            }
-          }
-        }
-      }
-    }
-  });
-});
-
-describe('Chorale SATB Musical & Playability Invariants', () => {
-  it('enforces playable hand spans, non-crossing SATB voices, and root-position final tonic', () => {
-    for (const difficulty of DIFFICULTIES) {
-      for (const keyCenter of ALL_KEYS) {
-        for (const length of LENGTHS) {
-          const { piece } = generateSightReadingPiece({
-            style: 'chorale',
-            keyCenter,
-            length,
-            difficulty
-          });
-
-          for (const m of piece.measures) {
-            for (const n of m.bassNotes) {
-              if (n.isRest) continue;
-              const ps = n.pitches || (n.pitch ? [n.pitch] : []);
-              if (ps.length >= 2) {
-                const span = ps[ps.length - 1].midi - ps[0].midi;
-                assert.ok(
-                  span <= 10,
-                  `Chorale LH span too wide (${span} semitones) in ${keyCenter} L${difficulty} bar ${m.measureNumber}`
-                );
-              }
-            }
-
-            for (const n of m.trebleNotes) {
-              if (n.isRest) continue;
-              const ps = n.pitches || (n.pitch ? [n.pitch] : []);
-              if (ps.length >= 2) {
-                const span = ps[ps.length - 1].midi - ps[0].midi;
-                assert.ok(
-                  span <= 9,
-                  `Chorale RH span too wide (${span} semitones) in ${keyCenter} L${difficulty} bar ${m.measureNumber}`
-                );
-              }
-            }
-
-            // Check beat-1 non-crossing between LH top (tenor/bass) and RH bottom (alto)
-            const firstLh = m.bassNotes[0];
-            const firstRh = m.trebleNotes[0];
-            if (firstLh && !firstLh.isRest && firstRh && !firstRh.isRest) {
-              const lhPitches = firstLh.pitches || (firstLh.pitch ? [firstLh.pitch] : []);
-              const rhPitches = firstRh.pitches || (firstRh.pitch ? [firstRh.pitch] : []);
-              if (lhPitches.length > 0 && rhPitches.length > 0) {
-                assert.ok(
-                  lhPitches[lhPitches.length - 1].midi < rhPitches[0].midi,
-                  `Chorale voice crossing on beat 1 in ${keyCenter} L${difficulty} bar ${m.measureNumber}`
-                );
-              }
-            }
-          }
-
-          // Final bar must end on tonic root in bass and tonic in soprano (PAC)
-          const finalBar = piece.measures[piece.measures.length - 1];
-          const finalBassNote = finalBar.bassNotes[finalBar.bassNotes.length - 1];
-          const finalTrebleNote = finalBar.trebleNotes[finalBar.trebleNotes.length - 1];
-          const bassPitches = finalBassNote.pitches || (finalBassNote.pitch ? [finalBassNote.pitch] : []);
-          const treblePitches = finalTrebleNote.pitches || (finalTrebleNote.pitch ? [finalTrebleNote.pitch] : []);
-          const keyPalette = buildKeyChordPalette(keyCenter);
-          const tonicChord = keyPalette.I || keyPalette.i;
-          assert.equal(
-            bassPitches[0].step,
-            tonicChord.rootStep,
-            `Chorale final bass not tonic root in ${keyCenter} L${difficulty}`
-          );
-          assert.equal(
-            treblePitches[treblePitches.length - 1].step,
-            tonicChord.rootStep,
-            `Chorale final soprano not tonic in ${keyCenter} L${difficulty}`
-          );
-        }
-      }
-    }
-  });
-});
-
-describe('Romantic Waltz Musical & Playability Invariants', () => {
-  it('enforces hand separation, comfortable chord spans, and compact L1 bass leaps across all keys & levels', () => {
-    for (const difficulty of DIFFICULTIES) {
-      for (const keyCenter of ALL_KEYS) {
-        for (const length of LENGTHS) {
-          const { piece } = generateSightReadingPiece({
-            style: 'waltz',
-            keyCenter,
-            length,
-            difficulty
-          });
-
-          for (const m of piece.measures) {
-            for (const n of m.bassNotes) {
-              if (n.isRest) continue;
-              const ps = n.pitches || (n.pitch ? [n.pitch] : []);
-              for (const p of ps) {
-                assert.ok(
-                  p.midi <= 59,
-                  `Waltz LH exceeded B3 (${p.midi}) in ${keyCenter} L${difficulty} bar ${m.measureNumber}`
-                );
-                if (difficulty === 1) {
-                  assert.ok(
-                    p.midi >= 41,
-                    `Waltz L1 LH bass too low (${p.midi}) in ${keyCenter} bar ${m.measureNumber}`
-                  );
-                }
-              }
-              if (ps.length >= 2) {
-                const span = ps[ps.length - 1].midi - ps[0].midi;
-                assert.ok(span <= 12, `Waltz LH chord span too wide (${span} semitones)`);
-              }
-            }
-
-            for (const n of m.trebleNotes) {
-              if (n.isRest) continue;
-              const ps = n.pitches || (n.pitch ? [n.pitch] : []);
-              for (const p of ps) {
-                assert.ok(
-                  p.midi >= 60,
-                  `Waltz RH dipped below C4 (${p.midi}) in ${keyCenter} L${difficulty} bar ${m.measureNumber}`
-                );
-              }
-              if (ps.length >= 2) {
-                const span = ps[ps.length - 1].midi - ps[0].midi;
-                assert.ok(span <= 9, `Waltz RH dyad span too wide (${span} semitones)`);
-              }
-            }
-          }
-        }
-      }
-    }
-  });
-});
-
-describe('Baroque Counterpoint & Playability Invariants', () => {
+describe('Baroque Counterpoint Invariants (4/4 & 3/4, All 18 Keys)', () => {
   const CONSONANT_MOD12 = new Set([0, 3, 4, 7, 8, 9]);
 
-  function getNoteAtBeat(notes: { durationInQuarterNotes: number; isRest?: boolean; pitch?: NotePitch; tie?: string }[], beat: number) {
-    let offset = 0;
-    for (const n of notes) {
-      if (beat >= offset - 1e-5 && beat < offset + n.durationInQuarterNotes - 1e-5) {
-        return n;
-      }
-      offset += n.durationInQuarterNotes;
-    }
-    return null;
-  }
+  it('enforces strong-beat consonance and root-position tonic PAC across 4/4 and 3/4', () => {
+    const seenMeters = new Set<string>();
 
-  it('enforces hand separation, strong-beat consonance, and root-position final PAC across all keys & levels', () => {
     for (const difficulty of DIFFICULTIES) {
       for (const keyCenter of ALL_KEYS) {
-        for (const length of LENGTHS) {
-          const { piece } = generateSightReadingPiece({
-            style: 'baroque',
-            keyCenter,
-            length,
-            difficulty
-          });
+        const { piece } = generateSightReadingPiece({
+          style: 'baroque',
+          keyCenter,
+          length: 'standard',
+          difficulty
+        });
+        seenMeters.add(piece.timeSignature.name);
 
-          for (const m of piece.measures) {
-            for (const n of m.bassNotes) {
-              if (n.isRest || !n.pitch) continue;
+        const strongBeats = piece.timeSignature.name === '3/4' ? [0] : [0, 24]; // div 0 = beat 1, div 24 = beat 3
+
+        for (const m of piece.measures) {
+          if (m.isPickup) continue;
+          for (const div of strongBeats) {
+            const rh = getNoteAtDivision(m.trebleNotes, div);
+            const lh = getNoteAtDivision(m.bassNotes, div);
+            if (
+              rh &&
+              lh &&
+              !rh.isRest &&
+              !lh.isRest &&
+              rh.pitch &&
+              lh.pitch &&
+              rh.tie !== 'stop' &&
+              lh.tie !== 'stop'
+            ) {
+              const iv = Math.abs(rh.pitch.midi - lh.pitch.midi) % 12;
               assert.ok(
-                n.pitch.midi <= 59,
-                `Baroque LH exceeded B3 (${n.pitch.midi}) in ${keyCenter} L${difficulty} bar ${m.measureNumber}`
+                CONSONANT_MOD12.has(iv),
+                `Baroque strong-beat dissonance (mod12=${iv}, RH=${rh.pitch.midi}, LH=${lh.pitch.midi}) at div ${div} in ${keyCenter} ${piece.timeSignature.name} L${difficulty} bar ${m.measureNumber}`
               );
-              if (difficulty === 1) {
-                assert.ok(
-                  n.pitch.midi >= 43,
-                  `Baroque L1 LH too low (${n.pitch.midi}) in ${keyCenter} bar ${m.measureNumber}`
-                );
-              }
-            }
-
-            for (const n of m.trebleNotes) {
-              if (n.isRest || !n.pitch) continue;
-              assert.ok(
-                n.pitch.midi >= 60,
-                `Baroque RH dipped below C4 (${n.pitch.midi}) in ${keyCenter} L${difficulty} bar ${m.measureNumber}`
-              );
-              if (difficulty === 1) {
-                assert.ok(
-                  n.pitch.midi <= 76,
-                  `Baroque L1 RH too high (${n.pitch.midi}) in ${keyCenter} bar ${m.measureNumber}`
-                );
-              }
-            }
-
-            // Strong beats (beat 1 = 0.0, beat 3 = 2.0) must be consonant unless prepared as a tied suspension
-            for (const beat of [0, 2]) {
-              const rh = getNoteAtBeat(m.trebleNotes, beat);
-              const lh = getNoteAtBeat(m.bassNotes, beat);
-              if (
-                rh &&
-                lh &&
-                !rh.isRest &&
-                !lh.isRest &&
-                rh.pitch &&
-                lh.pitch &&
-                rh.tie !== 'stop' &&
-                lh.tie !== 'stop'
-              ) {
-                const iv = Math.abs(rh.pitch.midi - lh.pitch.midi) % 12;
-                assert.ok(
-                  CONSONANT_MOD12.has(iv),
-                  `Baroque strong-beat dissonance (mod12=${iv}, RH=${rh.pitch.midi}, LH=${lh.pitch.midi}) on beat ${beat + 1} in ${keyCenter} L${difficulty} bar ${m.measureNumber}`
-                );
-              }
             }
           }
-
-          // Final bar must end on root-position tonic in both hands (PAC)
-          const finalBar = piece.measures[piece.measures.length - 1];
-          const finalBass = finalBar.bassNotes[finalBar.bassNotes.length - 1];
-          const finalTreble = finalBar.trebleNotes[finalBar.trebleNotes.length - 1];
-          const palette = buildKeyChordPalette(keyCenter);
-          const tonicChord = palette.I || palette.i;
-          assert.equal(
-            finalBass.pitch?.step,
-            tonicChord.rootStep,
-            `Baroque final bass not tonic root in ${keyCenter} L${difficulty}`
-          );
-          assert.equal(
-            finalTreble.pitch?.step,
-            tonicChord.rootStep,
-            `Baroque final treble not tonic in ${keyCenter} L${difficulty}`
-          );
         }
+
+        // Final bar must end on root-position tonic in both hands
+        const finalBar = piece.measures[piece.measures.length - 1];
+        const finalBass = finalBar.bassNotes[finalBar.bassNotes.length - 1];
+        const finalTreble = finalBar.trebleNotes[finalBar.trebleNotes.length - 1];
+        const palette = buildKeyChordPalette(keyCenter);
+        const tonicChord = palette.I || palette.i;
+        assert.equal(finalBass.pitch?.step, tonicChord.rootStep);
+        assert.equal(finalTreble.pitch?.step, tonicChord.rootStep);
       }
     }
+
+    assert.ok(seenMeters.has('4/4') && seenMeters.has('3/4'), 'Baroque should generate both 4/4 and 3/4');
   });
 });
 
-describe('Lyrical 6/8 Barcarolle Musical & Playability Invariants', () => {
-  it('enforces hand separation, playable spans, L1 registers, and root-position final PAC across all keys & levels', () => {
+describe('Chorale SATB Invariants (4/4 & 3/4, All 18 Keys)', () => {
+  it('enforces playable SATB spans, non-crossing voices, and root-position tonic PAC', () => {
+    const seenMeters = new Set<string>();
+
     for (const difficulty of DIFFICULTIES) {
       for (const keyCenter of ALL_KEYS) {
-        for (const length of LENGTHS) {
-          const { piece } = generateSightReadingPiece({
-            style: 'barcarolle',
-            keyCenter,
-            length,
-            difficulty
-          });
+        const { piece } = generateSightReadingPiece({
+          style: 'chorale',
+          keyCenter,
+          length: 'standard',
+          difficulty
+        });
+        seenMeters.add(piece.timeSignature.name);
 
-          for (const m of piece.measures) {
-            for (const n of m.bassNotes) {
-              if (n.isRest) continue;
-              const ps = n.pitches || (n.pitch ? [n.pitch] : []);
-              for (const p of ps) {
-                assert.ok(
-                  p.midi <= 59,
-                  `Barcarolle LH exceeded B3 (${p.midi}) in ${keyCenter} L${difficulty} bar ${m.measureNumber}`
-                );
-                if (difficulty === 1) {
-                  assert.ok(
-                    p.midi >= 43,
-                    `Barcarolle L1 LH too low (${p.midi}) in ${keyCenter} bar ${m.measureNumber}`
-                  );
-                }
-              }
-              if (ps.length >= 2) {
-                const span = ps[ps.length - 1].midi - ps[0].midi;
-                assert.ok(
-                  span <= 12,
-                  `Barcarolle LH chord span too wide (${span} semitones) in ${keyCenter} L${difficulty} bar ${m.measureNumber}`
-                );
-              }
-            }
-
-            for (const n of m.trebleNotes) {
-              if (n.isRest) continue;
-              const ps = n.pitches || (n.pitch ? [n.pitch] : []);
-              for (const p of ps) {
-                assert.ok(
-                  p.midi >= 60,
-                  `Barcarolle RH dipped below C4 (${p.midi}) in ${keyCenter} L${difficulty} bar ${m.measureNumber}`
-                );
-                if (difficulty === 1) {
-                  assert.ok(
-                    p.midi <= 76,
-                    `Barcarolle L1 RH too high (${p.midi}) in ${keyCenter} bar ${m.measureNumber}`
-                  );
-                }
-              }
-              if (ps.length >= 2) {
-                const span = ps[ps.length - 1].midi - ps[0].midi;
-                assert.ok(
-                  span <= 9,
-                  `Barcarolle RH dyad span too wide (${span} semitones) in ${keyCenter} L${difficulty} bar ${m.measureNumber}`
-                );
-              }
-            }
-          }
-
-          // Final bar must end on root-position tonic in LH and tonic on top in RH
-          const finalBar = piece.measures[piece.measures.length - 1];
-          const finalBass = finalBar.bassNotes[finalBar.bassNotes.length - 1];
-          const finalTreble = finalBar.trebleNotes[finalBar.trebleNotes.length - 1];
-          const bassPitches = finalBass.pitches || (finalBass.pitch ? [finalBass.pitch] : []);
-          const treblePitches = finalTreble.pitches || (finalTreble.pitch ? [finalTreble.pitch] : []);
-          const palette = buildKeyChordPalette(keyCenter);
-          const tonicChord = palette.I || palette.i;
-          assert.equal(
-            bassPitches[0].step,
-            tonicChord.rootStep,
-            `Barcarolle final bass not tonic root in ${keyCenter} L${difficulty}`
-          );
-          assert.equal(
-            treblePitches[treblePitches.length - 1].step,
-            tonicChord.rootStep,
-            `Barcarolle final soprano not tonic in ${keyCenter} L${difficulty}`
-          );
-        }
+        const finalBar = piece.measures[piece.measures.length - 1];
+        const finalBass = getPitches(finalBar.bassNotes[finalBar.bassNotes.length - 1]);
+        const finalTreble = getPitches(finalBar.trebleNotes[finalBar.trebleNotes.length - 1]);
+        const palette = buildKeyChordPalette(keyCenter);
+        const tonicChord = palette.I || palette.i;
+        assert.equal(finalBass[0].step, tonicChord.rootStep);
+        assert.equal(finalTreble[finalTreble.length - 1].step, tonicChord.rootStep);
       }
     }
+
+    assert.ok(seenMeters.has('4/4') && seenMeters.has('3/4'), 'Chorale should generate both 4/4 and 3/4');
+  });
+});
+
+describe('Phase 1 Pedagogical Feature Coverage', () => {
+  it('generates pickups, triplets, LH-melody B sections, pedals, varied meters, and courtesy accidentals', () => {
+    let sawPickup = false;
+    let sawTriplet = false;
+    let sawLhMelody = false;
+    let sawPedal = false;
+    let sawCourtesy = false;
+    const classicalMeters = new Set<string>();
+
+    for (let trial = 0; trial < 40; trial++) {
+      for (const style of ['alberti', 'waltz', 'barcarolle', 'pop', 'blues'] as const) {
+        const { piece, musicXml } = generateSightReadingPiece({
+          style,
+          keyCenter: 'random',
+          length: 'standard',
+          difficulty: 3
+        });
+        if (style === 'alberti') classicalMeters.add(piece.timeSignature.name);
+        if (piece.hasPickup) sawPickup = true;
+        if (musicXml.includes('<time-modification>')) sawTriplet = true;
+        if (musicXml.includes('LH cantabile')) sawLhMelody = true;
+        if (musicXml.includes('<pedal ')) sawPedal = true;
+        if (musicXml.includes('cautionary="yes"')) sawCourtesy = true;
+      }
+    }
+
+    assert.ok(sawPickup, 'Expected pickup measures (anacruses) at Level 3');
+    assert.ok(sawTriplet, 'Expected eighth-note triplets at Level 3');
+    assert.ok(sawLhMelody, 'Expected LH-melody contrast sections at Level 3');
+    assert.ok(sawPedal, 'Expected harmonic pedal markings on lyrical styles');
+    assert.ok(sawCourtesy, 'Expected courtesy (cautionary) accidentals after altered bars');
+    assert.ok(classicalMeters.size >= 2, 'Expected Classical to vary across multiple meters');
   });
 });

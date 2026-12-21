@@ -163,12 +163,15 @@ export function buildKeyChordPalette(keyKey: string): Record<string, ChordDefini
   const hr = (i: number) => formatRootName(s[i], ha[i]);
 
   if (!key.isMinor) {
+    const domI7 = buildChord(`${r(0)}7`, s[0], a[0], 'dominant7', 3);
+    const domVI7 = buildChord(`${r(5)}7`, s[5], a[5], 'dominant7', 3);
     return {
       I: buildChord(`${r(0)}maj`, s[0], a[0], 'major', 3),
       I6: buildChord(`${r(0)}maj/3`, s[0], a[0], 'major', 3, 1),
       I64: buildChord(`${r(0)}maj/5`, s[0], a[0], 'major', 3, 2),
       Imaj7: buildChord(`${r(0)}maj7`, s[0], a[0], 'major7', 3),
-      I7: buildChord(`${r(0)}7`, s[0], a[0], 'dominant7', 3),
+      I7: domI7,
+      'V/IV': domI7,
       Iadd9: buildChord(`${r(0)}add9`, s[0], a[0], 'add9', 3),
       ii: buildChord(`${r(1)}m`, s[1], a[1], 'minor', 3),
       ii6: buildChord(`${r(1)}m/3`, s[1], a[1], 'minor', 3, 1),
@@ -187,13 +190,14 @@ export function buildKeyChordPalette(keyKey: string): Record<string, ChordDefini
       Vsus4: buildChord(`${r(4)}sus4`, s[4], a[4], 'sus4', 3),
       vi: buildChord(`${r(5)}m`, s[5], a[5], 'minor', 3),
       vi7: buildChord(`${r(5)}m7`, s[5], a[5], 'minor7', 3),
-      VI7: buildChord(`${r(5)}7`, s[5], a[5], 'dominant7', 3),
+      VI7: domVI7,
+      'V/ii': domVI7,
       'vii°': buildChord(`${r(6)}dim`, s[6], a[6], 'diminished', 3),
       'vii°6': buildChord(`${r(6)}dim/3`, s[6], a[6], 'diminished', 3, 1)
     };
   }
 
-  // Minor key: Natural minor for i, III, iv, VI, VII; Harmonic minor for V, V7, vii°
+  // Minor key: Natural minor for i, III, iv, VI, VII, V/III; Harmonic minor for V, V7, vii°
   return {
     i: buildChord(`${r(0)}m`, s[0], a[0], 'minor', 3),
     i6: buildChord(`${r(0)}m/3`, s[0], a[0], 'minor', 3, 1),
@@ -213,6 +217,7 @@ export function buildKeyChordPalette(keyKey: string): Record<string, ChordDefini
     Vsus4: buildChord(`${r(4)}sus4`, s[4], a[4], 'sus4', 3),
     VI: buildChord(`${r(5)}maj`, s[5], a[5], 'major', 3),
     VII: buildChord(`${r(6)}maj`, s[6], a[6], 'major', 3),
+    'V/III': buildChord(`${r(6)}7`, s[6], a[6], 'dominant7', 3), // Tonicizes relative major III!
     'vii°': buildChord(`${hr(6)}dim`, s[6], ha[6], 'diminished', 3),
     'vii°6': buildChord(`${hr(6)}dim/3`, s[6], ha[6], 'diminished', 3, 1)
   };
@@ -223,6 +228,98 @@ type PhraseTemplate = string[];
 
 function pick<T>(arr: T[]): T {
   return arr[Math.floor(Math.random() * arr.length)];
+}
+
+/**
+ * Generates authentic 12-bar or 24-bar Blues progressions (standard, quick-change, and jazz-blues).
+ */
+function buildBluesChorusSpecs(
+  isMinor: boolean,
+  difficulty: DifficultyLevel,
+  isFinalChorus: boolean
+): string[] {
+  const quickChange = Math.random() < 0.55;
+
+  if (!isMinor) {
+    // Bars 1-4: I7 - (IV7 or I7) - I7 - I7
+    const phrase1 = quickChange ? ['I7', 'IV7', 'I7', 'I7'] : ['I7', 'I7', 'I7', 'I7'];
+    // Bars 5-8: IV7 - IV7 - I7 - (I7 or VI7 at L2-3)
+    const phrase2 =
+      difficulty === 1
+        ? ['IV7', 'IV7', 'I7', 'I7']
+        : difficulty === 2
+          ? pick([
+              ['IV7', 'IV7', 'I7', 'I7'],
+              ['IV7', 'IV7', 'I7', 'VI7']
+            ])
+          : pick([
+              ['IV7', 'IV7', 'I7', 'VI7'],
+              ['IV7', 'IV7', 'I7|VI7', 'ii7|V7']
+            ]);
+
+    // Bars 9-12: V7/ii7-V7 turnaround; final chorus ends firmly on I7, chorus 1 ends with turnaround into chorus 2
+    let phrase3: string[];
+    if (isFinalChorus) {
+      if (difficulty === 1) {
+        phrase3 = ['V7', 'IV7', 'I7', 'I7'];
+      } else if (difficulty === 2) {
+        phrase3 = pick([
+          ['V7', 'IV7', 'I7|V7', 'I7'],
+          ['ii7', 'V7', 'I7', 'I7']
+        ]);
+      } else {
+        phrase3 = pick([
+          ['ii7', 'V7', 'I7|VI7', 'I7'],
+          ['ii7', 'V7', 'ii7|V7', 'I7'],
+          ['V7', 'IV7', 'ii7|V7', 'I7']
+        ]);
+      }
+    } else {
+      // Chorus 1 ends with a turnaround leading directly into Chorus 2 bar 13 (I7)
+      phrase3 =
+        difficulty === 1
+          ? ['V7', 'IV7', 'I7', 'V7']
+          : difficulty === 2
+            ? ['ii7', 'V7', 'I7', 'V7']
+            : ['ii7', 'V7', 'I7|VI7', 'ii7|V7'];
+    }
+
+    return [...phrase1, ...phrase2, ...phrase3];
+  }
+
+  // Minor 12-Bar Blues
+  const phrase1 = quickChange ? ['i7', 'iv7', 'i7', 'i7'] : ['i7', 'i7', 'i7', 'i7'];
+  const phrase2 =
+    difficulty === 1
+      ? ['iv7', 'iv7', 'i7', 'i7']
+      : pick([
+          ['iv7', 'iv7', 'i7', 'i7'],
+          ['iv7', 'iv7', 'i7', 'V7']
+        ]);
+
+  let phrase3: string[];
+  if (isFinalChorus) {
+    if (difficulty === 1) {
+      phrase3 = ['VI', 'V7', 'i7', 'i7'];
+    } else if (difficulty === 2) {
+      phrase3 = pick([
+        ['VI', 'V7', 'i7', 'i7'],
+        ['ii7', 'V7', 'i7', 'i7']
+      ]);
+    } else {
+      phrase3 = pick([
+        ['VI', 'ii7|V7', 'i7|V7', 'i7'],
+        ['ii7', 'V7', 'i7|V7', 'i7']
+      ]);
+    }
+  } else {
+    phrase3 =
+      difficulty === 1
+        ? ['VI', 'V7', 'i7', 'V7']
+        : ['ii7', 'V7', 'i7', 'V7'];
+  }
+
+  return [...phrase1, ...phrase2, ...phrase3];
 }
 
 function getPhraseCandidates(
@@ -340,12 +437,25 @@ function getPhraseCandidates(
                 ['ii', 'IV', 'V', 'I']
               ];
         }
+        if (difficulty === 3) {
+          return isHalf
+            ? [
+                ['vi7', 'V/vi', 'vi', 'Vsus4|V'],
+                ['IVmaj7', 'iv', 'I6', 'V'],
+                ['ii7', 'V/V', 'V', 'Vsus4|V'],
+                ['I7', 'IVmaj7', 'ii7', 'V']
+              ]
+            : [
+                ['IVmaj7', 'iv', 'V', 'I'],
+                ['ii7', 'V/V', 'V', 'I']
+              ];
+        }
         return isHalf
           ? [
               ['IV', 'V', 'iii', 'vi'],
               ['ii7', 'IV', 'vi', 'Vsus4|V'],
               ['IV', 'I6', 'ii7', 'V'],
-              ['vi', 'IV', 'ii7', 'V']
+              ['vi', 'IV', 'V/V', 'V']
             ]
           : [
               ['IV', 'V', 'vi7', 'I'],
@@ -402,8 +512,16 @@ function getPhraseCandidates(
           ];
     } else {
       if (sectionId === 'B') {
+        if (difficulty >= 3) {
+          return [
+            ['III', 'V/III', 'III', 'V'],
+            ['VI', 'V/III', 'III', 'Vsus4|V'],
+            ['iv7', 'V/V', 'V', 'V7']
+          ];
+        }
         return difficulty >= 2
           ? [
+              ['III', 'V/III', 'III', 'V'],
               ['VI', 'VII', 'i', 'Vsus4|V'],
               ['iv7', 'VI', 'III', 'V']
             ]
@@ -460,13 +578,14 @@ function getPhraseCandidates(
         }
         if (difficulty === 3) {
           return [
+            ['V', 'V/V', 'V', 'V7'],
+            ['vi', 'V/vi', 'vi', 'V'],
             ['vi', 'ii6', 'V/V', 'V'],
-            ['IV', 'ii6', 'V/V', 'V'],
-            ['vi', 'iii', 'IV|ii6', 'V']
+            ['IV', 'V/ii', 'ii6', 'V']
           ];
         }
         return [
-          ['vi', 'ii6', 'I6', 'V'],
+          ['vi', 'ii6', 'V/V', 'V'],
           ['IV', 'I6', 'ii6', 'V'],
           ['vi', 'iii', 'IV|ii6', 'V']
         ];
@@ -530,12 +649,14 @@ function getPhraseCandidates(
         }
         if (difficulty === 3) {
           return [
+            ['III', 'V/III', 'III', 'V'],
             ['III', 'VI', 'V/V', 'V'],
             ['VI', 'iv', 'V/V', 'V'],
-            ['iv', 'i6', 'ii°6', 'V']
+            ['iv', 'V/III', 'III|ii°6', 'V']
           ];
         }
         return [
+          ['III', 'V/III', 'III', 'V'],
           ['III', 'VI', 'ii°6', 'V'],
           ['iv', 'i6', 'ii°6', 'V']
         ];
@@ -586,6 +707,13 @@ function getPhraseCandidates(
   if (style === 'chorale') {
     if (!isMinor) {
       if (sectionId === 'B') {
+        if (difficulty >= 3) {
+          return [
+            ['vi', 'V/vi', 'vi|ii6', 'V'],
+            ['IV', 'V/V', 'V', 'V7'],
+            ['I', 'V/IV', 'IV|ii6', 'V']
+          ];
+        }
         return difficulty >= 2
           ? [
               ['vi', 'ii6', 'V/V', 'V'],
@@ -607,6 +735,13 @@ function getPhraseCandidates(
           ];
     } else {
       if (sectionId === 'B') {
+        if (difficulty >= 2) {
+          return [
+            ['III', 'V/III', 'III|ii°6', 'V'],
+            ['III', 'iv', 'V/V', 'V'],
+            ['VI', 'iv', 'ii°6', 'V']
+          ];
+        }
         return [
           ['III', 'iv', 'ii°6', 'V'],
           ['VI', 'iv', 'i6', 'V']
@@ -631,7 +766,17 @@ function getPhraseCandidates(
         return [
           ['vi', 'V/V', 'V', 'V7'],
           ['IV', 'iv', 'I64', 'V7'],
-          ['ii', 'V/vi', 'vi', 'V']
+          ['vi', 'V/vi', 'vi', 'V'],
+          ['I', 'V/IV', 'IV|ii6', 'V'],
+          ['ii', 'V/V', 'V', 'V7']
+        ];
+      }
+      if (difficulty === 2) {
+        return [
+          ['IV', 'I6', 'V/V', 'V'],
+          ['vi', 'V/vi', 'vi', 'V'],
+          ['IV', 'I', 'ii6', 'V'],
+          ['vi', 'ii', 'V', 'V7']
         ];
       }
       return [
@@ -655,6 +800,20 @@ function getPhraseCandidates(
         ];
   } else {
     if (sectionId === 'B') {
+      if (difficulty >= 3) {
+        return [
+          ['III', 'V/III', 'III', 'V7'],
+          ['VI', 'V/III', 'III|ii°6', 'V'],
+          ['iv', 'V/V', 'V', 'V7']
+        ];
+      }
+      if (difficulty === 2) {
+        return [
+          ['III', 'V/III', 'III', 'V'],
+          ['III', 'VI', 'ii°6', 'V7'],
+          ['iv', 'i6', 'VI', 'V']
+        ];
+      }
       return [
         ['III', 'VI', 'ii°6', 'V7'],
         ['iv', 'i', 'VI', 'V']
@@ -716,44 +875,54 @@ export function generateHarmonicProgression(
   const fallbackChord = key.isMinor ? palette.i : palette.I;
   const measureBeats = getExpectedMeasureQuarterBeats(timeSignature);
 
-  // Build progressions 4-bar phrase by 4-bar phrase
   const barSpecs: string[] = [];
-  const totalPhrases = Math.ceil(blueprints.length / 4);
-  let prevTemplateKey: string | null = null;
-  let prevLastChord: string | null = null;
 
-  for (let p = 0; p < totalPhrases; p++) {
-    const phraseStartIdx = p * 4;
-    const phraseEndIdx = Math.min(phraseStartIdx + 3, blueprints.length - 1);
-    const startBp = blueprints[phraseStartIdx];
-    const endBp = blueprints[phraseEndIdx];
-
-    const template = selectPhraseTemplate(
-      style,
-      key.isMinor,
-      startBp.sectionId,
-      endBp.cadenceType,
-      difficulty,
-      prevTemplateKey,
-      prevLastChord
-    );
-
-    prevTemplateKey = template.join(',');
-
-    for (let k = 0; k < 4 && phraseStartIdx + k < blueprints.length; k++) {
-      // At Level 1, keep 1 chord per measure except on Chorale/final cadences for easier reading
-      let spec = template[k];
-      if (difficulty === 1 && spec.includes('|') && style !== 'chorale') {
-        const parts = spec.split('|');
-        spec = parts[parts.length - 1];
-      }
-      barSpecs.push(spec);
+  // Authentic 12-Bar and 24-Bar Blues progressions
+  if (style === 'blues' && (blueprints.length === 12 || blueprints.length === 24)) {
+    const numChoruses = blueprints.length / 12;
+    for (let c = 0; c < numChoruses; c++) {
+      const chorusSpecs = buildBluesChorusSpecs(key.isMinor, difficulty, c === numChoruses - 1);
+      barSpecs.push(...chorusSpecs);
     }
+  } else {
+    // Build progressions 4-bar phrase by 4-bar phrase
+    const totalPhrases = Math.ceil(blueprints.length / 4);
+    let prevTemplateKey: string | null = null;
+    let prevLastChord: string | null = null;
 
-    const lastSpec = barSpecs[barSpecs.length - 1];
-    if (lastSpec) {
-      const lastParts = lastSpec.split('|');
-      prevLastChord = lastParts[lastParts.length - 1];
+    for (let p = 0; p < totalPhrases; p++) {
+      const phraseStartIdx = p * 4;
+      const phraseEndIdx = Math.min(phraseStartIdx + 3, blueprints.length - 1);
+      const startBp = blueprints[phraseStartIdx];
+      const endBp = blueprints[phraseEndIdx];
+
+      const template = selectPhraseTemplate(
+        style,
+        key.isMinor,
+        startBp.sectionId,
+        endBp.cadenceType,
+        difficulty,
+        prevTemplateKey,
+        prevLastChord
+      );
+
+      prevTemplateKey = template.join(',');
+
+      for (let k = 0; k < 4 && phraseStartIdx + k < blueprints.length; k++) {
+        // At Level 1, keep 1 chord per measure except on Chorale for easier reading
+        let spec = template[k];
+        if (difficulty === 1 && spec.includes('|') && style !== 'chorale') {
+          const parts = spec.split('|');
+          spec = parts[parts.length - 1];
+        }
+        barSpecs.push(spec);
+      }
+
+      const lastSpec = barSpecs[barSpecs.length - 1];
+      if (lastSpec) {
+        const lastParts = lastSpec.split('|');
+        prevLastChord = lastParts[lastParts.length - 1];
+      }
     }
   }
 

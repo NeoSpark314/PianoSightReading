@@ -1,6 +1,7 @@
 import {
   ArticulationType,
   DifficultyLevel,
+  HarmonicEvent,
   HarmonicMeasure,
   MeasureData,
   NoteData,
@@ -9,22 +10,9 @@ import {
   TimeSignature
 } from '../types';
 import { StyleRealizer } from './types';
-import { makeChord, makeNote, makeRest } from '../durationUtils';
+import { getFullMeasureDuration, makeChord, makeNote, makeRest } from '../durationUtils';
 import { SATBVoicing, voiceFourPartChorale } from '../voiceLeading';
-import {
-  ScaleMode,
-  getClosestChordTone,
-  getKeyInfo,
-  stepOffsetToPitch
-} from '../pitchUtils';
-
-function getModeForChord(functionName: string, isMinor: boolean): ScaleMode {
-  if (!isMinor) return 'natural';
-  if (functionName.startsWith('V') || functionName.startsWith('vii')) {
-    return 'harmonic';
-  }
-  return 'natural';
-}
+import { getClosestChordTone, stepScaleForEvent } from '../pitchUtils';
 
 function makeRh(
   satb: SATBVoicing,
@@ -45,52 +33,65 @@ function makeLh(
     : makeChord([satb.bass, satb.tenor], duration, opts);
 }
 
-/**
- * Computes a mode-accurate soprano passing/neighbor tone that strictly avoids
- * crossing the alto or exceeding a comfortable 9-semitone RH span.
- */
 function safeSopranoStep(
   soprano: NotePitch,
   alto: NotePitch,
   dir: number,
   keyKey: string,
-  mode: ScaleMode
+  ev: HarmonicEvent,
+  sopMax: number
 ): NotePitch | null {
-  const cand = stepOffsetToPitch(soprano, dir, keyKey, mode);
+  const cand = stepScaleForEvent(soprano, dir, keyKey, ev, alto.midi + 2, sopMax);
+  if (cand.midi === soprano.midi) return null;
   if (cand.midi <= alto.midi + 1) return null;
   if (cand.midi - alto.midi > 9) return null;
-  if (cand.midi > 77) return null;
+  if (cand.midi > sopMax) return null;
   return cand;
 }
 
-/**
- * Computes a mode-accurate bass passing tone that strictly avoids crossing
- * the tenor or exceeding a comfortable 10-semitone LH span.
- */
+function safeAltoStep(
+  alto: NotePitch,
+  soprano: NotePitch,
+  tenor: NotePitch,
+  dir: number,
+  keyKey: string,
+  ev: HarmonicEvent
+): NotePitch | null {
+  const minAlto = Math.max(tenor.midi + 1, soprano.midi - 9);
+  const maxAlto = soprano.midi - 2;
+  if (minAlto > maxAlto) return null;
+  const cand = stepScaleForEvent(alto, dir, keyKey, ev, minAlto, maxAlto);
+  if (cand.midi === alto.midi) return null;
+  if (cand.midi <= tenor.midi || cand.midi >= soprano.midi - 1) return null;
+  if (soprano.midi - cand.midi > 9) return null;
+  return cand;
+}
+
 function safeBassStep(
   bass: NotePitch,
   tenor: NotePitch,
   dir: number,
   keyKey: string,
-  mode: ScaleMode
+  ev: HarmonicEvent,
+  bassMin: number
 ): NotePitch | null {
-  const cand = stepOffsetToPitch(bass, dir, keyKey, mode);
-  if (cand.midi < 38) return null;
-  if (cand.midi >= tenor.midi - 1) return null;
+  const minB = Math.max(bassMin, tenor.midi - 10);
+  const maxB = tenor.midi - 2;
+  if (minB > maxB) return null;
+  const cand = stepScaleForEvent(bass, dir, keyKey, ev, minB, maxB);
+  if (cand.midi === bass.midi) return null;
+  if (cand.midi < bassMin || cand.midi >= tenor.midi - 1) return null;
   if (tenor.midi - cand.midi > 10) return null;
   return cand;
 }
 
-/**
- * Attempts to build a Bach-style 4-3 or 9-8 suspension on beat 1 in the soprano
- * (a diatonic step above `satb.soprano` resolving downward cleanly on beat 2).
- */
 function tryBuildSopranoSuspension(
   satb: SATBVoicing,
   keyKey: string,
-  mode: ScaleMode
+  ev: HarmonicEvent,
+  sopMax: number
 ): NotePitch | null {
-  return safeSopranoStep(satb.soprano, satb.alto, 1, keyKey, mode);
+  return safeSopranoStep(satb.soprano, satb.alto, 1, keyKey, ev, sopMax);
 }
 
 export const choraleStyle: StyleRealizer = {
@@ -99,9 +100,15 @@ export const choraleStyle: StyleRealizer = {
   shortLabel: 'Chorale Harmony',
   titlePrefix: 'Sacred Chorale',
   tempoText: 'Andante religioso',
-  tempoByDifficulty: { 1: 68, 2: 74, 3: 80 },
+  tempoByDifficulty: { 1: 66, 2: 74, 3: 82 },
   timeSignature: { beats: 4, beatType: 4, name: '4/4' },
-  pedagogicalTags: ['4-Part SATB Reading', 'Smooth Voice Leading', 'Suspensions & Passing Tones'],
+  pedagogicalTags: ['4-Part SATB Reading', '4/4 & 3/4 Hymns', 'Suspensions & Inner Passing Tones'],
+
+  chooseTimeSignature(): TimeSignature {
+    return Math.random() < 0.75
+      ? { beats: 4, beatType: 4, name: '4/4' }
+      : { beats: 3, beatType: 4, name: '3/4' };
+  },
 
   realizePiece(
     harmonicMeasures: HarmonicMeasure[],
@@ -110,57 +117,75 @@ export const choraleStyle: StyleRealizer = {
     difficulty: DifficultyLevel
   ): MeasureData[] {
     const measures: MeasureData[] = [];
-    const keyInfo = getKeyInfo(keyKey);
+    const bassMin = difficulty === 1 ? 41 : difficulty === 2 ? 38 : 36;
+    const bassMax = difficulty === 1 ? 54 : 56;
+    const sopMax = difficulty === 1 ? 76 : difficulty === 2 ? 79 : 81;
+    const voiceOptsBase = { bassMinMidi: bassMin, bassMaxMidi: bassMax, sopranoMaxMidi: sopMax };
+    const fullDur = getFullMeasureDuration(timeSignature);
+
     let prevSatb: SATBVoicing | null = null;
 
     for (let i = 0; i < harmonicMeasures.length; i++) {
       const hm = harmonicMeasures[i];
       const { blueprint, events } = hm;
-      const targetSop = 67 + Math.round((blueprint.energy - 0.45) * 8);
+      const targetSop = 68 + Math.round((blueprint.energy - 0.45) * 9);
 
       const trebleNotes: NoteData[] = [];
       const bassNotes: NoteData[] = [];
 
-      // 1. Final Authentic Cadence: guaranteed Root-Position PAC (root in bass, tonic in soprano)
+      // 1. Final Authentic Cadence: guaranteed Root-Position PAC
       if (blueprint.isFinal) {
         const tonicPitch = events[0].chord.pitches[0];
         const preferredTonicSop = getClosestChordTone(
           prevSatb ? prevSatb.soprano.midi : 72,
           [tonicPitch],
           62,
-          76
+          sopMax
         );
         const satb = voiceFourPartChorale(events[0].chord, prevSatb, undefined, {
+          ...voiceOptsBase,
           forceRootBass: true,
           preferredSopranoPitch: preferredTonicSop
         });
         prevSatb = satb;
 
-        // Level 3: expressive 9-8 / appoggiatura suspension resolving to dotted-half PAC
-        const mode = getModeForChord(events[0].functionName, keyInfo.isMinor);
-        const susp = difficulty >= 3 ? tryBuildSopranoSuspension(satb, keyKey, mode) : null;
+        const susp =
+          difficulty >= 3 ? tryBuildSopranoSuspension(satb, keyKey, events[0], sopMax) : null;
         if (susp) {
           trebleNotes.push(
             makeChord([satb.alto, susp], 'quarter', { articulations: ['tenuto'] }),
-            makeRh(satb, 'dotted-half')
+            makeRh(satb, timeSignature.name === '3/4' ? 'half' : 'dotted-half')
           );
-          bassNotes.push(makeLh(satb, 'whole', difficulty));
+          bassNotes.push(makeLh(satb, fullDur, difficulty));
         } else {
-          trebleNotes.push(makeRh(satb, 'whole'));
-          bassNotes.push(makeLh(satb, 'whole', difficulty));
+          trebleNotes.push(makeRh(satb, fullDur));
+          bassNotes.push(makeLh(satb, fullDur, difficulty));
         }
       }
-      // 2. Internal Phrase Cadence (e.g. bar 4 half cadence): root-position arrival + beat-4 breath rest
+      // 2. Internal Phrase Cadence
       else if (blueprint.motivicRole === 'cadence' && events.length === 1) {
-        const mode = getModeForChord(events[0].functionName, keyInfo.isMinor);
         const satb = voiceFourPartChorale(events[0].chord, prevSatb, targetSop - 1, {
+          ...voiceOptsBase,
           forceRootBass: true
         });
         prevSatb = satb;
 
-        // Level 3: classic Bach 4-3 / soprano suspension resolving into the half-cadence arrival
-        const susp = difficulty >= 3 ? tryBuildSopranoSuspension(satb, keyKey, mode) : null;
-        if (susp) {
+        const susp =
+          difficulty >= 3 ? tryBuildSopranoSuspension(satb, keyKey, events[0], sopMax) : null;
+
+        if (timeSignature.name === '3/4') {
+          if (susp) {
+            trebleNotes.push(
+              makeChord([satb.alto, susp], 'quarter', { articulations: ['tenuto'] }),
+              makeRh(satb, 'quarter'),
+              makeRest('quarter')
+            );
+            bassNotes.push(makeLh(satb, 'half', difficulty), makeRest('quarter'));
+          } else {
+            trebleNotes.push(makeRh(satb, 'half'), makeRest('quarter'));
+            bassNotes.push(makeLh(satb, 'half', difficulty), makeRest('quarter'));
+          }
+        } else if (susp) {
           trebleNotes.push(
             makeChord([satb.alto, susp], 'quarter', { articulations: ['tenuto'] }),
             makeRh(satb, 'half'),
@@ -172,84 +197,92 @@ export const choraleStyle: StyleRealizer = {
           bassNotes.push(makeLh(satb, 'dotted-half', difficulty), makeRest('quarter'));
         }
       }
-      // 3. Split-Harmony Measure (2 chords/bar, e.g. I64 | V7, ii6 | V7, IV | I6)
+      // 3. Split-Harmony Measure (4/4: 2+2, 3/4: 2+1)
       else if (events.length === 2) {
-        const mode1 = getModeForChord(events[0].functionName, keyInfo.isMinor);
         const forceRoot2 = events[1].functionName === 'V7' || events[1].functionName === 'V';
         const s1 = voiceFourPartChorale(events[0].chord, prevSatb, targetSop, {
+          ...voiceOptsBase,
           forceRootBass: i === 0
         });
         const s2 = voiceFourPartChorale(
           events[1].chord,
           s1,
           targetSop + (blueprint.phrasePos === 2 ? 2 : -1),
-          { forceRootBass: forceRoot2 }
+          { ...voiceOptsBase, forceRootBass: forceRoot2 }
         );
         prevSatb = s2;
 
         const sopInterval = s2.soprano.midi - s1.soprano.midi;
         const bassInterval = s2.bass.midi - s1.bass.midi;
+        const d2: NoteDuration = timeSignature.name === '3/4' ? 'quarter' : 'half';
 
-        // Level 2-3: bridge a 3rd in the soprano with a mode-accurate passing tone!
         if (difficulty >= 2 && (Math.abs(sopInterval) === 3 || Math.abs(sopInterval) === 4)) {
           const dir = sopInterval > 0 ? 1 : -1;
-          const passing = safeSopranoStep(s1.soprano, s1.alto, dir, keyKey, mode1);
+          const passing = safeSopranoStep(s1.soprano, s1.alto, dir, keyKey, events[0], sopMax);
           if (passing && passing.midi !== s2.soprano.midi) {
             if (difficulty >= 3 && hm.measureNumber % 2 === 0) {
-              // Level 3: gentle eighth-note passing pickup into beat 3
               trebleNotes.push(
                 makeRh(s1, 'quarter'),
                 makeRh(s1, 'eighth'),
                 makeChord([s1.alto, passing], 'eighth'),
-                makeRh(s2, 'half')
+                makeRh(s2, d2)
               );
             } else {
               trebleNotes.push(
                 makeRh(s1, 'quarter'),
                 makeChord([s1.alto, passing], 'quarter'),
-                makeRh(s2, 'half')
+                makeRh(s2, d2)
               );
             }
           } else {
-            trebleNotes.push(makeRh(s1, 'half'), makeRh(s2, 'half'));
+            trebleNotes.push(makeRh(s1, 'half'), makeRh(s2, d2));
           }
         } else {
-          trebleNotes.push(makeRh(s1, 'half'), makeRh(s2, 'half'));
+          trebleNotes.push(makeRh(s1, 'half'), makeRh(s2, d2));
         }
 
-        // Level 2-3: bridge a 3rd in the bass with a stepwise quarter passing tone!
         if (difficulty >= 2 && (Math.abs(bassInterval) === 3 || Math.abs(bassInterval) === 4)) {
           const dir = bassInterval > 0 ? 1 : -1;
-          const bassPassing = safeBassStep(s1.bass, s1.tenor, dir, keyKey, mode1);
+          const bassPassing = safeBassStep(s1.bass, s1.tenor, dir, keyKey, events[0], bassMin);
           if (bassPassing && bassPassing.midi !== s2.bass.midi) {
             bassNotes.push(
               makeLh(s1, 'quarter', difficulty),
               makeChord([bassPassing, s1.tenor], 'quarter'),
-              makeLh(s2, 'half', difficulty)
+              makeLh(s2, d2, difficulty)
             );
           } else {
-            bassNotes.push(makeLh(s1, 'half', difficulty), makeLh(s2, 'half', difficulty));
+            bassNotes.push(makeLh(s1, 'half', difficulty), makeLh(s2, d2, difficulty));
           }
         } else {
-          bassNotes.push(makeLh(s1, 'half', difficulty), makeLh(s2, 'half', difficulty));
+          bassNotes.push(makeLh(s1, 'half', difficulty), makeLh(s2, d2, difficulty));
         }
       }
-      // 4. Single-Chord Measure: varied contrapuntal motion across Levels 1-3
+      // 4. Single-Chord Measure (4/4 or 3/4)
       else {
-        const mode = getModeForChord(events[0].functionName, keyInfo.isMinor);
         const satb = voiceFourPartChorale(events[0].chord, prevSatb, targetSop, {
+          ...voiceOptsBase,
           forceRootBass: i === 0
         });
         const altTarget =
-          satb.soprano.midi >= 73 ? satb.soprano.midi - 3 : satb.soprano.midi + 3;
-        const altSatb = voiceFourPartChorale(events[0].chord, satb, altTarget);
+          satb.soprano.midi >= sopMax - 4 ? satb.soprano.midi - 3 : satb.soprano.midi + 3;
+        const altSatb = voiceFourPartChorale(events[0].chord, satb, altTarget, voiceOptsBase);
         prevSatb = altSatb;
 
         const sopDir = altSatb.soprano.midi >= satb.soprano.midi ? 1 : -1;
-        const passingSop = safeSopranoStep(satb.soprano, satb.alto, sopDir, keyKey, mode);
+        const passingSop = safeSopranoStep(satb.soprano, satb.alto, sopDir, keyKey, events[0], sopMax);
 
-        if (difficulty === 1) {
-          // Level 1: clean half + half or half + safe quarter passing + quarter
+        if (timeSignature.name === '3/4') {
+          if (difficulty >= 2 && passingSop && passingSop.midi !== altSatb.soprano.midi) {
+            trebleNotes.push(
+              makeRh(satb, 'quarter'),
+              makeChord([satb.alto, passingSop], 'quarter'),
+              makeRh(altSatb, 'quarter')
+            );
+          } else {
+            trebleNotes.push(makeRh(satb, 'half'), makeRh(altSatb, 'quarter'));
+          }
+          bassNotes.push(makeLh(satb, 'half', difficulty), makeLh(altSatb, 'quarter', difficulty));
+        } else if (difficulty === 1) {
           if (passingSop && passingSop.midi !== altSatb.soprano.midi && hm.measureNumber % 2 === 0) {
             trebleNotes.push(
               makeRh(satb, 'half'),
@@ -260,26 +293,46 @@ export const choraleStyle: StyleRealizer = {
             trebleNotes.push(makeRh(satb, 'half'), makeRh(altSatb, 'half'));
           }
           bassNotes.push(makeLh(satb, 'half', difficulty), makeLh(altSatb, 'half', difficulty));
-        } else if (difficulty === 3 && passingSop && (blueprint.phrasePos === 1 || blueprint.phrasePos === 2)) {
-          // Level 3: flowing Bach chorale eighth-note passing ornament on phrase-build bars
-          const neighborBack = safeSopranoStep(passingSop, satb.alto, -sopDir, keyKey, mode);
-          if (neighborBack) {
+        } else if (difficulty === 3 && (blueprint.phrasePos === 1 || blueprint.phrasePos === 2)) {
+          // L3: Inner-voice (alto) passing tone OR soprano eighth-note passing ornament
+          const altoPass = safeAltoStep(satb.alto, satb.soprano, satb.tenor, -sopDir, keyKey, events[0]);
+          if (altoPass && hm.measureNumber % 2 === 1) {
             trebleNotes.push(
               makeRh(satb, 'quarter'),
-              makeChord([satb.alto, passingSop], 'eighth'),
-              makeChord([satb.alto, neighborBack], 'eighth'),
+              makeChord([altoPass, satb.soprano], 'quarter'),
               makeRh(altSatb, 'half')
             );
+          } else if (passingSop) {
+            const neighborBack = safeSopranoStep(passingSop, satb.alto, -sopDir, keyKey, events[0], sopMax);
+            if (neighborBack) {
+              trebleNotes.push(
+                makeRh(satb, 'quarter'),
+                makeChord([satb.alto, passingSop], 'eighth'),
+                makeChord([satb.alto, neighborBack], 'eighth'),
+                makeRh(altSatb, 'half')
+              );
+            } else {
+              trebleNotes.push(
+                makeRh(satb, 'half'),
+                makeChord([satb.alto, passingSop], 'quarter'),
+                makeRh(altSatb, 'quarter')
+              );
+            }
           } else {
-            trebleNotes.push(
-              makeRh(satb, 'half'),
-              makeChord([satb.alto, passingSop], 'quarter'),
-              makeRh(altSatb, 'quarter')
-            );
+            trebleNotes.push(makeRh(satb, 'half'), makeRh(altSatb, 'half'));
           }
-          bassNotes.push(makeLh(satb, 'half', difficulty), makeLh(altSatb, 'half', difficulty));
+
+          const bassStep = safeBassStep(satb.bass, satb.tenor, -sopDir, keyKey, events[0], bassMin);
+          if (bassStep && bassStep.midi !== altSatb.bass.midi) {
+            bassNotes.push(
+              makeLh(satb, 'quarter', difficulty),
+              makeChord([bassStep, satb.tenor], 'quarter'),
+              makeLh(altSatb, 'half', difficulty)
+            );
+          } else {
+            bassNotes.push(makeLh(satb, 'half', difficulty), makeLh(altSatb, 'half', difficulty));
+          }
         } else {
-          // Level 2 (and L3 opening/statement): balanced half + quarter + quarter with contrary bass motion
           if (passingSop && passingSop.midi !== altSatb.soprano.midi) {
             trebleNotes.push(
               makeRh(satb, 'half'),
@@ -290,7 +343,7 @@ export const choraleStyle: StyleRealizer = {
             trebleNotes.push(makeRh(satb, 'half'), makeRh(altSatb, 'half'));
           }
 
-          const bassStep = safeBassStep(satb.bass, satb.tenor, -sopDir, keyKey, mode);
+          const bassStep = safeBassStep(satb.bass, satb.tenor, -sopDir, keyKey, events[0], bassMin);
           if (bassStep && bassStep.midi !== altSatb.bass.midi && hm.measureNumber % 2 === 1) {
             bassNotes.push(
               makeLh(satb, 'quarter', difficulty),

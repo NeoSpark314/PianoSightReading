@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { GenerationConfig } from './engine/types';
+import { GenerationConfig, LengthOption } from './engine/types';
 import { generateSightReadingPiece, GeneratedResult } from './engine/generator';
 import { SettingsScreen } from './components/SettingsScreen';
 import { ReadingView } from './components/ReadingView';
@@ -9,9 +9,15 @@ const STORAGE_KEY = 'piano_sight_reading_config';
 const DEFAULT_CONFIG: GenerationConfig = {
   style: 'random',
   keyCenter: 'random',
-  length: 'random',
+  length: 'standard',
   difficulty: 2
 };
+
+function normalizeLength(raw: unknown): LengthOption {
+  if (raw === 'short' || raw === 8) return 'short';
+  if (raw === 'extended' || raw === 24 || raw === 32) return 'extended';
+  return 'standard';
+}
 
 export const App: React.FC = () => {
   const [viewMode, setViewMode] = useState<'settings' | 'reading'>('settings');
@@ -20,7 +26,12 @@ export const App: React.FC = () => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        return { ...DEFAULT_CONFIG, ...JSON.parse(saved) };
+        const parsed = JSON.parse(saved);
+        return {
+          ...DEFAULT_CONFIG,
+          ...parsed,
+          length: normalizeLength(parsed.length)
+        };
       }
     } catch (err) {
       console.warn('Could not read saved settings from localStorage:', err);
@@ -41,13 +52,11 @@ export const App: React.FC = () => {
   };
 
   const handleStartReading = () => {
-    // Generate fresh piece
     const result = generateSightReadingPiece(config);
     setHistory([result]);
     setHistoryIndex(0);
     setViewMode('reading');
 
-    // Request fullscreen mode
     if (document.documentElement.requestFullscreen) {
       document.documentElement.requestFullscreen().catch(() => {
         // Fullscreen API may be blocked without direct user gesture in some browsers
@@ -59,7 +68,6 @@ export const App: React.FC = () => {
     if (historyIndex < history.length - 1) {
       setHistoryIndex(historyIndex + 1);
     } else {
-      // Generate new piece and append to history
       const newResult = generateSightReadingPiece(config);
       setHistory(prev => [...prev, newResult]);
       setHistoryIndex(prev => prev + 1);

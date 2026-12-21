@@ -18,9 +18,10 @@ export function voiceClosePosition(
   minMidi: number = 45, // A2
   maxMidi: number = 64, // E4
   noteCount: number = 3,
-  respectBassPitch: boolean = false
+  respectBassPitch: boolean = false,
+  maxSpan: number = 12
 ): NotePitch[] {
-  // Select core chord tones (for 7th chords with noteCount=3, keep root, 3rd, 7th or 3rd, 5th, 7th)
+  // Select core chord tones (for 7th chords with noteCount=3, keep root, 3rd, 7th)
   let baseTones = chord.pitches;
   if (baseTones.length >= 4 && noteCount === 3) {
     // Classic piano 3-note dominant/7th voicing: omit 5th (keep root, 3rd, 7th)
@@ -41,9 +42,9 @@ export function voiceClosePosition(
 
   const candidates: NotePitch[][] = [];
 
-  // Build every inversion stacked upwards from each base tone across octaves 2..5
+  // Build every inversion stacked upwards from each base tone across octaves 1..6
   for (let inv = 0; inv < baseTones.length; inv++) {
-    for (let startOct = 2; startOct <= 5; startOct++) {
+    for (let startOct = 1; startOct <= 6; startOct++) {
       const voicing: NotePitch[] = [];
       let prevMidi = -1;
       for (let i = 0; i < baseTones.length; i++) {
@@ -61,7 +62,7 @@ export function voiceClosePosition(
       const low = voicing[0].midi;
       const high = voicing[voicing.length - 1].midi;
       const span = high - low;
-      if (low >= minMidi && high <= maxMidi && span <= 12) {
+      if (low >= minMidi && high <= maxMidi && span <= maxSpan) {
         candidates.push(voicing);
       }
     }
@@ -154,9 +155,10 @@ export function chooseBassNote(
   }
 
   if (prevBassMidi === null) {
-    // Prefer closest to C3 (48)
+    // Prefer closest to register center (capped near C3 = 48)
+    const ideal = Math.min(48, Math.round((minMidi + maxMidi) / 2));
     return candidates.reduce((best, c) =>
-      Math.abs(c.midi - 48) < Math.abs(best.midi - 48) ? c : best
+      Math.abs(c.midi - ideal) < Math.abs(best.midi - ideal) ? c : best
     );
   }
 
@@ -174,6 +176,10 @@ export interface ChoraleVoiceOptions {
   forceRootBass?: boolean;
   preferredSopranoPitch?: NotePitch;
   preferSeventh?: boolean;
+  bassMinMidi?: number;
+  bassMaxMidi?: number;
+  sopranoMinMidi?: number;
+  sopranoMaxMidi?: number;
 }
 
 /**
@@ -187,17 +193,19 @@ export function voiceFourPartChorale(
   options: ChoraleVoiceOptions = {}
 ): SATBVoicing {
   const allowInversion = options.forceRootBass ? false : Boolean(prev);
-  const bass = chooseBassNote(chord, prev ? prev.bass.midi : null, 40, 55, allowInversion);
+  const bassMin = options.bassMinMidi ?? 40;
+  const bassMax = options.bassMaxMidi ?? 55;
+  const bass = chooseBassNote(chord, prev ? prev.bass.midi : null, bassMin, bassMax, allowInversion);
 
   const tenorCandidates = getChordTonesInRange(
     chord.pitches,
     bass.midi + 3,
-    Math.min(62, bass.midi + 10)
+    Math.min(64, bass.midi + 10)
   );
-  const sopranoMin = 62; // D4
-  const sopranoMax = 76; // E5
+  const sopranoMin = options.sopranoMinMidi ?? 62; // D4
+  const sopranoMax = options.sopranoMaxMidi ?? 77; // F5 (expanded up to A5 at L3)
   const sopranoCandidates = getChordTonesInRange(chord.pitches, sopranoMin, sopranoMax);
-  const altoCandidates = getChordTonesInRange(chord.pitches, 55, 69);
+  const altoCandidates = getChordTonesInRange(chord.pitches, 55, Math.min(72, sopranoMax - 3));
 
   const desiredSop = options.preferredSopranoPitch
     ? options.preferredSopranoPitch.midi

@@ -131,6 +131,13 @@ html, body, #root {
   color: var(--ink-muted);
 }
 
+.field-caption {
+  margin-top: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
 .select-wrapper {
   position: relative;
   width: 100%;
@@ -341,6 +348,26 @@ html, body, #root {
   color: var(--ink-secondary);
   line-height: 1.35;
   overflow-wrap: break-word;
+}
+
+.score-running-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 1.25rem 0.2rem;
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.score-page-footer {
+  text-align: right;
+  padding: 0.25rem 1.5rem 0.5rem;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.02em;
 }
 
 @media (min-width: 1024px) {

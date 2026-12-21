@@ -11,47 +11,53 @@ import {
   TimeSignature
 } from '../types';
 import { StyleRealizer } from './types';
-import { DURATION_SPECS, makeChord, makeNote, makeRest } from '../durationUtils';
+import {
+  DURATION_SPECS,
+  getFullMeasureDuration,
+  makeChord,
+  makeNote,
+  makeRest,
+  makeTriplet
+} from '../durationUtils';
 import { chooseBassNote, voiceClosePosition } from '../voiceLeading';
 import {
-  ScaleMode,
   clampPitchToRange,
   getChordTonesInRange,
+  getChromaticLowerNeighbor,
   getClosestChordTone,
   getKeyInfo,
   getScaleDegreePitch,
-  stepOffsetToPitch
+  stepScaleForEvent
 } from '../pitchUtils';
-
-// Strictly separated hand registers so LH and RH thumbs never collide
-const LH_MIN_MIDI = 43; // G2
-const LH_MAX_MIDI = 59; // B3
-const RH_MIN_MIDI = 60; // C4
 
 type ClassicalLhTexture = 'alberti' | 'brokenWave' | 'viennese' | 'quarterBroken';
 
 interface ClassicalMotifCell {
   duration: NoteDuration;
   isRest?: boolean;
-  motion: 'chordAnchor' | 'chordStep' | 'scaleStep' | 'neighbor';
+  isTripletBeat?: boolean; // Expands to a 3-note eighth-triplet covering 1 quarter beat
+  motion: 'chordAnchor' | 'chordStep' | 'scaleStep' | 'neighbor' | 'chromaticApproach';
   delta?: number;
   articulations?: ArticulationType[];
+  harmonize?: boolean;
 }
 
 interface ClassicalMotif {
   id: string;
+  meter: '4/4' | '3/4' | '2/4';
   minDifficulty: DifficultyLevel;
   cells: ClassicalMotifCell[];
 }
 
-// Curated Classical Sonatina (Clementi / Kuhlau / Mozart) 4/4 RH motif library.
-// All durations use standard subdivisions (no dotted-8th + 16th) for rock-solid beaming.
+// Curated Classical Sonatina (Clementi / Kuhlau / Mozart / Haydn) motifs across 4/4, 3/4, and 2/4
 const CLASSICAL_MOTIFS: ClassicalMotif[] = [
+  // --- 4/4 Motifs ---
   {
     id: 'cantabile-arch',
+    meter: '4/4',
     minDifficulty: 1,
     cells: [
-      { duration: 'quarter', motion: 'chordAnchor' },
+      { duration: 'quarter', motion: 'chordAnchor', harmonize: true },
       { duration: 'eighth', motion: 'scaleStep', delta: 1 },
       { duration: 'eighth', motion: 'scaleStep', delta: 1 },
       { duration: 'quarter', motion: 'chordStep', delta: 1 },
@@ -60,6 +66,7 @@ const CLASSICAL_MOTIFS: ClassicalMotif[] = [
   },
   {
     id: 'triadic-fanfare',
+    meter: '4/4',
     minDifficulty: 1,
     cells: [
       { duration: 'quarter', motion: 'chordAnchor', articulations: ['staccato'] },
@@ -70,9 +77,10 @@ const CLASSICAL_MOTIFS: ClassicalMotif[] = [
   },
   {
     id: 'dotted-lyric',
+    meter: '4/4',
     minDifficulty: 1,
     cells: [
-      { duration: 'dotted-quarter', motion: 'chordAnchor' },
+      { duration: 'dotted-quarter', motion: 'chordAnchor', harmonize: true },
       { duration: 'eighth', motion: 'scaleStep', delta: 1 },
       { duration: 'quarter', motion: 'scaleStep', delta: -1 },
       { duration: 'quarter', motion: 'scaleStep', delta: -1, articulations: ['staccato'] }
@@ -80,15 +88,17 @@ const CLASSICAL_MOTIFS: ClassicalMotif[] = [
   },
   {
     id: 'descending-arpeggio',
+    meter: '4/4',
     minDifficulty: 1,
     cells: [
-      { duration: 'half', motion: 'chordAnchor' },
+      { duration: 'half', motion: 'chordAnchor', harmonize: true },
       { duration: 'quarter', motion: 'chordStep', delta: -1, articulations: ['staccato'] },
       { duration: 'quarter', motion: 'chordStep', delta: -1, articulations: ['staccato'] }
     ]
   },
   {
     id: 'conversational-breath',
+    meter: '4/4',
     minDifficulty: 2,
     cells: [
       { duration: 'quarter', motion: 'chordAnchor', articulations: ['staccato'] },
@@ -100,9 +110,10 @@ const CLASSICAL_MOTIFS: ClassicalMotif[] = [
   },
   {
     id: 'classical-turn',
+    meter: '4/4',
     minDifficulty: 2,
     cells: [
-      { duration: 'quarter', motion: 'chordAnchor' },
+      { duration: 'quarter', motion: 'chordAnchor', harmonize: true },
       { duration: 'sixteenth', motion: 'scaleStep', delta: 1 },
       { duration: 'sixteenth', motion: 'scaleStep', delta: -1 },
       { duration: 'sixteenth', motion: 'scaleStep', delta: -1 },
@@ -112,21 +123,22 @@ const CLASSICAL_MOTIFS: ClassicalMotif[] = [
     ]
   },
   {
-    id: 'running-eighths',
+    id: 'mozart-triplet-grace',
+    meter: '4/4',
     minDifficulty: 2,
     cells: [
-      { duration: 'eighth', motion: 'chordAnchor' },
-      { duration: 'eighth', motion: 'scaleStep', delta: 1 },
-      { duration: 'eighth', motion: 'scaleStep', delta: 1 },
-      { duration: 'eighth', motion: 'scaleStep', delta: 1 },
-      { duration: 'half', motion: 'scaleStep', delta: -1 }
+      { duration: 'quarter', motion: 'chordAnchor', harmonize: true },
+      { duration: 'quarter', isTripletBeat: true, motion: 'scaleStep', delta: 1 },
+      { duration: 'quarter', motion: 'chordStep', delta: 1, articulations: ['tenuto'] },
+      { duration: 'quarter', motion: 'scaleStep', delta: -1 }
     ]
   },
   {
     id: 'sonatina-flourish',
+    meter: '4/4',
     minDifficulty: 3,
     cells: [
-      { duration: 'quarter', motion: 'chordAnchor', articulations: ['staccato'] },
+      { duration: 'quarter', motion: 'chordAnchor', harmonize: true, articulations: ['staccato'] },
       { duration: 'quarter', motion: 'chordStep', delta: 1, articulations: ['staccato'] },
       { duration: 'sixteenth', motion: 'scaleStep', delta: 1 },
       { duration: 'sixteenth', motion: 'scaleStep', delta: 1 },
@@ -134,11 +146,123 @@ const CLASSICAL_MOTIFS: ClassicalMotif[] = [
       { duration: 'sixteenth', motion: 'scaleStep', delta: -1 },
       { duration: 'quarter', motion: 'scaleStep', delta: -1 }
     ]
+  },
+  {
+    id: 'chromatic-turn-44',
+    meter: '4/4',
+    minDifficulty: 3,
+    cells: [
+      { duration: 'quarter', motion: 'chordAnchor', harmonize: true },
+      { duration: 'eighth', motion: 'chromaticApproach' },
+      { duration: 'eighth', motion: 'chordAnchor' },
+      { duration: 'quarter', isTripletBeat: true, motion: 'scaleStep', delta: 1 },
+      { duration: 'quarter', motion: 'scaleStep', delta: -1, articulations: ['staccato'] }
+    ]
+  },
+
+  // --- 3/4 Classical Minuet / Sonatina Motifs ---
+  {
+    id: 'minuet-classic',
+    meter: '3/4',
+    minDifficulty: 1,
+    cells: [
+      { duration: 'quarter', motion: 'chordAnchor', harmonize: true },
+      { duration: 'eighth', motion: 'scaleStep', delta: 1 },
+      { duration: 'eighth', motion: 'scaleStep', delta: 1 },
+      { duration: 'quarter', motion: 'chordStep', delta: -1 }
+    ]
+  },
+  {
+    id: 'minuet-dotted',
+    meter: '3/4',
+    minDifficulty: 1,
+    cells: [
+      { duration: 'dotted-quarter', motion: 'chordAnchor', harmonize: true },
+      { duration: 'eighth', motion: 'scaleStep', delta: 1 },
+      { duration: 'quarter', motion: 'scaleStep', delta: -1, articulations: ['staccato'] }
+    ]
+  },
+  {
+    id: 'minuet-triplet',
+    meter: '3/4',
+    minDifficulty: 2,
+    cells: [
+      { duration: 'quarter', motion: 'chordAnchor', harmonize: true },
+      { duration: 'quarter', isTripletBeat: true, motion: 'scaleStep', delta: 1 },
+      { duration: 'quarter', motion: 'scaleStep', delta: -1 }
+    ]
+  },
+  {
+    id: 'minuet-turn-34',
+    meter: '3/4',
+    minDifficulty: 3,
+    cells: [
+      { duration: 'quarter', motion: 'chordAnchor', harmonize: true },
+      { duration: 'sixteenth', motion: 'scaleStep', delta: 1 },
+      { duration: 'sixteenth', motion: 'scaleStep', delta: -1 },
+      { duration: 'sixteenth', motion: 'scaleStep', delta: -1 },
+      { duration: 'sixteenth', motion: 'scaleStep', delta: 1 },
+      { duration: 'quarter', motion: 'chordStep', delta: 1 }
+    ]
+  },
+
+  // --- 2/4 Classical Allegretto Motifs ---
+  {
+    id: 'allegretto-crisp',
+    meter: '2/4',
+    minDifficulty: 1,
+    cells: [
+      { duration: 'eighth', motion: 'chordAnchor' },
+      { duration: 'eighth', motion: 'scaleStep', delta: 1 },
+      { duration: 'quarter', motion: 'chordStep', delta: 1, articulations: ['staccato'] }
+    ]
+  },
+  {
+    id: 'allegretto-sigh',
+    meter: '2/4',
+    minDifficulty: 1,
+    cells: [
+      { duration: 'quarter', motion: 'chordAnchor', harmonize: true },
+      { duration: 'eighth', motion: 'scaleStep', delta: -1 },
+      { duration: 'eighth', motion: 'scaleStep', delta: -1 }
+    ]
+  },
+  {
+    id: 'allegretto-dotted',
+    meter: '2/4',
+    minDifficulty: 2,
+    cells: [
+      { duration: 'dotted-eighth', motion: 'chordAnchor' },
+      { duration: 'sixteenth', motion: 'scaleStep', delta: 1 },
+      { duration: 'eighth', motion: 'chordStep', delta: 1 },
+      { duration: 'eighth', motion: 'scaleStep', delta: -1 }
+    ]
+  },
+  {
+    id: 'allegretto-triplet',
+    meter: '2/4',
+    minDifficulty: 2,
+    cells: [
+      { duration: 'quarter', isTripletBeat: true, motion: 'scaleStep', delta: 1 },
+      { duration: 'quarter', motion: 'chordStep', delta: -1, harmonize: true }
+    ]
   }
 ];
 
 function pick<T>(arr: T[]): T {
   return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function getMaxMidi(notes: NoteData[]): number {
+  let max = -1;
+  for (const n of notes) {
+    if (n.isRest) continue;
+    const ps = n.pitches || (n.pitch ? [n.pitch] : []);
+    for (const p of ps) {
+      if (p.midi > max) max = p.midi;
+    }
+  }
+  return max;
 }
 
 function getFirstPitch(notes: NoteData[]): NotePitch | null {
@@ -162,14 +286,6 @@ function getActiveHarmonicEvent(events: HarmonicEvent[], beatOffset: number): Ha
     }
   }
   return events[0];
-}
-
-function getModeForChord(functionName: string, isMinor: boolean): ScaleMode {
-  if (!isMinor) return 'natural';
-  if (functionName.startsWith('V') || functionName.startsWith('vii')) {
-    return 'harmonic';
-  }
-  return 'natural';
 }
 
 function stepChordTone(
@@ -198,70 +314,181 @@ function stepChordTone(
   return tones[targetIdx];
 }
 
+function maybeHarmonizeClassicalRh(
+  topPitch: NotePitch,
+  chord: ChordDefinition,
+  duration: NoteDuration,
+  rhMinMidi: number,
+  difficulty: DifficultyLevel,
+  preferTriad: boolean = false,
+  opts?: { articulations?: ArticulationType[] }
+): NoteData {
+  if (difficulty < 3) return makeNote(topPitch, duration, opts);
+
+  const below = getChordTonesInRange(
+    chord.pitches,
+    Math.max(rhMinMidi, topPitch.midi - 9),
+    topPitch.midi - 3
+  );
+  if (below.length === 0) return makeNote(topPitch, duration, opts);
+
+  if (preferTriad && below.length >= 2) {
+    const low = below[below.length - 2];
+    const mid = below[below.length - 1];
+    if (topPitch.midi - low.midi <= 9) {
+      return makeChord([low, mid, topPitch], duration, opts);
+    }
+  }
+  return makeChord([below[below.length - 1], topPitch], duration, opts);
+}
+
 function buildFinalBassMeasure(
   chord: ChordDefinition,
   prevLhVoicing: NotePitch[] | null,
+  timeSignature: TimeSignature,
+  lhMin: number,
+  lhMax: number,
   difficulty: DifficultyLevel
 ): NoteData[] {
-  const root = chooseBassNote(chord, prevLhVoicing?.[0].midi ?? null, LH_MIN_MIDI, 52, false);
+  const fullDur = getFullMeasureDuration(timeSignature);
+  const root = chooseBassNote(chord, prevLhVoicing?.[0].midi ?? null, lhMin, Math.min(52, lhMax - 7), false);
   if (difficulty === 1) {
-    return [makeNote(root, 'whole')];
+    return [makeNote(root, fullDur)];
   }
 
-  // Find a comfortable upper chord tone (5th or 3rd) strictly within <= 7 semitones and <= LH_MAX_MIDI
   const fifthCandidates = chord.pitches[2]
-    ? getChordTonesInRange([chord.pitches[2]], root.midi + 5, Math.min(LH_MAX_MIDI, root.midi + 7))
+    ? getChordTonesInRange([chord.pitches[2]], root.midi + 5, Math.min(lhMax, root.midi + 7))
     : [];
   const thirdCandidates = chord.pitches[1]
-    ? getChordTonesInRange([chord.pitches[1]], root.midi + 3, Math.min(LH_MAX_MIDI, root.midi + 5))
+    ? getChordTonesInRange([chord.pitches[1]], root.midi + 3, Math.min(lhMax, root.midi + 5))
     : [];
 
   if (difficulty === 2) {
     const upper = fifthCandidates[0] || thirdCandidates[0];
-    return upper ? [makeChord([root, upper], 'whole')] : [makeNote(root, 'whole')];
+    return upper ? [makeChord([root, upper], fullDur)] : [makeNote(root, fullDur)];
   }
 
-  // Level 3: root-position close triad (max span 7 semitones) if it fits cleanly
-  if (thirdCandidates[0] && fifthCandidates[0]) {
-    return [makeChord([root, thirdCandidates[0], fifthCandidates[0]], 'whole')];
+  if (thirdCandidates[0] && fifthCandidates[0] && root.midi >= 43) {
+    return [makeChord([root, thirdCandidates[0], fifthCandidates[0]], fullDur)];
   }
   const upper = fifthCandidates[0] || thirdCandidates[0];
-  return upper ? [makeChord([root, upper], 'whole')] : [makeNote(root, 'whole')];
+  return upper ? [makeChord([root, upper], fullDur)] : [makeNote(root, fullDur)];
 }
 
 function realizeClassicalLhMeasure(
   hm: HarmonicMeasure,
   prevLhVoicing: NotePitch[] | null,
   texture: ClassicalLhTexture,
+  timeSignature: TimeSignature,
+  lhMin: number,
+  lhMax: number,
   difficulty: DifficultyLevel
 ): { notes: NoteData[]; nextVoicing: NotePitch[] | null } {
   const { blueprint, events } = hm;
   const respectInversion = difficulty >= 2;
+  const voiceMin = Math.max(43, lhMin);
 
   if (blueprint.isFinal) {
     return {
-      notes: buildFinalBassMeasure(events[0].chord, prevLhVoicing, difficulty),
+      notes: buildFinalBassMeasure(events[0].chord, prevLhVoicing, timeSignature, lhMin, lhMax, difficulty),
       nextVoicing: prevLhVoicing
     };
   }
 
-  // Half / internal cadence bar: coordinated breath rest on beat 4 matching RH
-  if (blueprint.motivicRole === 'cadence') {
-    const v = voiceClosePosition(events[0].chord, prevLhVoicing, LH_MIN_MIDI, LH_MAX_MIDI, 3, respectInversion);
-    const [low, mid, high] = [v[0], v[1] || v[0], v[2] || v[1] || v[0]];
-
-    if (difficulty === 1) {
+  // --- 3/4 Meter LH Accompaniment ---
+  if (timeSignature.name === '3/4') {
+    if (blueprint.motivicRole === 'cadence') {
+      const v = voiceClosePosition(events[0].chord, prevLhVoicing, voiceMin, lhMax, 3, respectInversion);
+      const [low, mid, high] = [v[0], v[1] || v[0], v[2] || v[1] || v[0]];
       return {
         notes: [
-          makeChord([low, mid], 'half'),
-          makeNote(low, 'quarter'),
+          makeChord(difficulty === 1 ? [low, mid] : [low, mid, high], 'half'),
           makeRest('quarter')
         ],
         nextVoicing: v
       };
     }
+    if (events.length === 2) {
+      const v1 = voiceClosePosition(events[0].chord, prevLhVoicing, voiceMin, lhMax, 3, true);
+      const v2 = voiceClosePosition(events[1].chord, v1, voiceMin, lhMax, 3, true);
+      return {
+        notes: [
+          makeNote(v1[0], 'quarter'),
+          makeChord(v1.slice(1), 'quarter', { articulations: ['staccato'] }),
+          makeChord(v2, 'quarter', { articulations: ['staccato'] })
+        ],
+        nextVoicing: v2
+      };
+    }
+    const v = voiceClosePosition(events[0].chord, prevLhVoicing, voiceMin, lhMax, 3, respectInversion);
+    const [low, mid, high] = [v[0], v[1] || v[0], v[2] || v[1] || v[0]];
+    if (texture === 'viennese' || texture === 'quarterBroken') {
+      return {
+        notes: [
+          makeNote(low, 'quarter'),
+          makeChord([mid, high], 'quarter', { articulations: ['staccato'] }),
+          makeChord([mid, high], 'quarter', { articulations: ['staccato'] })
+        ],
+        nextVoicing: v
+      };
+    }
+    // 3/4 Alberti / broken-chord eighth accompaniment (6 eighths)
+    return {
+      notes: [low, high, mid, high, mid, high].map(p => makeNote(p, 'eighth')),
+      nextVoicing: v
+    };
+  }
 
-    // Alternate between active Alberti-to-punctuation and clean half-quarter-rest punctuation
+  // --- 2/4 Meter LH Accompaniment ---
+  if (timeSignature.name === '2/4') {
+    const v = voiceClosePosition(events[0].chord, prevLhVoicing, voiceMin, lhMax, 3, respectInversion);
+    const [low, mid, high] = [v[0], v[1] || v[0], v[2] || v[1] || v[0]];
+    if (blueprint.motivicRole === 'cadence') {
+      return {
+        notes: [makeChord(difficulty === 1 ? [low, mid] : v, 'quarter'), makeRest('quarter')],
+        nextVoicing: v
+      };
+    }
+    if (events.length === 2) {
+      const v1 = voiceClosePosition(events[0].chord, prevLhVoicing, voiceMin, lhMax, 3, true);
+      const v2 = voiceClosePosition(events[1].chord, v1, voiceMin, lhMax, 3, true);
+      return {
+        notes: [
+          makeNote(v1[0], 'eighth'),
+          makeChord(v1.slice(1), 'eighth', { articulations: ['staccato'] }),
+          makeNote(v2[0], 'eighth'),
+          makeChord(v2.slice(1), 'eighth', { articulations: ['staccato'] })
+        ],
+        nextVoicing: v2
+      };
+    }
+    if (texture === 'viennese' || texture === 'quarterBroken') {
+      return {
+        notes: [
+          makeNote(low, 'quarter'),
+          makeChord([mid, high], 'quarter', { articulations: ['staccato'] })
+        ],
+        nextVoicing: v
+      };
+    }
+    return {
+      notes: [low, high, mid, high].map(p => makeNote(p, 'eighth')),
+      nextVoicing: v
+    };
+  }
+
+  // --- 4/4 Meter LH Accompaniment ---
+  if (blueprint.motivicRole === 'cadence') {
+    const v = voiceClosePosition(events[0].chord, prevLhVoicing, voiceMin, lhMax, 3, respectInversion);
+    const [low, mid, high] = [v[0], v[1] || v[0], v[2] || v[1] || v[0]];
+
+    if (difficulty === 1) {
+      return {
+        notes: [makeChord([low, mid], 'half'), makeNote(low, 'quarter'), makeRest('quarter')],
+        nextVoicing: v
+      };
+    }
+
     if (blueprint.phraseIndex % 2 === 0) {
       return {
         notes: [
@@ -286,10 +513,9 @@ function realizeClassicalLhMeasure(
     };
   }
 
-  // Split-harmony bar (e.g., I64 | V7 or ii6 | V7): honor chord inversion for authentic bass motion
   if (events.length === 2) {
-    const v1 = voiceClosePosition(events[0].chord, prevLhVoicing, LH_MIN_MIDI, LH_MAX_MIDI, 3, true);
-    const v2 = voiceClosePosition(events[1].chord, v1, LH_MIN_MIDI, LH_MAX_MIDI, 3, true);
+    const v1 = voiceClosePosition(events[0].chord, prevLhVoicing, voiceMin, lhMax, 3, true);
+    const v2 = voiceClosePosition(events[1].chord, v1, voiceMin, lhMax, 3, true);
     const [l1, m1, h1] = [v1[0], v1[1] || v1[0], v1[2] || v1[1] || v1[0]];
     const [l2, m2, h2] = [v2[0], v2[1] || v2[0], v2[2] || v2[1] || v2[0]];
 
@@ -311,8 +537,7 @@ function realizeClassicalLhMeasure(
     };
   }
 
-  // Standard 1-chord measure
-  const v = voiceClosePosition(events[0].chord, prevLhVoicing, LH_MIN_MIDI, LH_MAX_MIDI, 3, respectInversion);
+  const v = voiceClosePosition(events[0].chord, prevLhVoicing, voiceMin, lhMax, 3, respectInversion);
   const [low, mid, high] = [v[0], v[1] || v[0], v[2] || v[1] || v[0]];
 
   if (texture === 'quarterBroken') {
@@ -342,45 +567,199 @@ function realizeClassicalLhMeasure(
     };
   }
 
-  // Default: Classic Alberti Bass (low - high - mid - high)
   return {
     notes: [low, high, mid, high, low, high, mid, high].map(p => makeNote(p, 'eighth')),
     nextVoicing: v
   };
 }
 
+/**
+ * Realizes a Section-B measure where the Left Hand sings a cantabile Classical melody
+ * in the tenor/baritone register (C3–E4) while the Right Hand plays light accompaniment strictly above it.
+ */
+function realizeClassicalLhMelodyBar(
+  hm: HarmonicMeasure,
+  timeSignature: TimeSignature,
+  keyKey: string,
+  prevLhMelodyPitch: NotePitch | null,
+  prevRhAccomp: NotePitch[] | null,
+  difficulty: DifficultyLevel
+): {
+  bassNotes: NoteData[];
+  trebleNotes: NoteData[];
+  nextLhMelodyPitch: NotePitch | null;
+  nextRhAccomp: NotePitch[] | null;
+} {
+  const { blueprint, events } = hm;
+  const lhMelMin = 46; // Bb2
+  const lhMelMax = 64; // E4 (genuine upper bass-clef ledger lines!)
+  const ev1 = events[0];
+  const ev2 = events[events.length - 1];
+
+  const targetStart = prevLhMelodyPitch ? prevLhMelodyPitch.midi : 57; // A3 warm tenor center
+  const p1 = getClosestChordTone(targetStart, ev1.chord.pitches, lhMelMin, lhMelMax);
+  const dir = p1.midi > lhMelMax - 4 ? -1 : 1;
+
+  let bassNotes: NoteData[];
+  if (timeSignature.name === '3/4') {
+    if (blueprint.motivicRole === 'cadence') {
+      const goal = getClosestChordTone(p1.midi, [ev2.chord.pitches[0], ev2.chord.pitches[1] || ev2.chord.pitches[0]], lhMelMin, lhMelMax);
+      const app = stepScaleForEvent(goal, 1, keyKey, ev2, lhMelMin, lhMelMax);
+      bassNotes = [makeNote(app, 'quarter', { articulations: ['tenuto'] }), makeNote(goal, 'half')];
+    } else {
+      const p2 = stepScaleForEvent(p1, dir, keyKey, ev1, lhMelMin, lhMelMax);
+      const p3 = getClosestChordTone(p2.midi + dir, ev2.chord.pitches, lhMelMin, lhMelMax);
+      bassNotes = [makeNote(p1, 'dotted-quarter'), makeNote(p2, 'eighth'), makeNote(p3, 'quarter')];
+    }
+  } else if (timeSignature.name === '2/4') {
+    const p2 = stepScaleForEvent(p1, dir, keyKey, ev1, lhMelMin, lhMelMax);
+    const p3 = getClosestChordTone(p2.midi, ev2.chord.pitches, lhMelMin, lhMelMax);
+    bassNotes =
+      blueprint.motivicRole === 'cadence'
+        ? [makeNote(p1, 'quarter'), makeNote(p3, 'quarter')]
+        : [makeNote(p1, 'eighth'), makeNote(p2, 'eighth'), makeNote(p3, 'quarter')];
+  } else {
+    // 4/4 lyrical tenor/baritone phrase
+    if (blueprint.motivicRole === 'cadence') {
+      const goal = getClosestChordTone(p1.midi, ev2.chord.pitches, lhMelMin, lhMelMax);
+      const app = stepScaleForEvent(goal, 1, keyKey, ev2, lhMelMin, lhMelMax);
+      bassNotes = [
+        makeNote(app, 'quarter', { articulations: ['tenuto'] }),
+        makeNote(goal, 'half'),
+        makeRest('quarter')
+      ];
+    } else {
+      const p2 = stepScaleForEvent(p1, dir, keyKey, ev1, lhMelMin, lhMelMax);
+      const p3 = stepScaleForEvent(p2, dir, keyKey, ev1, lhMelMin, lhMelMax);
+      const p4 = getClosestChordTone(p3.midi - dir, ev2.chord.pitches, lhMelMin, lhMelMax);
+      const p5 = stepScaleForEvent(p4, -dir, keyKey, ev2, lhMelMin, lhMelMax);
+      bassNotes = [
+        makeNote(p1, 'quarter', { articulations: ['tenuto'] }),
+        makeNote(p2, 'eighth'),
+        makeNote(p3, 'eighth'),
+        makeNote(p4, 'quarter'),
+        makeNote(p5, 'quarter')
+      ];
+    }
+  }
+
+  // Right Hand light accompaniment strictly above LH melody (zero collision!)
+  const lhHighest = getMaxMidi(bassNotes);
+  const rhAccompMin = Math.max(66, lhHighest + 2);
+  const rhAccompMax = Math.min(82, rhAccompMin + 13);
+  const chordSize = difficulty >= 3 ? 3 : 2;
+  const v1 = voiceClosePosition(ev1.chord, prevRhAccomp, rhAccompMin, rhAccompMax, chordSize, false, 9);
+  const v2 = voiceClosePosition(ev2.chord, v1, rhAccompMin, rhAccompMax, chordSize, false, 9);
+
+  let trebleNotes: NoteData[];
+  if (timeSignature.name === '3/4') {
+    trebleNotes =
+      blueprint.motivicRole === 'cadence'
+        ? [makeRest('quarter'), makeChord(v2, 'quarter', { articulations: ['staccato'] }), makeRest('quarter')]
+        : [
+            makeRest('quarter'),
+            makeChord(v1, 'quarter', { articulations: ['staccato'] }),
+            makeChord(v2, 'quarter', { articulations: ['staccato'] })
+          ];
+  } else if (timeSignature.name === '2/4') {
+    trebleNotes = [
+      makeRest('eighth'),
+      makeChord(v1, 'eighth', { articulations: ['staccato'] }),
+      makeRest('eighth'),
+      makeChord(v2, 'eighth', { articulations: ['staccato'] })
+    ];
+  } else {
+    // 4/4 delicate RH offbeat chords or broken wave
+    if (blueprint.motivicRole === 'cadence') {
+      trebleNotes = [
+        makeRest('quarter'),
+        makeChord(v1, 'quarter', { articulations: ['staccato'] }),
+        makeChord(v2, 'quarter', { articulations: ['staccato'] }),
+        makeRest('quarter')
+      ];
+    } else {
+      trebleNotes = [
+        makeRest('quarter'),
+        makeChord(v1, 'quarter', { articulations: ['staccato'] }),
+        makeRest('quarter'),
+        makeChord(v2, 'quarter', { articulations: ['staccato'] })
+      ];
+    }
+  }
+
+  return {
+    bassNotes,
+    trebleNotes,
+    nextLhMelodyPitch: getLastPitch(bassNotes),
+    nextRhAccomp: v2
+  };
+}
+
 function realizeClassicalContinuationRh(
   hm: HarmonicMeasure,
+  timeSignature: TimeSignature,
   keyKey: string,
   prevRhPitch: NotePitch | null,
   difficulty: DifficultyLevel,
+  rhMinMidi: number,
   maxMidi: number
 ): NoteData[] {
   const { blueprint, events } = hm;
-  const keyInfo = getKeyInfo(keyKey);
-  const centerMidi = 68 + Math.round((blueprint.energy - 0.5) * 8);
+  const centerMidi = 69 + Math.round((blueprint.energy - 0.5) * 9);
   const startTarget = prevRhPitch ? prevRhPitch.midi + (blueprint.energy > 0.65 ? 2 : 0) : centerMidi;
-  const firstEvent = events[0];
-  let curr = getClosestChordTone(startTarget, firstEvent.chord.pitches, RH_MIN_MIDI, maxMidi);
+  const ev1 = events[0];
+  const ev2 = events[events.length - 1];
+  const curr = getClosestChordTone(startTarget, ev1.chord.pitches, rhMinMidi, maxMidi);
+  const dir = curr.midi > maxMidi - 5 ? -1 : 1;
 
-  // Rotate continuation idioms so consecutive continuation bars (e.g., 8-bar Sentence bars 5-7) stay varied
+  if (timeSignature.name === '3/4') {
+    if (difficulty >= 2 && hm.measureNumber % 2 === 1) {
+      const t2 = stepScaleForEvent(curr, dir, keyKey, ev1, rhMinMidi, maxMidi);
+      const t3 = stepScaleForEvent(t2, dir, keyKey, ev1, rhMinMidi, maxMidi);
+      const b2 = getClosestChordTone(t3.midi, ev1.chord.pitches, rhMinMidi, maxMidi);
+      const b3 = getClosestChordTone(b2.midi - dir, ev2.chord.pitches, rhMinMidi, maxMidi);
+      return [
+        ...makeTriplet([curr, t2, t3]),
+        makeNote(b2, 'quarter'),
+        makeNote(b3, 'quarter', { articulations: ['staccato'] })
+      ];
+    }
+    const p2 = stepScaleForEvent(curr, dir, keyKey, ev1, rhMinMidi, maxMidi);
+    const p3 = stepScaleForEvent(p2, dir, keyKey, ev1, rhMinMidi, maxMidi);
+    const p4 = stepScaleForEvent(p3, -dir, keyKey, ev1, rhMinMidi, maxMidi);
+    const p5 = getClosestChordTone(p4.midi - dir, ev2.chord.pitches, rhMinMidi, maxMidi);
+    return [
+      makeNote(curr, 'eighth'),
+      makeNote(p2, 'eighth'),
+      makeNote(p3, 'eighth'),
+      makeNote(p4, 'eighth'),
+      makeNote(p5, 'quarter')
+    ];
+  }
+
+  if (timeSignature.name === '2/4') {
+    const p2 = stepScaleForEvent(curr, dir, keyKey, ev1, rhMinMidi, maxMidi);
+    const p3 = stepScaleForEvent(p2, dir, keyKey, ev2, rhMinMidi, maxMidi);
+    const p4 = stepScaleForEvent(p3, -dir, keyKey, ev2, rhMinMidi, maxMidi);
+    return [
+      makeNote(curr, 'eighth'),
+      makeNote(p2, 'eighth'),
+      makeNote(p3, 'eighth'),
+      makeNote(p4, 'eighth')
+    ];
+  }
+
+  // 4/4 Continuation variants
   const variant = (hm.measureNumber + blueprint.phraseIndex) % 3;
 
-  // Variant 0: Classical scalar drive into cadence (especially effective on bar 7 climax)
   if (variant === 0) {
-    const mode1 = getModeForChord(events[0].functionName, keyInfo.isMinor);
-    const mode2 = getModeForChord(events[events.length - 1].functionName, keyInfo.isMinor);
-    const goDown = curr.midi > maxMidi - 5;
-    const dir = goDown ? -1 : 1;
-
     if (difficulty === 1) {
-      const n1 = curr;
-      const n2 = clampPitchToRange(stepOffsetToPitch(n1, dir, keyKey, mode1), RH_MIN_MIDI, maxMidi);
-      const n3 = clampPitchToRange(stepOffsetToPitch(n2, dir, keyKey, mode1), RH_MIN_MIDI, maxMidi);
-      const n4 = getClosestChordTone(n3.midi + dir * 2, events[events.length - 1].chord.pitches, RH_MIN_MIDI, maxMidi);
-      const n5 = clampPitchToRange(stepOffsetToPitch(n4, -dir, keyKey, mode2), RH_MIN_MIDI, maxMidi);
+      const n2 = stepScaleForEvent(curr, dir, keyKey, ev1, rhMinMidi, maxMidi);
+      const n3 = stepScaleForEvent(n2, dir, keyKey, ev1, rhMinMidi, maxMidi);
+      const n4 = getClosestChordTone(n3.midi + dir * 2, ev2.chord.pitches, rhMinMidi, maxMidi);
+      const n5 = stepScaleForEvent(n4, -dir, keyKey, ev2, rhMinMidi, maxMidi);
       return [
-        makeNote(n1, 'quarter'),
+        makeNote(curr, 'quarter'),
         makeNote(n2, 'eighth'),
         makeNote(n3, 'eighth'),
         makeNote(n4, 'quarter'),
@@ -388,30 +767,25 @@ function realizeClassicalContinuationRh(
       ];
     }
 
-    // Level 2-3: crisp 8-eighth scalar run on peak energy bars, or 4-eighth + 2-quarter run
     if (blueprint.energy >= 0.8) {
       const notes: NoteData[] = [makeNote(curr, 'eighth')];
       let p = curr;
       for (let step = 1; step < 8; step++) {
-        const beatOff = step * 0.5;
-        const ev = getActiveHarmonicEvent(events, beatOff);
-        const mode = getModeForChord(ev.functionName, keyInfo.isMinor);
-        // Arch gently back down in the second half so it lands comfortably near the cadence
+        const ev = getActiveHarmonicEvent(events, step * 0.5);
         const stepDir = step < 5 ? dir : -dir;
-        p = clampPitchToRange(stepOffsetToPitch(p, stepDir, keyKey, mode), RH_MIN_MIDI, maxMidi);
+        p = stepScaleForEvent(p, stepDir, keyKey, ev, rhMinMidi, maxMidi);
         notes.push(makeNote(p, 'eighth'));
       }
       return notes;
     }
 
-    const n1 = curr;
-    const n2 = clampPitchToRange(stepOffsetToPitch(n1, dir, keyKey, mode1), RH_MIN_MIDI, maxMidi);
-    const n3 = clampPitchToRange(stepOffsetToPitch(n2, dir, keyKey, mode1), RH_MIN_MIDI, maxMidi);
-    const n4 = clampPitchToRange(stepOffsetToPitch(n3, dir, keyKey, mode1), RH_MIN_MIDI, maxMidi);
-    const n5 = getClosestChordTone(n4.midi - dir, events[events.length - 1].chord.pitches, RH_MIN_MIDI, maxMidi);
-    const n6 = clampPitchToRange(stepOffsetToPitch(n5, -dir, keyKey, mode2), RH_MIN_MIDI, maxMidi);
+    const n2 = stepScaleForEvent(curr, dir, keyKey, ev1, rhMinMidi, maxMidi);
+    const n3 = stepScaleForEvent(n2, dir, keyKey, ev1, rhMinMidi, maxMidi);
+    const n4 = stepScaleForEvent(n3, dir, keyKey, ev1, rhMinMidi, maxMidi);
+    const n5 = getClosestChordTone(n4.midi - dir, ev2.chord.pitches, rhMinMidi, maxMidi);
+    const n6 = stepScaleForEvent(n5, -dir, keyKey, ev2, rhMinMidi, maxMidi);
     return [
-      makeNote(n1, 'eighth'),
+      makeNote(curr, 'eighth'),
       makeNote(n2, 'eighth'),
       makeNote(n3, 'eighth'),
       makeNote(n4, 'eighth'),
@@ -420,24 +794,31 @@ function realizeClassicalContinuationRh(
     ];
   }
 
-  // Variant 1: Classical 2-beat sequential fragmentation (liquidating into beats 1-2 & 3-4)
   if (variant === 1) {
-    const ev1 = events[0];
-    const ev2 = events[events.length - 1];
-    const mode1 = getModeForChord(ev1.functionName, keyInfo.isMinor);
-    const mode2 = getModeForChord(ev2.functionName, keyInfo.isMinor);
+    // Triplet flourish at L2-3 or sequential fragmentation
+    if (difficulty >= 2 && Math.random() < 0.5) {
+      const t2 = stepScaleForEvent(curr, dir, keyKey, ev1, rhMinMidi, maxMidi);
+      const t3 = stepScaleForEvent(t2, dir, keyKey, ev1, rhMinMidi, maxMidi);
+      const b2 = stepScaleForEvent(t3, -dir, keyKey, ev1, rhMinMidi, maxMidi);
+      const b3 = getClosestChordTone(b2.midi + dir * 2, ev2.chord.pitches, rhMinMidi, maxMidi);
+      const b4 = stepScaleForEvent(b3, -dir, keyKey, ev2, rhMinMidi, maxMidi);
+      return [
+        ...makeTriplet([curr, t2, t3]),
+        makeNote(b2, 'quarter', { articulations: ['staccato'] }),
+        makeNote(b3, 'quarter'),
+        makeNote(b4, 'quarter', { articulations: ['staccato'] })
+      ];
+    }
+
     const seqDir = curr.midi > maxMidi - 6 ? -1 : 1;
-
-    const a1 = curr;
-    const a2 = clampPitchToRange(stepOffsetToPitch(a1, 1, keyKey, mode1), RH_MIN_MIDI, maxMidi);
-    const a3 = clampPitchToRange(stepOffsetToPitch(a1, -1, keyKey, mode1), RH_MIN_MIDI, maxMidi);
-
-    const b1 = getClosestChordTone(a1.midi + seqDir * 2, ev2.chord.pitches, RH_MIN_MIDI, maxMidi);
-    const b2 = clampPitchToRange(stepOffsetToPitch(b1, 1, keyKey, mode2), RH_MIN_MIDI, maxMidi);
-    const b3 = clampPitchToRange(stepOffsetToPitch(b1, -1, keyKey, mode2), RH_MIN_MIDI, maxMidi);
+    const a2 = stepScaleForEvent(curr, 1, keyKey, ev1, rhMinMidi, maxMidi);
+    const a3 = stepScaleForEvent(curr, -1, keyKey, ev1, rhMinMidi, maxMidi);
+    const b1 = getClosestChordTone(curr.midi + seqDir * 2, ev2.chord.pitches, rhMinMidi, maxMidi);
+    const b2 = stepScaleForEvent(b1, 1, keyKey, ev2, rhMinMidi, maxMidi);
+    const b3 = stepScaleForEvent(b1, -1, keyKey, ev2, rhMinMidi, maxMidi);
 
     return [
-      makeNote(a1, 'eighth'),
+      makeNote(curr, 'eighth'),
       makeNote(a2, 'eighth'),
       makeNote(a3, 'quarter', { articulations: ['staccato'] }),
       makeNote(b1, 'eighth'),
@@ -446,17 +827,13 @@ function realizeClassicalContinuationRh(
     ];
   }
 
-  // Variant 2: Arpeggio climb on beats 1-2 + stepwise resolution on beats 3-4
-  const ev2 = events[events.length - 1];
-  const mode2 = getModeForChord(ev2.functionName, keyInfo.isMinor);
-  const p1 = curr;
-  const p2 = stepChordTone(p1, firstEvent.chord.pitches, 1, RH_MIN_MIDI, maxMidi);
-  const p3 = stepChordTone(p2, firstEvent.chord.pitches, 1, RH_MIN_MIDI, maxMidi);
-  const p4 = getClosestChordTone(p3.midi - 2, ev2.chord.pitches, RH_MIN_MIDI, maxMidi);
-  const p5 = clampPitchToRange(stepOffsetToPitch(p4, -1, keyKey, mode2), RH_MIN_MIDI, maxMidi);
+  const p2 = stepChordTone(curr, ev1.chord.pitches, 1, rhMinMidi, maxMidi);
+  const p3 = stepChordTone(p2, ev1.chord.pitches, 1, rhMinMidi, maxMidi);
+  const p4 = getClosestChordTone(p3.midi - 2, ev2.chord.pitches, rhMinMidi, maxMidi);
+  const p5 = stepScaleForEvent(p4, -1, keyKey, ev2, rhMinMidi, maxMidi);
 
   return [
-    makeNote(p1, 'quarter', { articulations: ['staccato'] }),
+    makeNote(curr, 'quarter', { articulations: ['staccato'] }),
     makeNote(p2, 'eighth'),
     makeNote(p3, 'eighth'),
     makeNote(p4, 'quarter'),
@@ -466,82 +843,86 @@ function realizeClassicalContinuationRh(
 
 function realizeClassicalCadenceRh(
   hm: HarmonicMeasure,
+  timeSignature: TimeSignature,
   keyKey: string,
   prevRhPitch: NotePitch | null,
   difficulty: DifficultyLevel,
+  rhMinMidi: number,
   maxMidi: number
 ): NoteData[] {
   const { blueprint, events } = hm;
-  const keyInfo = getKeyInfo(keyKey);
   const lastEvent = events[events.length - 1];
-  const mode = getModeForChord(lastEvent.functionName, keyInfo.isMinor);
-  const centerMidi = 67 + Math.round((blueprint.energy - 0.5) * 6);
+  const centerMidi = 68 + Math.round((blueprint.energy - 0.5) * 6);
+  const fullDur = getFullMeasureDuration(timeSignature);
 
-  // Final authentic cadence (bar 8 / 16 / 32)
+  // Final authentic cadence
   if (blueprint.isFinal) {
     const tonicBase = getScaleDegreePitch(keyKey, 1, 5, 'natural');
     const goalTonic = prevRhPitch
-      ? getClosestChordTone(prevRhPitch.midi, [events[0].chord.pitches[0]], RH_MIN_MIDI, maxMidi)
-      : clampPitchToRange(tonicBase, RH_MIN_MIDI, maxMidi);
+      ? getClosestChordTone(prevRhPitch.midi, [events[0].chord.pitches[0]], rhMinMidi, maxMidi)
+      : clampPitchToRange(tonicBase, rhMinMidi, maxMidi);
 
-    const buildFinalNote = (dur: NoteDuration): NoteData => {
-      if (difficulty >= 3) {
-        const thirdBelow = getClosestChordTone(
-          goalTonic.midi - 4,
-          events[0].chord.pitches,
-          RH_MIN_MIDI,
-          goalTonic.midi - 2
-        );
-        if (thirdBelow.midi < goalTonic.midi && goalTonic.midi - thirdBelow.midi <= 9) {
-          return makeChord([thirdBelow, goalTonic], dur);
-        }
-      }
-      return makeNote(goalTonic, dur);
-    };
+    const buildFinalNote = (dur: NoteDuration): NoteData =>
+      maybeHarmonizeClassicalRh(goalTonic, events[0].chord, dur, rhMinMidi, difficulty, true);
 
-    // Level 2-3: 50% expressive beat-1 appoggiatura resolving to dotted-half tonic (pure Mozart/Haydn)
-    if (difficulty >= 2 && Math.random() < 0.5) {
+    if (difficulty >= 2 && timeSignature.name !== '2/4' && Math.random() < 0.5) {
       const appogDir = prevRhPitch && prevRhPitch.midi < goalTonic.midi ? -1 : 1;
-      const appogMode: ScaleMode = appogDir === -1 && keyInfo.isMinor ? 'harmonic' : 'natural';
-      const appog = clampPitchToRange(
-        stepOffsetToPitch(goalTonic, appogDir, keyKey, appogMode),
-        RH_MIN_MIDI,
-        maxMidi
-      );
+      const appog = stepScaleForEvent(goalTonic, appogDir, keyKey, events[0], rhMinMidi, maxMidi);
       if (appog.midi !== goalTonic.midi) {
         return [
           makeNote(appog, 'quarter', { articulations: ['tenuto'] }),
-          buildFinalNote('dotted-half')
+          buildFinalNote(timeSignature.name === '3/4' ? 'half' : 'dotted-half')
         ];
       }
     }
 
-    return [buildFinalNote('whole')];
+    return [buildFinalNote(fullDur)];
   }
 
-  // Half cadence (bar 4) or internal authentic cadence: expressive arrival + beat-4 breath rest
-  const targetDegree = blueprint.cadenceType === 'half' ? (Math.random() < 0.65 ? 2 : 5) : 1;
-  const goalBase = getScaleDegreePitch(keyKey, targetDegree, 4, mode);
+  // Internal cadence (HC or internal AC)
+  const targetPitches =
+    blueprint.cadenceType === 'authentic'
+      ? [lastEvent.chord.pitches[0]]
+      : lastEvent.chord.pitches.length >= 3
+        ? [lastEvent.chord.pitches[1], lastEvent.chord.pitches[2]]
+        : lastEvent.chord.pitches;
+
   const goalPitch = getClosestChordTone(
     prevRhPitch ? prevRhPitch.midi : centerMidi,
-    [goalBase],
-    RH_MIN_MIDI,
+    targetPitches,
+    rhMinMidi,
     maxMidi
   );
   const approachDir = prevRhPitch && prevRhPitch.midi > goalPitch.midi ? 1 : -1;
-  const approachPitch = clampPitchToRange(
-    stepOffsetToPitch(goalPitch, approachDir, keyKey, mode),
-    RH_MIN_MIDI,
-    maxMidi
-  );
+  const approachPitch = stepScaleForEvent(goalPitch, approachDir, keyKey, lastEvent, rhMinMidi, maxMidi);
 
-  // Level 2-3 occasional 3-quarter ornamented cadential approach + breath rest
+  if (timeSignature.name === '2/4') {
+    return [makeNote(goalPitch, 'quarter', { articulations: ['staccato'] }), makeRest('quarter')];
+  }
+
+  if (timeSignature.name === '3/4') {
+    if (difficulty >= 2 && Math.random() < 0.45) {
+      return [
+        makeNote(approachPitch, 'quarter', { articulations: ['tenuto'] }),
+        makeNote(goalPitch, 'quarter', { articulations: ['staccato'] }),
+        makeRest('quarter')
+      ];
+    }
+    return [makeNote(goalPitch, 'half'), makeRest('quarter')];
+  }
+
+  // 4/4 internal cadence — vary between classic breath rest and flowing pickup lead-in into next phrase!
+  if (difficulty >= 2 && Math.random() < 0.3) {
+    const leadIn = stepScaleForEvent(goalPitch, 1, keyKey, lastEvent, rhMinMidi, maxMidi);
+    return [
+      makeNote(approachPitch, 'quarter', { articulations: ['tenuto'] }),
+      makeNote(goalPitch, 'half'),
+      makeNote(leadIn, 'quarter')
+    ];
+  }
+
   if (difficulty >= 2 && Math.random() < 0.4) {
-    const prepPitch = clampPitchToRange(
-      stepOffsetToPitch(approachPitch, approachDir, keyKey, mode),
-      RH_MIN_MIDI,
-      maxMidi
-    );
+    const prepPitch = stepScaleForEvent(approachPitch, approachDir, keyKey, lastEvent, rhMinMidi, maxMidi);
     return [
       makeNote(prepPitch, 'quarter'),
       makeNote(approachPitch, 'quarter', { articulations: ['tenuto'] }),
@@ -564,26 +945,27 @@ function realizeClassicalMotifRh(
   prevRhPitch: NotePitch | null,
   phrase1OpeningMidi: number | null,
   difficulty: DifficultyLevel,
-  maxMidi: number
+  rhMinMidi: number,
+  maxMidi: number,
+  registerLiftSemitones: number
 ): NoteData[] {
   const { blueprint, events } = hm;
-  const keyInfo = getKeyInfo(keyKey);
-  const centerMidi = 67 + Math.round((blueprint.energy - 0.5) * 8);
+  const centerMidi = 68 + Math.round((blueprint.energy - 0.5) * 9) + registerLiftSemitones;
 
-  // Determine beat-1 melodic anchor
   let anchorTarget = prevRhPitch ? prevRhPitch.midi : centerMidi;
   if (blueprint.sectionId === "A'" && blueprint.phrasePos === 0 && phrase1OpeningMidi !== null) {
-    // True Parallel Period recall: echo bar 1's opening register!
-    anchorTarget = phrase1OpeningMidi;
+    // True Parallel Period recall (with optional octave/register lift at L3 on A'' for spatial reading!)
+    anchorTarget = Math.min(maxMidi - 4, phrase1OpeningMidi + registerLiftSemitones);
   } else if (blueprint.motivicRole === 'sequence') {
-    // Push slightly higher in A' / climax phrases for a clear musical arc
     const shift = blueprint.sectionId === "A'" || blueprint.energy >= 0.6 ? 3 : 2;
-    anchorTarget = (prevRhPitch ? prevRhPitch.midi : centerMidi) + (anchorTarget > maxMidi - 6 ? -shift : shift);
+    anchorTarget =
+      (prevRhPitch ? prevRhPitch.midi : centerMidi) +
+      (anchorTarget > maxMidi - 6 ? -shift : shift);
   } else if (blueprint.motivicRole === 'contrast') {
     anchorTarget = Math.min(maxMidi - 4, centerMidi + 4);
   }
 
-  let lastSounded = getClosestChordTone(anchorTarget, events[0].chord.pitches, RH_MIN_MIDI, maxMidi);
+  let lastSounded = getClosestChordTone(anchorTarget, events[0].chord.pitches, rhMinMidi, maxMidi);
   let needsRecovery = false;
   let recoveryDir = -1;
   let beatOffset = 0;
@@ -593,7 +975,6 @@ function realizeClassicalMotifRh(
     const cell = motif.cells[i];
     const durBeats = DURATION_SPECS[cell.duration].quarterBeats;
     const activeEvent = getActiveHarmonicEvent(events, beatOffset);
-    const mode = getModeForChord(activeEvent.functionName, keyInfo.isMinor);
 
     if (cell.isRest) {
       notes.push(makeRest(cell.duration));
@@ -601,37 +982,50 @@ function realizeClassicalMotifRh(
       continue;
     }
 
+    // Triplet beat expansion (3 notes × eighth-triplet = 1.0 quarter beat)
+    if (cell.isTripletBeat) {
+      const dir = lastSounded.midi > maxMidi - 5 ? -1 : (cell.delta ?? 1);
+      const t1 = i === 0 ? lastSounded : stepScaleForEvent(lastSounded, dir, keyKey, activeEvent, rhMinMidi, maxMidi);
+      const t2 = stepScaleForEvent(t1, dir, keyKey, activeEvent, rhMinMidi, maxMidi);
+      const t3 = stepScaleForEvent(t2, -dir, keyKey, activeEvent, rhMinMidi, maxMidi);
+      notes.push(...makeTriplet([t1, t2, t3]));
+      lastSounded = t3;
+      beatOffset += 1.0;
+      continue;
+    }
+
     let nextPitch: NotePitch;
     if (i === 0) {
       nextPitch = lastSounded;
     } else if (needsRecovery) {
-      nextPitch = clampPitchToRange(stepOffsetToPitch(lastSounded, recoveryDir, keyKey, mode), RH_MIN_MIDI, maxMidi);
+      nextPitch = stepScaleForEvent(lastSounded, recoveryDir, keyKey, activeEvent, rhMinMidi, maxMidi);
       needsRecovery = false;
+    } else if (cell.motion === 'chromaticApproach' && difficulty >= 3) {
+      const chrom = getChromaticLowerNeighbor(lastSounded, keyKey, rhMinMidi, maxMidi);
+      nextPitch = chrom || stepScaleForEvent(lastSounded, -1, keyKey, activeEvent, rhMinMidi, maxMidi);
     } else if (cell.motion === 'chordAnchor') {
-      nextPitch = getClosestChordTone(lastSounded.midi, activeEvent.chord.pitches, RH_MIN_MIDI, maxMidi);
+      nextPitch = getClosestChordTone(lastSounded.midi, activeEvent.chord.pitches, rhMinMidi, maxMidi);
     } else if (cell.motion === 'chordStep') {
-      nextPitch = stepChordTone(lastSounded, activeEvent.chord.pitches, cell.delta ?? 1, RH_MIN_MIDI, maxMidi);
-    } else if (cell.motion === 'neighbor') {
-      nextPitch = clampPitchToRange(stepOffsetToPitch(lastSounded, cell.delta ?? 1, keyKey, mode), RH_MIN_MIDI, maxMidi);
+      nextPitch = stepChordTone(lastSounded, activeEvent.chord.pitches, cell.delta ?? 1, rhMinMidi, maxMidi);
     } else {
-      nextPitch = clampPitchToRange(stepOffsetToPitch(lastSounded, cell.delta ?? 1, keyKey, mode), RH_MIN_MIDI, maxMidi);
+      nextPitch = stepScaleForEvent(lastSounded, cell.delta ?? 1, keyKey, activeEvent, rhMinMidi, maxMidi);
     }
 
-    // Track large leaps (>= 5th) for natural Classical stepwise recovery
     if (i > 0 && Math.abs(nextPitch.midi - lastSounded.midi) >= 7) {
       needsRecovery = true;
       recoveryDir = nextPitch.midi > lastSounded.midi ? -1 : 1;
     }
 
-    notes.push(makeNote(nextPitch, cell.duration, { articulations: cell.articulations }));
+    const useDyad = Boolean(cell.harmonize && difficulty >= 3 && (blueprint.sectionId === "A'" || blueprint.sectionId === "A''"));
+    notes.push(
+      useDyad
+        ? maybeHarmonizeClassicalRh(nextPitch, activeEvent.chord, cell.duration, rhMinMidi, difficulty, false, {
+            articulations: cell.articulations
+          })
+        : makeNote(nextPitch, cell.duration, { articulations: cell.articulations })
+    );
     lastSounded = nextPitch;
     beatOffset += durBeats;
-  }
-
-  // Level 3 subtle cadential-approach ornament safety check: ensure we didn't exceed maxMidi
-  if (difficulty === 1 && notes.length > 0) {
-    // Keep L1 articulation uncluttered (preserve staccato only on quarters, not fast runs)
-    return notes;
   }
 
   return notes;
@@ -643,9 +1037,31 @@ export const classicalStyle: StyleRealizer = {
   shortLabel: 'Classical Sonatina',
   titlePrefix: 'Classical Sonatina',
   tempoText: 'Allegretto',
-  tempoByDifficulty: { 1: 96, 2: 108, 3: 120 },
+  tempoByDifficulty: { 1: 94, 2: 108, 3: 120 },
   timeSignature: { beats: 4, beatType: 4, name: '4/4' },
-  pedagogicalTags: ['Alberti Inversions', 'Classical Cadences', 'Motivic Sequences'],
+  pedagogicalTags: ['Alberti & Inversions', '4/4, 3/4 & 2/4', 'Ledger Lines & Shifts'],
+
+  chooseTimeSignature(difficulty: DifficultyLevel): TimeSignature {
+    const r = Math.random();
+    if (difficulty === 1) {
+      return r < 0.7 ? { beats: 4, beatType: 4, name: '4/4' } : { beats: 3, beatType: 4, name: '3/4' };
+    }
+    if (r < 0.58) return { beats: 4, beatType: 4, name: '4/4' };
+    if (r < 0.84) return { beats: 3, beatType: 4, name: '3/4' };
+    return { beats: 2, beatType: 4, name: '2/4' };
+  },
+
+  getTitlePrefix(timeSignature: TimeSignature): string {
+    if (timeSignature.name === '3/4') return 'Classical Minuet';
+    if (timeSignature.name === '2/4') return 'Sonatina Allegretto';
+    return 'Classical Sonatina';
+  },
+
+  getPickupQuarterBeats(timeSignature: TimeSignature, difficulty: DifficultyLevel): number {
+    if (difficulty === 1) return 0;
+    if (Math.random() > 0.35) return 0;
+    return timeSignature.name === '2/4' ? 0.5 : 1.0;
+  },
 
   realizePiece(
     harmonicMeasures: HarmonicMeasure[],
@@ -654,32 +1070,72 @@ export const classicalStyle: StyleRealizer = {
     difficulty: DifficultyLevel
   ): MeasureData[] {
     const measures: MeasureData[] = [];
-    const rhMaxMidi = difficulty === 1 ? 76 : 81;
+    const keyInfo = getKeyInfo(keyKey);
+    void keyInfo;
 
-    // Select distinct A and B Classical motifs appropriate for the difficulty level
-    const eligibleMotifs = CLASSICAL_MOTIFS.filter(m => m.minDifficulty <= difficulty);
-    const motifA = pick(eligibleMotifs);
+    // Level-scaled register geography (real ledger lines at L2 & L3, dynamic separation prevents collisions!)
+    const lhMin = difficulty === 1 ? 41 : difficulty === 2 ? 38 : 36;
+    const lhMax = difficulty === 1 ? 59 : difficulty === 2 ? 60 : 62;
+    const baseRhMin = difficulty === 1 ? 60 : 57; // L2-3 can dip to A3/B3 when LH is lower!
+    const rhMaxMidi = difficulty === 1 ? 79 : difficulty === 2 ? 81 : 84; // Up to C6 ledger lines at L3!
+
+    const meterKey = timeSignature.name === '3/4' ? '3/4' : timeSignature.name === '2/4' ? '2/4' : '4/4';
+    const eligibleMotifs = CLASSICAL_MOTIFS.filter(
+      m => m.meter === meterKey && m.minDifficulty <= difficulty
+    );
+    const primaryPool =
+      difficulty >= 2
+        ? eligibleMotifs.filter(m => m.minDifficulty >= 2)
+        : eligibleMotifs;
+    const motifA = pick(primaryPool.length > 0 ? primaryPool : eligibleMotifs);
     const otherMotifs = eligibleMotifs.filter(m => m.id !== motifA.id);
     const motifB = otherMotifs.length > 0 ? pick(otherMotifs) : motifA;
+    // Alternate motif for A' variation so bars 13-14 don't feel mechanically stamped
+    const motifAprime = otherMotifs.length > 1 ? pick(otherMotifs.filter(m => m.id !== motifB.id)) : motifA;
 
-    // Choose primary and contrasting LH textures so even 8-bar pieces have musical variety
     const primaryLh: ClassicalLhTexture =
       difficulty === 1 && Math.random() < 0.3 ? 'quarterBroken' : 'alberti';
     const contrastLh: ClassicalLhTexture =
       primaryLh === 'quarterBroken'
         ? 'alberti'
-        : pick<ClassicalLhTexture>(difficulty === 1 ? ['viennese', 'brokenWave'] : ['brokenWave', 'viennese']);
+        : pick<ClassicalLhTexture>(['brokenWave', 'viennese']);
     const useAprimeLhContrast = Math.random() < 0.55;
+    const useRegisterLiftOnAprime = difficulty >= 3 && Math.random() < 0.5;
 
     let prevLhVoicing: NotePitch[] | null = null;
     let prevRhPitch: NotePitch | null = null;
+    let prevLhMelodyPitch: NotePitch | null = null;
+    let prevRhAccomp: NotePitch[] | null = null;
     let phrase1OpeningMidi: number | null = null;
 
     for (let i = 0; i < harmonicMeasures.length; i++) {
       const hm = harmonicMeasures[i];
       const { blueprint } = hm;
 
-      // Pick LH texture for this measure
+      // Dedicated LH-melody / RH-accompaniment Section B (L2-3 hand independence!)
+      if (blueprint.handRole === 'lh-melody') {
+        const res = realizeClassicalLhMelodyBar(
+          hm,
+          timeSignature,
+          keyKey,
+          prevLhMelodyPitch,
+          prevRhAccomp,
+          difficulty
+        );
+        prevLhMelodyPitch = res.nextLhMelodyPitch;
+        prevRhAccomp = res.nextRhAccomp;
+        prevRhPitch = getLastPitch(res.trebleNotes) || prevRhPitch;
+
+        measures.push({
+          measureNumber: hm.measureNumber,
+          trebleNotes: res.trebleNotes,
+          bassNotes: res.bassNotes,
+          timeSignature: i === 0 ? timeSignature : undefined
+        });
+        continue;
+      }
+
+      // Standard RH-melody bar: realize LH first, then bound RH dynamically above LH!
       let lhTexture: ClassicalLhTexture = primaryLh;
       if (blueprint.sectionId === 'B') {
         lhTexture = contrastLh;
@@ -688,25 +1144,55 @@ export const classicalStyle: StyleRealizer = {
         useAprimeLhContrast &&
         (blueprint.phrasePos === 0 || blueprint.phrasePos === 1)
       ) {
-        // Subtle textural contrast at the start of A' before returning to Alberti for the final drive
-        lhTexture = contrastLh;
-      } else if (blueprint.motivicRole === 'continuation' && blueprint.phraseIndex === 1 && blueprint.phrasePos === 0) {
-        // 8-bar Sentence bar 5: lift texture slightly
         lhTexture = contrastLh;
       }
 
-      // Realize Left Hand
-      const lhResult = realizeClassicalLhMeasure(hm, prevLhVoicing, lhTexture, difficulty);
+      const lhResult = realizeClassicalLhMeasure(
+        hm,
+        prevLhVoicing,
+        lhTexture,
+        timeSignature,
+        lhMin,
+        lhMax,
+        difficulty
+      );
       prevLhVoicing = lhResult.nextVoicing;
 
-      // Realize Right Hand
+      const lhHighest = getMaxMidi(lhResult.notes);
+      const dynamicRhMin = Math.max(baseRhMin, lhHighest + 2);
+      const registerLift =
+        useRegisterLiftOnAprime && (blueprint.sectionId === "A'" || blueprint.sectionId === "A''")
+          ? 5
+          : 0;
+
       let trebleNotes: NoteData[];
       if (blueprint.isFinal || blueprint.motivicRole === 'cadence') {
-        trebleNotes = realizeClassicalCadenceRh(hm, keyKey, prevRhPitch, difficulty, rhMaxMidi);
+        trebleNotes = realizeClassicalCadenceRh(
+          hm,
+          timeSignature,
+          keyKey,
+          prevRhPitch,
+          difficulty,
+          dynamicRhMin,
+          rhMaxMidi
+        );
       } else if (blueprint.motivicRole === 'continuation') {
-        trebleNotes = realizeClassicalContinuationRh(hm, keyKey, prevRhPitch, difficulty, rhMaxMidi);
+        trebleNotes = realizeClassicalContinuationRh(
+          hm,
+          timeSignature,
+          keyKey,
+          prevRhPitch,
+          difficulty,
+          dynamicRhMin,
+          rhMaxMidi
+        );
       } else {
-        const activeMotif = blueprint.sectionId === 'B' ? motifB : motifA;
+        const activeMotif =
+          blueprint.sectionId === 'B'
+            ? motifB
+            : blueprint.sectionId === "A'" && blueprint.phrasePos === 1 && difficulty >= 2
+              ? motifAprime
+              : motifA;
         trebleNotes = realizeClassicalMotifRh(
           activeMotif,
           hm,
@@ -714,7 +1200,9 @@ export const classicalStyle: StyleRealizer = {
           prevRhPitch,
           phrase1OpeningMidi,
           difficulty,
-          rhMaxMidi
+          dynamicRhMin,
+          rhMaxMidi,
+          registerLift
         );
       }
 

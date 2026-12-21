@@ -27,11 +27,24 @@ export type KeyCenter =
   | 'F#m'
   | 'Eb'
   | 'Cm'
+  | 'E'
+  | 'C#m'
+  | 'Ab'
+  | 'Fm'
   | 'random';
 
 export type ResolvedKeyCenter = Exclude<KeyCenter, 'random'>;
 
-export type LengthOption = 8 | 16 | 32 | 'random';
+/**
+ * Pedagogical length presets decoupled from difficulty:
+ * - 'short'    : 8 bars (quick warm-up drill)
+ * - 'standard' : 1-Page Study (16 bars, or authentic 12-bar Blues)
+ * - 'extended' : 2-Page Study with single-tap page turn (32 bars, or 24-bar Blues)
+ * Numeric values (8 | 12 | 16 | 24 | 32) and legacy 'random' are also accepted.
+ */
+export type LengthOption = 'short' | 'standard' | 'extended' | 8 | 12 | 16 | 24 | 32 | 'random';
+
+export type ResolvedBarCount = 8 | 12 | 16 | 24 | 32;
 
 export type TimeSignature = {
   beats: number;
@@ -47,6 +60,7 @@ export type NoteDuration =
   | 'quarter'
   | 'dotted-eighth'
   | 'eighth'
+  | 'eighth-triplet'
   | 'sixteenth';
 
 export type ArticulationType = 'staccato' | 'accent' | 'tenuto';
@@ -65,10 +79,11 @@ export interface NoteData {
   duration: NoteDuration;
   durationInQuarterNotes: number;
   tie?: 'start' | 'stop' | 'continue';
+  tuplet?: 'start' | 'stop';
   slurStart?: boolean;
   slurStop?: boolean;
   articulations?: ArticulationType[];
-  dynamic?: string; // 'p', 'mp', 'mf', 'f'
+  dynamic?: string; // 'pp', 'p', 'mp', 'mf', 'f'
   fingering?: number;
   beam?: Array<{ number: number; value: 'begin' | 'continue' | 'end' }>;
 }
@@ -108,6 +123,8 @@ export type MotivicRole =
 
 export type CadenceType = 'none' | 'half' | 'deceptive' | 'authentic' | 'plagal';
 
+export type HandRole = 'rh-melody' | 'lh-melody' | 'contrapuntal' | 'homophonic';
+
 export interface MeasureBlueprint {
   measureNumber: number;
   sectionId: SectionId;
@@ -116,13 +133,14 @@ export interface MeasureBlueprint {
   phraseLength: number;
   motivicRole: MotivicRole;
   cadenceType: CadenceType;
+  handRole: HandRole;
   energy: number; // 0.0 - 1.0 arc for dynamics and register
   isFinal: boolean;
 }
 
 export interface HarmonicEvent {
   chord: ChordDefinition;
-  functionName: string; // e.g. "I", "ii6", "V7", "V/V"
+  functionName: string; // e.g. "I", "ii6", "V7", "V/V", "V/III"
   beatStart: number; // Quarter-beat offset from start of measure
   durationBeats: number; // Length in quarter beats
 }
@@ -140,10 +158,19 @@ export interface MeasureData {
   trebleNotes: NoteData[];
   bassNotes: NoteData[];
   timeSignature?: TimeSignature;
-  dynamicMarker?: string; // e.g. 'p', 'mp', 'mf', 'f', 'crescendo', 'diminuendo'
+  isPickup?: boolean; // Implicit anacrusis measure (measureNumber === 0)
+  expectedQuarterBeats?: number; // Set for pickup and shortened final bars
+  dynamicMarker?: string; // e.g. 'pp', 'p', 'mp', 'mf', 'f', 'crescendo', 'diminuendo'
   wedgeStop?: boolean; // Closes an active crescendo/diminuendo hairpin
   tempoMarker?: string; // e.g. 'Allegretto', 'Andante'
+  expressionText?: string; // e.g. 'rit.', 'cantabile', 'espressivo', 'a tempo'
+  pedal?: 'start' | 'stop' | 'change';
   systemBreak?: boolean;
+}
+
+export interface PageRange {
+  startIdx: number; // 0-based index into MusicPiece.measures
+  endIdx: number; // inclusive 0-based index into MusicPiece.measures
 }
 
 export interface GenerationConfig {
@@ -169,4 +196,6 @@ export interface MusicPiece {
   tempo: number;
   tempoText: string;
   measures: MeasureData[];
+  pageRanges: PageRange[];
+  hasPickup?: boolean;
 }

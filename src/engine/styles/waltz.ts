@@ -11,32 +11,26 @@ import {
   TimeSignature
 } from '../types';
 import { StyleRealizer } from './types';
-import { DURATION_SPECS, makeChord, makeNote, makeRest } from '../durationUtils';
+import { DURATION_SPECS, makeChord, makeNote, makeRest, makeTriplet } from '../durationUtils';
 import { chooseBassNote, voiceClosePosition } from '../voiceLeading';
 import {
-  ScaleMode,
   clampPitchToRange,
   getChordTonesInRange,
+  getChromaticLowerNeighbor,
   getClosestChordTone,
-  getKeyInfo,
-  stepOffsetToPitch
+  stepScaleForEvent
 } from '../pitchUtils';
-
-// Strict hand separation: LH stays <= B3 (59), RH stays >= C4 (60)
-const LH_CHORD_MIN_MIDI = 45; // A2 (15-semitone window up to B3 for smooth voice leading)
-const LH_MAX_MIDI = 59; // B3
-const RH_MIN_MIDI = 60; // C4
-const RH_MELODY_MIN_MIDI = 62; // D4
 
 type WaltzLhTexture = 'oomPahPah' | 'brokenWaltz';
 
 interface WaltzMotifCell {
   duration: NoteDuration;
   isRest?: boolean;
-  motion: 'chordAnchor' | 'chordStep' | 'scaleStep';
+  isTripletBeat?: boolean;
+  motion: 'chordAnchor' | 'chordStep' | 'scaleStep' | 'chromaticApproach';
   delta?: number;
   articulations?: ArticulationType[];
-  harmonize?: boolean; // Warm Brahms/Chopin 3rd/6th dyad on expressive beats (L2-3)
+  harmonize?: boolean;
 }
 
 interface WaltzMotif {
@@ -46,7 +40,6 @@ interface WaltzMotif {
 }
 
 // Curated Romantic Waltz (Chopin / Brahms / Schubert / Tchaikovsky) 3/4 RH motif library.
-// Every pattern sums to 3.0 quarter beats with clean beat-aligned beaming.
 const WALTZ_MOTIFS: WaltzMotif[] = [
   // Level 1: singing, accessible 3/4 waltz phrases
   {
@@ -86,7 +79,7 @@ const WALTZ_MOTIFS: WaltzMotif[] = [
     ]
   },
 
-  // Level 2: soaring Romantic leaps & flowing 8th-note waltz lines
+  // Level 2: soaring Romantic leaps, triplets & flowing 8th-note waltz lines
   {
     id: 'romantic-leap',
     minDifficulty: 2,
@@ -94,6 +87,15 @@ const WALTZ_MOTIFS: WaltzMotif[] = [
       { duration: 'quarter', motion: 'chordAnchor', articulations: ['tenuto'], harmonize: true },
       { duration: 'dotted-quarter', motion: 'chordStep', delta: 2 },
       { duration: 'eighth', motion: 'scaleStep', delta: -1 }
+    ]
+  },
+  {
+    id: 'chopin-triplet-lilt',
+    minDifficulty: 2,
+    cells: [
+      { duration: 'quarter', motion: 'chordAnchor', harmonize: true },
+      { duration: 'quarter', isTripletBeat: true, motion: 'scaleStep', delta: 1 },
+      { duration: 'quarter', motion: 'scaleStep', delta: -1, articulations: ['tenuto'] }
     ]
   },
   {
@@ -118,7 +120,7 @@ const WALTZ_MOTIFS: WaltzMotif[] = [
     ]
   },
 
-  // Level 3: Chopinesque turns & Brahmsian harmonized waltz melodies
+  // Level 3: Chopinesque turns, chromatic sighs, triplets & harmonized waltz melodies
   {
     id: 'chopin-ornament',
     minDifficulty: 3,
@@ -129,6 +131,16 @@ const WALTZ_MOTIFS: WaltzMotif[] = [
       { duration: 'sixteenth', motion: 'scaleStep', delta: -1 },
       { duration: 'eighth', motion: 'scaleStep', delta: -1 },
       { duration: 'eighth', motion: 'scaleStep', delta: -1 }
+    ]
+  },
+  {
+    id: 'chromatic-valse-sigh',
+    minDifficulty: 3,
+    cells: [
+      { duration: 'quarter', motion: 'chordAnchor', harmonize: true },
+      { duration: 'eighth', motion: 'chromaticApproach' },
+      { duration: 'eighth', motion: 'chordAnchor' },
+      { duration: 'quarter', motion: 'chordStep', delta: 1, harmonize: true }
     ]
   },
   {
@@ -144,6 +156,18 @@ const WALTZ_MOTIFS: WaltzMotif[] = [
 
 function pick<T>(arr: T[]): T {
   return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function getMaxMidi(notes: NoteData[]): number {
+  let max = -1;
+  for (const n of notes) {
+    if (n.isRest) continue;
+    const ps = n.pitches || (n.pitch ? [n.pitch] : []);
+    for (const p of ps) {
+      if (p.midi > max) max = p.midi;
+    }
+  }
+  return max;
 }
 
 function getFirstPitch(notes: NoteData[]): NotePitch | null {
@@ -167,33 +191,6 @@ function getActiveHarmonicEvent(events: HarmonicEvent[], beatOffset: number): Ha
     }
   }
   return events[0];
-}
-
-function getModeForChord(functionName: string, isMinor: boolean): ScaleMode {
-  if (!isMinor) return 'natural';
-  if (functionName.startsWith('V') || functionName.startsWith('vii')) {
-    return 'harmonic';
-  }
-  return 'natural';
-}
-
-function stepWithinRange(
-  pitch: NotePitch,
-  dir: number,
-  keyKey: string,
-  mode: ScaleMode,
-  minMidi: number,
-  maxMidi: number
-): NotePitch {
-  const candidate = stepOffsetToPitch(pitch, dir, keyKey, mode);
-  if (candidate.midi >= minMidi && candidate.midi <= maxMidi) {
-    return candidate;
-  }
-  const flipped = stepOffsetToPitch(pitch, -dir, keyKey, mode);
-  if (flipped.midi >= minMidi && flipped.midi <= maxMidi) {
-    return flipped;
-  }
-  return clampPitchToRange(candidate, minMidi, maxMidi);
 }
 
 function stepChordTone(
@@ -223,45 +220,54 @@ function stepChordTone(
 }
 
 /**
- * Optionally adds a consonant 3rd or 6th below the melody strictly inside [C4, melody - 3].
+ * Optionally adds a consonant 3rd/6th dyad (or warm 3-note Romantic chord at L3 climax)
+ * strictly inside [rhMinMidi, melody - 3] with span <= 9 semitones.
  */
 function maybeHarmonizeWaltzNote(
   melody: NotePitch,
   chord: ChordDefinition,
   duration: NoteDuration,
+  rhMinMidi: number,
+  preferTriad: boolean = false,
   opts?: { articulations?: ArticulationType[] }
 ): NoteData {
   const lowerCandidates = getChordTonesInRange(
     chord.pitches,
-    Math.max(RH_MIN_MIDI, melody.midi - 9),
+    Math.max(rhMinMidi, melody.midi - 9),
     melody.midi - 3
   );
-  if (lowerCandidates.length > 0) {
-    const lower = lowerCandidates[lowerCandidates.length - 1];
-    return makeChord([lower, melody], duration, opts);
+  if (lowerCandidates.length === 0) return makeNote(melody, duration, opts);
+
+  if (preferTriad && lowerCandidates.length >= 2) {
+    const low = lowerCandidates[lowerCandidates.length - 2];
+    const mid = lowerCandidates[lowerCandidates.length - 1];
+    if (melody.midi - low.midi <= 9) {
+      return makeChord([low, mid, melody], duration, opts);
+    }
   }
-  return makeNote(melody, duration, opts);
+  const lower = lowerCandidates[lowerCandidates.length - 1];
+  return makeChord([lower, melody], duration, opts);
 }
 
 function buildFinalWaltzBass(
   chord: ChordDefinition,
   prevBassMidi: number | null,
   prevChordVoicing: NotePitch[] | null,
+  lhChordMax: number,
   difficulty: DifficultyLevel
 ): NoteData[] {
-  const bassMin = difficulty === 1 ? 41 : 36;
+  const bassMin = difficulty === 1 ? 41 : difficulty === 2 ? 36 : 33;
   const bassMax = difficulty === 1 ? 52 : 47;
   const root = chooseBassNote(chord, prevBassMidi, bassMin, bassMax, false);
 
   if (difficulty === 1) {
     const fifth = chord.pitches[2]
-      ? getChordTonesInRange([chord.pitches[2]], root.midi + 5, Math.min(LH_MAX_MIDI, root.midi + 8))[0]
+      ? getChordTonesInRange([chord.pitches[2]], root.midi + 5, Math.min(lhChordMax, root.midi + 8))[0]
       : undefined;
     return fifth ? [makeChord([root, fifth], 'dotted-half')] : [makeNote(root, 'dotted-half')];
   }
 
-  // Level 2-3: classic warm waltz ending (bass quarter -> resonant tonic chord half)
-  const tonicChord = voiceClosePosition(chord, prevChordVoicing, LH_CHORD_MIN_MIDI, LH_MAX_MIDI, 3, false);
+  const tonicChord = voiceClosePosition(chord, prevChordVoicing, 45, lhChordMax, 3, false);
   return [
     makeNote(root, 'quarter', { articulations: ['tenuto'] }),
     makeChord(tonicChord, 'half')
@@ -273,26 +279,26 @@ function realizeWaltzLhMeasure(
   prevBassMidi: number | null,
   prevChordVoicing: NotePitch[] | null,
   texture: WaltzLhTexture,
+  lhChordMax: number,
   difficulty: DifficultyLevel
 ): { notes: NoteData[]; nextBassMidi: number; nextVoicing: NotePitch[] | null } {
   const { blueprint, events } = hm;
   const chordSize = difficulty === 1 ? 2 : 3;
-  // Compact bass range at L1 (max ~1 octave jump); full Romantic range at L2-3
-  const bassMin = difficulty === 1 ? 41 : 36;
+  // L1 compact (F2..E3), L2 Romantic (C2..B2), L3 deep concert bass ledger lines (A1..B2)
+  const bassMin = difficulty === 1 ? 41 : difficulty === 2 ? 36 : 33;
   const bassMax = difficulty === 1 ? 52 : 47;
+  const chordMin = 45;
 
   if (blueprint.isFinal) {
-    const notes = buildFinalWaltzBass(events[0].chord, prevBassMidi, prevChordVoicing, difficulty);
+    const notes = buildFinalWaltzBass(events[0].chord, prevBassMidi, prevChordVoicing, lhChordMax, difficulty);
     const rootMidi = notes[0].pitches?.[0].midi ?? notes[0].pitch?.midi ?? prevBassMidi ?? 48;
     return { notes, nextBassMidi: rootMidi, nextVoicing: prevChordVoicing };
   }
 
-  // Split-harmony bar (in 3/4: beat 1-2 = events[0], beat 3 = events[1], e.g. I64 | V7 or ii6 | V7)
   if (events.length === 2) {
     const b1 = chooseBassNote(events[0].chord, prevBassMidi, bassMin, bassMax, false);
-    const c1 = voiceClosePosition(events[0].chord, prevChordVoicing, LH_CHORD_MIN_MIDI, LH_MAX_MIDI, chordSize, false);
-    // On beat 3, respect root/inversion of events[1] so V7 resolution is unmistakable
-    const c2 = voiceClosePosition(events[1].chord, c1, LH_CHORD_MIN_MIDI, LH_MAX_MIDI, chordSize, true);
+    const c1 = voiceClosePosition(events[0].chord, prevChordVoicing, chordMin, lhChordMax, chordSize, false);
+    const c2 = voiceClosePosition(events[1].chord, c1, chordMin, lhChordMax, chordSize, true);
     return {
       notes: [
         makeNote(b1, 'quarter'),
@@ -315,13 +321,12 @@ function realizeWaltzLhMeasure(
   const chordVoicing = voiceClosePosition(
     chord,
     prevChordVoicing,
-    LH_CHORD_MIN_MIDI,
-    LH_MAX_MIDI,
+    chordMin,
+    lhChordMax,
     chordSize,
     false
   );
 
-  // Internal half-cadence bar (e.g. bar 4): coordinate beat-3 breath rest with RH!
   if (blueprint.motivicRole === 'cadence' && blueprint.cadenceType === 'half') {
     return {
       notes: [
@@ -334,12 +339,10 @@ function realizeWaltzLhMeasure(
     };
   }
 
-  // Contrasting lyrical broken waltz texture (legato arpeggio instead of staccato oom-pah-pah)
   if (texture === 'brokenWaltz') {
     const mid = chordVoicing[0];
     const high = chordVoicing[chordVoicing.length - 1];
     if (difficulty >= 3 && chordVoicing.length >= 3) {
-      // Chopin lyrical broken waltz: bass (quarter) + flowing 8ths (low - mid - high - mid)
       const [vLow, vMid, vHigh] = [chordVoicing[0], chordVoicing[1], chordVoicing[2]];
       return {
         notes: [
@@ -354,17 +357,12 @@ function realizeWaltzLhMeasure(
       };
     }
     return {
-      notes: [
-        makeNote(bassNote, 'quarter'),
-        makeNote(mid, 'quarter'),
-        makeNote(high, 'quarter')
-      ],
+      notes: [makeNote(bassNote, 'quarter'), makeNote(mid, 'quarter'), makeNote(high, 'quarter')],
       nextBassMidi: bassNote.midi,
       nextVoicing: chordVoicing
     };
   }
 
-  // Signature Romantic Waltz Oom-Pah-Pah
   return {
     notes: [
       makeNote(bassNote, 'quarter', { articulations: ['tenuto'] }),
@@ -376,26 +374,102 @@ function realizeWaltzLhMeasure(
   };
 }
 
+/**
+ * Romantic Waltz Section B with expressive cello-like LH melody (G2–E4)
+ * accompanied by delicate RH off-beat waltz chords strictly above the LH line.
+ */
+function realizeWaltzLhMelodyBar(
+  hm: HarmonicMeasure,
+  keyKey: string,
+  prevLhMelPitch: NotePitch | null,
+  prevRhAccomp: NotePitch[] | null,
+  difficulty: DifficultyLevel
+): {
+  bassNotes: NoteData[];
+  trebleNotes: NoteData[];
+  nextLhMelPitch: NotePitch | null;
+  nextRhAccomp: NotePitch[] | null;
+} {
+  const { blueprint, events } = hm;
+  const lhMin = 45; // A2
+  const lhMax = 64; // E4 (expressive upper bass ledger lines!)
+  const ev1 = events[0];
+  const ev2 = events[events.length - 1];
+
+  const target = prevLhMelPitch ? prevLhMelPitch.midi : 56;
+  const p1 = getClosestChordTone(target, ev1.chord.pitches, lhMin, lhMax);
+  const dir = p1.midi > lhMax - 4 ? -1 : 1;
+
+  let bassNotes: NoteData[];
+  if (blueprint.motivicRole === 'cadence') {
+    const goal = getClosestChordTone(p1.midi, ev2.chord.pitches, lhMin, lhMax);
+    const app = stepScaleForEvent(goal, 1, keyKey, ev2, lhMin, lhMax);
+    bassNotes = [
+      makeNote(app, 'quarter', { articulations: ['tenuto'] }),
+      makeNote(goal, 'half')
+    ];
+  } else if (blueprint.motivicRole === 'continuation') {
+    const p2 = stepScaleForEvent(p1, dir, keyKey, ev1, lhMin, lhMax);
+    const p3 = stepScaleForEvent(p2, dir, keyKey, ev1, lhMin, lhMax);
+    const p4 = getClosestChordTone(p3.midi - dir, ev2.chord.pitches, lhMin, lhMax);
+    bassNotes = [
+      makeNote(p1, 'quarter', { articulations: ['tenuto'] }),
+      makeNote(p2, 'eighth'),
+      makeNote(p3, 'eighth'),
+      makeNote(p4, 'quarter')
+    ];
+  } else {
+    const p2 = stepScaleForEvent(p1, dir, keyKey, ev1, lhMin, lhMax);
+    const p3 = getClosestChordTone(p2.midi + dir, ev2.chord.pitches, lhMin, lhMax);
+    bassNotes = [
+      makeNote(p1, 'dotted-quarter', { articulations: ['tenuto'] }),
+      makeNote(p2, 'eighth'),
+      makeNote(p3, 'quarter')
+    ];
+  }
+
+  const lhHighest = getMaxMidi(bassNotes);
+  const rhMin = Math.max(66, lhHighest + 2);
+  const rhMax = Math.min(82, rhMin + 13);
+  const chordSize = difficulty >= 3 ? 3 : 2;
+  const v1 = voiceClosePosition(ev1.chord, prevRhAccomp, rhMin, rhMax, chordSize, false, 9);
+  const v2 = voiceClosePosition(ev2.chord, v1, rhMin, rhMax, chordSize, false, 9);
+
+  const trebleNotes: NoteData[] =
+    blueprint.motivicRole === 'cadence'
+      ? [makeRest('quarter'), makeChord(v2, 'quarter', { articulations: ['staccato'] }), makeRest('quarter')]
+      : [
+          makeRest('quarter'),
+          makeChord(v1, 'quarter', { articulations: ['staccato'] }),
+          makeChord(v2, 'quarter', { articulations: ['staccato'] })
+        ];
+
+  return {
+    bassNotes,
+    trebleNotes,
+    nextLhMelPitch: getLastPitch(bassNotes),
+    nextRhAccomp: v2
+  };
+}
+
 function realizeWaltzContinuationRh(
   hm: HarmonicMeasure,
   keyKey: string,
   prevRhPitch: NotePitch | null,
   difficulty: DifficultyLevel,
+  rhMinMidi: number,
   maxMidi: number,
   enableRhDyads: boolean
 ): NoteData[] {
   const { blueprint, events } = hm;
-  const keyInfo = getKeyInfo(keyKey);
   const ev1 = events[0];
   const ev2 = events[events.length - 1];
-  const mode1 = getModeForChord(ev1.functionName, keyInfo.isMinor);
 
-  const centerMidi = 69 + Math.round((blueprint.energy - 0.5) * 8);
+  const centerMidi = 69 + Math.round((blueprint.energy - 0.5) * 9);
   const startTarget = prevRhPitch ? prevRhPitch.midi + (blueprint.energy > 0.6 ? 2 : 0) : centerMidi;
-  const p1 = getClosestChordTone(startTarget, ev1.chord.pitches, RH_MELODY_MIN_MIDI, maxMidi);
+  const p1 = getClosestChordTone(startTarget, ev1.chord.pitches, rhMinMidi, maxMidi);
   const variant = (hm.measureNumber + blueprint.phraseIndex) % 3;
 
-  // Variant 0: Graceful Chopin 6-eighth waltz run (L2-3) or 4-eighth + quarter (L1)
   if (variant === 0) {
     const dir = p1.midi > maxMidi - 5 ? -1 : 1;
     if (difficulty >= 2 && blueprint.energy >= 0.7) {
@@ -403,44 +477,43 @@ function realizeWaltzContinuationRh(
       let curr = p1;
       for (let s = 1; s < 6; s++) {
         const ev = getActiveHarmonicEvent(events, s * 0.5);
-        const mode = getModeForChord(ev.functionName, keyInfo.isMinor);
         const stepDir = s < 4 ? dir : -dir;
-        curr = stepWithinRange(curr, stepDir, keyKey, mode, RH_MELODY_MIN_MIDI, maxMidi);
+        curr = stepScaleForEvent(curr, stepDir, keyKey, ev, rhMinMidi, maxMidi);
         notes.push(makeNote(curr, 'eighth'));
       }
       return notes;
     }
 
-    const p2 = stepWithinRange(p1, dir, keyKey, mode1, RH_MELODY_MIN_MIDI, maxMidi);
-    const p3 = stepWithinRange(p2, dir, keyKey, mode1, RH_MELODY_MIN_MIDI, maxMidi);
-    const p4 = stepWithinRange(p3, -dir, keyKey, mode1, RH_MELODY_MIN_MIDI, maxMidi);
-    const p5 = getClosestChordTone(p4.midi - dir, ev2.chord.pitches, RH_MELODY_MIN_MIDI, maxMidi);
+    const p2 = stepScaleForEvent(p1, dir, keyKey, ev1, rhMinMidi, maxMidi);
+    const p3 = stepScaleForEvent(p2, dir, keyKey, ev1, rhMinMidi, maxMidi);
+    const p4 = stepScaleForEvent(p3, -dir, keyKey, ev1, rhMinMidi, maxMidi);
+    const p5 = getClosestChordTone(p4.midi - dir, ev2.chord.pitches, rhMinMidi, maxMidi);
     return [
       makeNote(p1, 'eighth'),
       makeNote(p2, 'eighth'),
       makeNote(p3, 'eighth'),
       makeNote(p4, 'eighth'),
-      enableRhDyads ? maybeHarmonizeWaltzNote(p5, ev2.chord, 'quarter') : makeNote(p5, 'quarter')
+      enableRhDyads ? maybeHarmonizeWaltzNote(p5, ev2.chord, 'quarter', rhMinMidi) : makeNote(p5, 'quarter')
     ];
   }
 
-  // Variant 1: Romantic expressive quarter-note chordal climb into cadence
   if (variant === 1) {
-    const p2 = stepChordTone(p1, ev1.chord.pitches, 1, RH_MELODY_MIN_MIDI, maxMidi);
-    const p3 = getClosestChordTone(p2.midi - 2, ev2.chord.pitches, RH_MELODY_MIN_MIDI, maxMidi);
+    const p2 = stepChordTone(p1, ev1.chord.pitches, 1, rhMinMidi, maxMidi);
+    const p3 = getClosestChordTone(p2.midi - 2, ev2.chord.pitches, rhMinMidi, maxMidi);
     return [
-      enableRhDyads ? maybeHarmonizeWaltzNote(p1, ev1.chord, 'quarter') : makeNote(p1, 'quarter'),
+      enableRhDyads
+        ? maybeHarmonizeWaltzNote(p1, ev1.chord, 'quarter', rhMinMidi, difficulty >= 3 && blueprint.energy >= 0.8)
+        : makeNote(p1, 'quarter'),
       makeNote(p2, 'quarter', { articulations: ['tenuto'] }),
-      enableRhDyads ? maybeHarmonizeWaltzNote(p3, ev2.chord, 'quarter') : makeNote(p3, 'quarter')
+      enableRhDyads ? maybeHarmonizeWaltzNote(p3, ev2.chord, 'quarter', rhMinMidi) : makeNote(p3, 'quarter')
     ];
   }
 
-  // Variant 2: Dotted-quarter sigh descending smoothly into beat 3
-  const p2 = stepWithinRange(p1, -1, keyKey, mode1, RH_MELODY_MIN_MIDI, maxMidi);
-  const p3 = getClosestChordTone(p2.midi - 1, ev2.chord.pitches, RH_MELODY_MIN_MIDI, maxMidi);
+  const p2 = stepScaleForEvent(p1, -1, keyKey, ev1, rhMinMidi, maxMidi);
+  const p3 = getClosestChordTone(p2.midi - 1, ev2.chord.pitches, rhMinMidi, maxMidi);
   return [
     enableRhDyads
-      ? maybeHarmonizeWaltzNote(p1, ev1.chord, 'dotted-quarter')
+      ? maybeHarmonizeWaltzNote(p1, ev1.chord, 'dotted-quarter', rhMinMidi)
       : makeNote(p1, 'dotted-quarter'),
     makeNote(p2, 'eighth'),
     makeNote(p3, 'quarter', { articulations: ['tenuto'] })
@@ -452,45 +525,37 @@ function realizeWaltzCadenceRh(
   keyKey: string,
   prevRhPitch: NotePitch | null,
   difficulty: DifficultyLevel,
+  rhMinMidi: number,
   maxMidi: number
 ): NoteData[] {
   const { blueprint, events } = hm;
-  const keyInfo = getKeyInfo(keyKey);
   const lastEvent = events[events.length - 1];
-  const mode = getModeForChord(lastEvent.functionName, keyInfo.isMinor);
   const centerMidi = 68 + Math.round((blueprint.energy - 0.5) * 6);
 
-  // Final tonic resolution (bar 8 / 16 / 32)
   if (blueprint.isFinal) {
     const tonic = getClosestChordTone(
       prevRhPitch ? prevRhPitch.midi : centerMidi,
       [lastEvent.chord.pitches[0]],
-      RH_MELODY_MIN_MIDI,
+      rhMinMidi,
       maxMidi
     );
 
     const buildFinalNote = (dur: NoteDuration): NoteData =>
       difficulty >= 2
-        ? maybeHarmonizeWaltzNote(tonic, lastEvent.chord, dur)
+        ? maybeHarmonizeWaltzNote(tonic, lastEvent.chord, dur, rhMinMidi, difficulty >= 3)
         : makeNote(tonic, dur);
 
-    // Level 2-3: 50% Romantic appoggiatura sigh (quarter tenuto -> half tonic dyad)
     if (difficulty >= 2 && Math.random() < 0.5) {
       const appogDir = prevRhPitch && prevRhPitch.midi < tonic.midi ? -1 : 1;
-      const appogMode: ScaleMode = appogDir === -1 && keyInfo.isMinor ? 'harmonic' : 'natural';
-      const appog = stepWithinRange(tonic, appogDir, keyKey, appogMode, RH_MELODY_MIN_MIDI, maxMidi);
+      const appog = stepScaleForEvent(tonic, appogDir, keyKey, lastEvent, rhMinMidi, maxMidi);
       if (appog.midi !== tonic.midi) {
-        return [
-          makeNote(appog, 'quarter', { articulations: ['tenuto'] }),
-          buildFinalNote('half')
-        ];
+        return [makeNote(appog, 'quarter', { articulations: ['tenuto'] }), buildFinalNote('half')];
       }
     }
 
     return [buildFinalNote('dotted-half')];
   }
 
-  // Internal cadence (bar 4, 8, 12...): chord-accurate landing + beat-3 breath rest on half cadence
   const targetPitches =
     blueprint.cadenceType === 'authentic'
       ? [lastEvent.chord.pitches[0]]
@@ -501,14 +566,22 @@ function realizeWaltzCadenceRh(
   const goal = getClosestChordTone(
     prevRhPitch ? prevRhPitch.midi : centerMidi,
     targetPitches,
-    RH_MELODY_MIN_MIDI,
+    rhMinMidi,
     maxMidi
   );
 
   if (blueprint.cadenceType === 'half') {
+    if (difficulty >= 2 && Math.random() < 0.35) {
+      // Flowing pickup lead-in on beat 3 into next phrase instead of always resting
+      const leadIn = stepScaleForEvent(goal, 1, keyKey, lastEvent, rhMinMidi, maxMidi);
+      return [
+        maybeHarmonizeWaltzNote(goal, lastEvent.chord, 'half', rhMinMidi),
+        makeNote(leadIn, 'quarter')
+      ];
+    }
     if (difficulty >= 2 && Math.random() < 0.5) {
       const appogDir = prevRhPitch && prevRhPitch.midi > goal.midi ? 1 : -1;
-      const appog = stepWithinRange(goal, appogDir, keyKey, mode, RH_MELODY_MIN_MIDI, maxMidi);
+      const appog = stepScaleForEvent(goal, appogDir, keyKey, lastEvent, rhMinMidi, maxMidi);
       return [
         makeNote(appog, 'quarter', { articulations: ['tenuto'] }),
         makeNote(goal, 'quarter'),
@@ -516,22 +589,22 @@ function realizeWaltzCadenceRh(
       ];
     }
     return [
-      difficulty >= 2 ? maybeHarmonizeWaltzNote(goal, lastEvent.chord, 'half') : makeNote(goal, 'half'),
+      difficulty >= 2 ? maybeHarmonizeWaltzNote(goal, lastEvent.chord, 'half', rhMinMidi) : makeNote(goal, 'half'),
       makeRest('quarter')
     ];
   }
 
-  const approach = stepWithinRange(
+  const approach = stepScaleForEvent(
     goal,
     prevRhPitch && prevRhPitch.midi > goal.midi ? 1 : -1,
     keyKey,
-    mode,
-    RH_MELODY_MIN_MIDI,
+    lastEvent,
+    rhMinMidi,
     maxMidi
   );
   return [
     makeNote(approach, 'quarter', { articulations: ['tenuto'] }),
-    difficulty >= 2 ? maybeHarmonizeWaltzNote(goal, lastEvent.chord, 'half') : makeNote(goal, 'half')
+    difficulty >= 2 ? maybeHarmonizeWaltzNote(goal, lastEvent.chord, 'half', rhMinMidi) : makeNote(goal, 'half')
   ];
 }
 
@@ -542,26 +615,27 @@ function realizeWaltzMotifRh(
   prevRhPitch: NotePitch | null,
   phrase1OpeningMidi: number | null,
   difficulty: DifficultyLevel,
+  rhMinMidi: number,
   maxMidi: number,
-  enableRhDyads: boolean
+  enableRhDyads: boolean,
+  registerLiftSemitones: number
 ): NoteData[] {
   const { blueprint, events } = hm;
-  const keyInfo = getKeyInfo(keyKey);
-  const centerMidi = 68 + Math.round((blueprint.energy - 0.5) * 8);
+  const centerMidi = 69 + Math.round((blueprint.energy - 0.5) * 9) + registerLiftSemitones;
 
   let anchorTarget = prevRhPitch ? prevRhPitch.midi : centerMidi;
   if (blueprint.sectionId === "A'" && blueprint.phrasePos === 0 && phrase1OpeningMidi !== null) {
-    // True Parallel Period recall (echo bar 1's opening register or lift gently)
-    anchorTarget = phrase1OpeningMidi;
+    anchorTarget = Math.min(maxMidi - 4, phrase1OpeningMidi + registerLiftSemitones);
   } else if (blueprint.motivicRole === 'sequence') {
     const shift = blueprint.energy >= 0.6 ? 3 : 2;
     anchorTarget =
-      (prevRhPitch ? prevRhPitch.midi : centerMidi) + (anchorTarget > maxMidi - 6 ? -shift : shift);
+      (prevRhPitch ? prevRhPitch.midi : centerMidi) +
+      (anchorTarget > maxMidi - 6 ? -shift : shift);
   } else if (blueprint.motivicRole === 'contrast') {
     anchorTarget = Math.min(maxMidi - 4, centerMidi + 4);
   }
 
-  let lastSounded = getClosestChordTone(anchorTarget, events[0].chord.pitches, RH_MELODY_MIN_MIDI, maxMidi);
+  let lastSounded = getClosestChordTone(anchorTarget, events[0].chord.pitches, rhMinMidi, maxMidi);
   let needsRecovery = false;
   let recoveryDir = -1;
   let beatOffset = 0;
@@ -571,7 +645,6 @@ function realizeWaltzMotifRh(
     const cell = motif.cells[i];
     const durBeats = DURATION_SPECS[cell.duration].quarterBeats;
     const activeEvent = getActiveHarmonicEvent(events, beatOffset);
-    const mode = getModeForChord(activeEvent.functionName, keyInfo.isMinor);
 
     if (cell.isRest) {
       notes.push(makeRest(cell.duration));
@@ -579,47 +652,43 @@ function realizeWaltzMotifRh(
       continue;
     }
 
+    if (cell.isTripletBeat) {
+      const dir = lastSounded.midi > maxMidi - 5 ? -1 : (cell.delta ?? 1);
+      const t1 = stepScaleForEvent(lastSounded, dir, keyKey, activeEvent, rhMinMidi, maxMidi);
+      const t2 = stepScaleForEvent(t1, dir, keyKey, activeEvent, rhMinMidi, maxMidi);
+      const t3 = stepScaleForEvent(t2, -dir, keyKey, activeEvent, rhMinMidi, maxMidi);
+      notes.push(...makeTriplet([t1, t2, t3]));
+      lastSounded = t3;
+      beatOffset += 1.0;
+      continue;
+    }
+
     let nextPitch: NotePitch;
     if (i === 0) {
       nextPitch = lastSounded;
     } else if (needsRecovery) {
-      nextPitch = stepWithinRange(lastSounded, recoveryDir, keyKey, mode, RH_MELODY_MIN_MIDI, maxMidi);
+      nextPitch = stepScaleForEvent(lastSounded, recoveryDir, keyKey, activeEvent, rhMinMidi, maxMidi);
       needsRecovery = false;
+    } else if (cell.motion === 'chromaticApproach' && difficulty >= 3) {
+      const chrom = getChromaticLowerNeighbor(lastSounded, keyKey, rhMinMidi, maxMidi);
+      nextPitch = chrom || stepScaleForEvent(lastSounded, -1, keyKey, activeEvent, rhMinMidi, maxMidi);
     } else if (cell.motion === 'chordAnchor') {
-      nextPitch = getClosestChordTone(
-        lastSounded.midi,
-        activeEvent.chord.pitches,
-        RH_MELODY_MIN_MIDI,
-        maxMidi
-      );
+      nextPitch = getClosestChordTone(lastSounded.midi, activeEvent.chord.pitches, rhMinMidi, maxMidi);
     } else if (cell.motion === 'chordStep') {
-      nextPitch = stepChordTone(
-        lastSounded,
-        activeEvent.chord.pitches,
-        cell.delta ?? 1,
-        RH_MELODY_MIN_MIDI,
-        maxMidi
-      );
+      nextPitch = stepChordTone(lastSounded, activeEvent.chord.pitches, cell.delta ?? 1, rhMinMidi, maxMidi);
     } else {
-      nextPitch = stepWithinRange(
-        lastSounded,
-        cell.delta ?? 1,
-        keyKey,
-        mode,
-        RH_MELODY_MIN_MIDI,
-        maxMidi
-      );
+      nextPitch = stepScaleForEvent(lastSounded, cell.delta ?? 1, keyKey, activeEvent, rhMinMidi, maxMidi);
     }
 
-    // Track large Romantic leaps (>= 5th) for graceful stepwise recovery
     if (i > 0 && Math.abs(nextPitch.midi - lastSounded.midi) >= 7) {
       needsRecovery = true;
       recoveryDir = nextPitch.midi > lastSounded.midi ? -1 : 1;
     }
 
     if (enableRhDyads && cell.harmonize && difficulty >= 2) {
+      const wantTriad = difficulty >= 3 && i === 0 && blueprint.energy >= 0.78;
       notes.push(
-        maybeHarmonizeWaltzNote(nextPitch, activeEvent.chord, cell.duration, {
+        maybeHarmonizeWaltzNote(nextPitch, activeEvent.chord, cell.duration, rhMinMidi, wantTriad, {
           articulations: cell.articulations
         })
       );
@@ -640,9 +709,14 @@ export const waltzStyle: StyleRealizer = {
   shortLabel: 'Romantic Waltz',
   titlePrefix: 'Lyrical Waltz',
   tempoText: 'Tempo di Valse',
-  tempoByDifficulty: { 1: 102, 2: 116, 3: 128 },
+  tempoByDifficulty: { 1: 100, 2: 116, 3: 130 },
   timeSignature: { beats: 3, beatType: 4, name: '3/4' },
-  pedagogicalTags: ['Oom-Pah-Pah & Broken 3/4', 'LH Bass Leaps', 'Romantic Expressive Phrasing'],
+  pedagogicalTags: ['3/4 Oom-Pah-Pah & Broken', 'LH Leaps & Pedal', 'Soaring Romantic Phrasing'],
+
+  getPickupQuarterBeats(_timeSignature: TimeSignature, difficulty: DifficultyLevel): number {
+    if (difficulty === 1) return 0;
+    return Math.random() < 0.45 ? 1.0 : 0;
+  },
 
   realizePiece(
     harmonicMeasures: HarmonicMeasure[],
@@ -651,7 +725,9 @@ export const waltzStyle: StyleRealizer = {
     difficulty: DifficultyLevel
   ): MeasureData[] {
     const measures: MeasureData[] = [];
-    const rhMaxMidi = difficulty === 1 ? 77 : 83;
+    const lhChordMax = difficulty === 1 ? 59 : difficulty === 2 ? 60 : 62;
+    const baseRhMin = difficulty === 1 ? 60 : 58;
+    const rhMaxMidi = difficulty === 1 ? 78 : difficulty === 2 ? 82 : 84;
 
     const eligibleMotifs = WALTZ_MOTIFS.filter(m => m.minDifficulty <= difficulty);
     const primaryPool =
@@ -661,20 +737,38 @@ export const waltzStyle: StyleRealizer = {
     const motifA = pick(primaryPool.length > 0 ? primaryPool : eligibleMotifs);
     const contrastPool = eligibleMotifs.filter(m => m.id !== motifA.id);
     const motifB = contrastPool.length > 0 ? pick(contrastPool) : motifA;
+    const motifAprime = contrastPool.length > 1 ? pick(contrastPool.filter(m => m.id !== motifB.id)) : motifA;
 
     const useAprimeBrokenContrast = Math.random() < 0.6;
+    const useRegisterLift = difficulty >= 3 && Math.random() < 0.5;
 
     let prevBassMidi: number | null = null;
     let prevChordVoicing: NotePitch[] | null = null;
     let prevRhPitch: NotePitch | null = null;
+    let prevLhMelPitch: NotePitch | null = null;
+    let prevRhAccomp: NotePitch[] | null = null;
     let phrase1OpeningMidi: number | null = null;
 
     for (let i = 0; i < harmonicMeasures.length; i++) {
       const hm = harmonicMeasures[i];
       const { blueprint } = hm;
 
-      // Give 8-bar pieces a lyrical broken-waltz contrast at the start of A' (bars 5-6)
-      // before returning to crisp oom-pah-pah for the bar 7-8 cadence; 16/32-bar pieces contrast in B
+      // Expressive LH-melody Section B (Chopin / Brahms style)
+      if (blueprint.handRole === 'lh-melody') {
+        const res = realizeWaltzLhMelodyBar(hm, keyKey, prevLhMelPitch, prevRhAccomp, difficulty);
+        prevLhMelPitch = res.nextLhMelPitch;
+        prevRhAccomp = res.nextRhAccomp;
+        prevRhPitch = getLastPitch(res.trebleNotes) || prevRhPitch;
+
+        measures.push({
+          measureNumber: hm.measureNumber,
+          trebleNotes: res.trebleNotes,
+          bassNotes: res.bassNotes,
+          timeSignature: i === 0 ? timeSignature : undefined
+        });
+        continue;
+      }
+
       const isShortPiece = harmonicMeasures.length === 8;
       const useBrokenLh =
         blueprint.sectionId === 'B' ||
@@ -685,34 +779,44 @@ export const waltzStyle: StyleRealizer = {
 
       const lhTexture: WaltzLhTexture = useBrokenLh ? 'brokenWaltz' : 'oomPahPah';
       const enableRhDyads =
-        difficulty >= 2 && (blueprint.sectionId === 'B' || blueprint.sectionId === "A'");
+        difficulty >= 2 && (blueprint.sectionId === 'B' || blueprint.sectionId === "A'" || blueprint.sectionId === "A''");
 
-      // Realize Left Hand
       const lhResult = realizeWaltzLhMeasure(
         hm,
         prevBassMidi,
         prevChordVoicing,
         lhTexture,
+        lhChordMax,
         difficulty
       );
       prevBassMidi = lhResult.nextBassMidi;
       prevChordVoicing = lhResult.nextVoicing;
 
-      // Realize Right Hand
+      const lhHighest = getMaxMidi(lhResult.notes);
+      const dynamicRhMin = Math.max(baseRhMin, lhHighest + 2);
+      const registerLift =
+        useRegisterLift && (blueprint.sectionId === "A'" || blueprint.sectionId === "A''") ? 5 : 0;
+
       let trebleNotes: NoteData[];
       if (blueprint.isFinal || blueprint.motivicRole === 'cadence') {
-        trebleNotes = realizeWaltzCadenceRh(hm, keyKey, prevRhPitch, difficulty, rhMaxMidi);
+        trebleNotes = realizeWaltzCadenceRh(hm, keyKey, prevRhPitch, difficulty, dynamicRhMin, rhMaxMidi);
       } else if (blueprint.motivicRole === 'continuation') {
         trebleNotes = realizeWaltzContinuationRh(
           hm,
           keyKey,
           prevRhPitch,
           difficulty,
+          dynamicRhMin,
           rhMaxMidi,
           enableRhDyads
         );
       } else {
-        const activeMotif = blueprint.sectionId === 'B' ? motifB : motifA;
+        const activeMotif =
+          blueprint.sectionId === 'B'
+            ? motifB
+            : blueprint.sectionId === "A'" && blueprint.phrasePos === 1 && difficulty >= 2
+              ? motifAprime
+              : motifA;
         trebleNotes = realizeWaltzMotifRh(
           activeMotif,
           hm,
@@ -720,8 +824,10 @@ export const waltzStyle: StyleRealizer = {
           prevRhPitch,
           phrase1OpeningMidi,
           difficulty,
+          dynamicRhMin,
           rhMaxMidi,
-          enableRhDyads
+          enableRhDyads,
+          registerLift
         );
       }
 

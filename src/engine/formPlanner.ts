@@ -1,4 +1,13 @@
-import { CadenceType, MeasureBlueprint, MotivicRole, ResolvedStyleType, SectionId } from './types';
+import {
+  CadenceType,
+  DifficultyLevel,
+  HandRole,
+  MeasureBlueprint,
+  MotivicRole,
+  ResolvedBarCount,
+  ResolvedStyleType,
+  SectionId
+} from './types';
 
 export interface FormPlan {
   formName: string;
@@ -12,6 +21,7 @@ function makeBlueprint(
   phrasePos: number,
   motivicRole: MotivicRole,
   cadenceType: CadenceType,
+  handRole: HandRole,
   energy: number,
   isFinal: boolean
 ): MeasureBlueprint {
@@ -23,17 +33,135 @@ function makeBlueprint(
     phraseLength: 4,
     motivicRole,
     cadenceType,
+    handRole,
     energy,
     isFinal
   };
 }
 
-export function planMusicalForm(length: 8 | 16 | 32, style: ResolvedStyleType): FormPlan {
-  const blueprints: MeasureBlueprint[] = [];
+function defaultHandRoleForStyle(style: ResolvedStyleType): HandRole {
+  if (style === 'baroque') return 'contrapuntal';
+  if (style === 'chorale') return 'homophonic';
+  return 'rh-melody';
+}
 
+function supportsLhMelodyContrast(style: ResolvedStyleType): boolean {
+  return style === 'alberti' || style === 'waltz' || style === 'barcarolle' || style === 'pop';
+}
+
+export function planMusicalForm(
+  length: ResolvedBarCount,
+  style: ResolvedStyleType,
+  difficulty: DifficultyLevel = 2
+): FormPlan {
+  const blueprints: MeasureBlueprint[] = [];
+  const baseHandRole = defaultHandRoleForStyle(style);
+
+  // Decide whether Section B features an idiomatic Left-Hand melody with Right-Hand accompaniment
+  const useLhMelodyInB =
+    length >= 16 &&
+    supportsLhMelodyContrast(style) &&
+    ((difficulty === 2 && Math.random() < 0.35) || (difficulty === 3 && Math.random() < 0.55));
+
+  // --- Authentic 12-Bar Blues Form (3 phrases x 4 bars) ---
+  if (length === 12) {
+    const formName = '12-Bar Blues Form';
+    const energies = [
+      0.4, 0.45, 0.52, 0.48, // Bars 1-4: I7 statement
+      0.62, 0.72, 0.65, 0.58, // Bars 5-8: IV7 lift -> I7
+      0.85, 0.78, 0.65, 0.42 // Bars 9-12: V7/ii-V turnaround -> tonic resolution
+    ];
+    for (let i = 0; i < 12; i++) {
+      const phraseIndex = Math.floor(i / 4);
+      const phrasePos = i % 4;
+      const isFinal = i === 11;
+      const sectionId: SectionId = phraseIndex === 0 ? 'A' : phraseIndex === 1 ? 'B' : "A'";
+
+      let motivicRole: MotivicRole;
+      if (sectionId === 'B') {
+        motivicRole =
+          phrasePos === 0 ? 'contrast' : phrasePos === 1 ? 'sequence' : phrasePos === 2 ? 'continuation' : 'cadence';
+      } else {
+        motivicRole =
+          phrasePos === 0 ? 'statement' : phrasePos === 1 ? 'sequence' : phrasePos === 2 ? 'continuation' : 'cadence';
+      }
+
+      let cadenceType: CadenceType = 'none';
+      if (phrasePos === 3) {
+        cadenceType = isFinal ? 'authentic' : 'half';
+      }
+
+      blueprints.push(
+        makeBlueprint(
+          i + 1,
+          sectionId,
+          phraseIndex,
+          phrasePos,
+          motivicRole,
+          cadenceType,
+          baseHandRole,
+          energies[i],
+          isFinal
+        )
+      );
+    }
+    return { formName, blueprints };
+  }
+
+  // --- Authentic 24-Bar Blues Form (Two 12-Bar Choruses) ---
+  if (length === 24) {
+    const formName = '24-Bar Blues (Two Choruses)';
+    const energies = [
+      // Chorus 1 (Page 1: bars 1-12)
+      0.38, 0.44, 0.5, 0.46,
+      0.58, 0.66, 0.6, 0.54,
+      0.74, 0.7, 0.62, 0.55,
+      // Chorus 2 (Page 2: bars 13-24)
+      0.52, 0.58, 0.66, 0.6,
+      0.72, 0.82, 0.76, 0.68,
+      0.9, 0.82, 0.68, 0.42
+    ];
+    const sectionByPhrase: SectionId[] = ['A', 'B', "A'", "A'", 'B', "A''"];
+    for (let i = 0; i < 24; i++) {
+      const phraseIndex = Math.floor(i / 4);
+      const phrasePos = i % 4;
+      const isFinal = i === 23;
+      const sectionId = sectionByPhrase[phraseIndex];
+
+      let motivicRole: MotivicRole;
+      if (sectionId === 'B') {
+        motivicRole =
+          phrasePos === 0 ? 'contrast' : phrasePos === 1 ? 'sequence' : phrasePos === 2 ? 'continuation' : 'cadence';
+      } else {
+        motivicRole =
+          phrasePos === 0 ? 'statement' : phrasePos === 1 ? 'sequence' : phrasePos === 2 ? 'continuation' : 'cadence';
+      }
+
+      let cadenceType: CadenceType = 'none';
+      if (phrasePos === 3) {
+        cadenceType = isFinal ? 'authentic' : 'half';
+      }
+
+      blueprints.push(
+        makeBlueprint(
+          i + 1,
+          sectionId,
+          phraseIndex,
+          phrasePos,
+          motivicRole,
+          cadenceType,
+          baseHandRole,
+          energies[i],
+          isFinal
+        )
+      );
+    }
+    return { formName, blueprints };
+  }
+
+  // --- 8-Bar Short Drill Form ---
   if (length === 8) {
-    // 8 bars: Parallel Period (a + a') or Musical Sentence (a + a' + cont + cad)
-    const useSentence = style !== 'blues' && Math.random() < 0.4;
+    const useSentence = style !== 'blues' && Math.random() < 0.45;
     const formName =
       style === 'blues'
         ? '8-Bar Blues Form'
@@ -52,7 +180,6 @@ export function planMusicalForm(length: 8 | 16 | 32, style: ResolvedStyleType): 
       let energy: number;
 
       if (useSentence) {
-        // Bars 1-2: statement + sequence; Bars 3-4: continuation; Bars 5-7: drive; Bar 8: cadence
         if (i === 0) motivicRole = 'statement';
         else if (i === 1) motivicRole = 'sequence';
         else if (i === 2) motivicRole = 'statement';
@@ -66,7 +193,6 @@ export function planMusicalForm(length: 8 | 16 | 32, style: ResolvedStyleType): 
         }
         energy = [0.35, 0.45, 0.55, 0.5, 0.65, 0.8, 0.85, 0.4][i];
       } else {
-        // Parallel Period: 4-bar Antecedent (HC) + 4-bar Consequent (PAC)
         if (phrasePos === 0) motivicRole = 'statement';
         else if (phrasePos === 1) motivicRole = 'sequence';
         else if (phrasePos === 2) motivicRole = 'continuation';
@@ -78,16 +204,27 @@ export function planMusicalForm(length: 8 | 16 | 32, style: ResolvedStyleType): 
       }
 
       blueprints.push(
-        makeBlueprint(i + 1, sectionId, phraseIndex, phrasePos, motivicRole, cadenceType, energy, isFinal)
+        makeBlueprint(
+          i + 1,
+          sectionId,
+          phraseIndex,
+          phrasePos,
+          motivicRole,
+          cadenceType,
+          baseHandRole,
+          energy,
+          isFinal
+        )
       );
     }
 
     return { formName, blueprints };
   }
 
+  // --- 16-Bar Standard 1-Page Study ---
   if (length === 16) {
-    // 16 bars: Rounded Binary (A [8] + B [4] + A' [4]) or Double Period (A [8] + A' [8])
-    const useRoundedBinary = Math.random() < 0.65;
+    // Always use Rounded Binary when LH-melody B contrast is active so Section B exists
+    const useRoundedBinary = useLhMelodyInB || Math.random() < 0.72;
     const formName =
       style === 'blues'
         ? '16-Bar Blues / Turnaround'
@@ -109,9 +246,11 @@ export function planMusicalForm(length: 8 | 16 | 32, style: ResolvedStyleType): 
 
       let motivicRole: MotivicRole;
       if (sectionId === 'B') {
-        motivicRole = phrasePos === 0 ? 'contrast' : phrasePos === 1 ? 'sequence' : phrasePos === 2 ? 'continuation' : 'cadence';
+        motivicRole =
+          phrasePos === 0 ? 'contrast' : phrasePos === 1 ? 'sequence' : phrasePos === 2 ? 'continuation' : 'cadence';
       } else {
-        motivicRole = phrasePos === 0 ? 'statement' : phrasePos === 1 ? 'sequence' : phrasePos === 2 ? 'continuation' : 'cadence';
+        motivicRole =
+          phrasePos === 0 ? 'statement' : phrasePos === 1 ? 'sequence' : phrasePos === 2 ? 'continuation' : 'cadence';
       }
 
       let cadenceType: CadenceType = 'none';
@@ -122,22 +261,35 @@ export function planMusicalForm(length: 8 | 16 | 32, style: ResolvedStyleType): 
         else cadenceType = 'authentic';
       }
 
+      const handRole: HandRole =
+        sectionId === 'B' && useLhMelodyInB ? 'lh-melody' : baseHandRole;
+
       const energyMap = [
         0.35, 0.45, 0.55, 0.45, // Phrase 1 (A)
         0.45, 0.55, 0.7, 0.5, // Phrase 2 (A)
-        0.65, 0.75, 0.9, 0.7, // Phrase 3 (B / climax)
-        0.55, 0.65, 0.8, 0.4 // Phrase 4 (A' resolution)
+        0.65, 0.75, 0.9, 0.7, // Phrase 3 (B / contrast or climax)
+        0.55, 0.65, 0.82, 0.4 // Phrase 4 (A' resolution)
       ];
 
       blueprints.push(
-        makeBlueprint(i + 1, sectionId, phraseIndex, phrasePos, motivicRole, cadenceType, energyMap[i], isFinal)
+        makeBlueprint(
+          i + 1,
+          sectionId,
+          phraseIndex,
+          phrasePos,
+          motivicRole,
+          cadenceType,
+          handRole,
+          energyMap[i],
+          isFinal
+        )
       );
     }
 
     return { formName, blueprints };
   }
 
-  // 32 bars: Classic AABA Song Form (A [8] + A' [8] + B [8] + A'' [8])
+  // --- 32-Bar Extended 2-Page Study (A – A′ – B – A″) ---
   const formName = 'Song Form (A – A′ – B – A″)';
   const sectionByPhrase: SectionId[] = ['A', 'A', "A'", "A'", 'B', 'B', "A''", "A''"];
   const phraseEnergies = [
@@ -159,9 +311,11 @@ export function planMusicalForm(length: 8 | 16 | 32, style: ResolvedStyleType): 
 
     let motivicRole: MotivicRole;
     if (sectionId === 'B') {
-      motivicRole = phrasePos === 0 ? 'contrast' : phrasePos === 1 ? 'sequence' : phrasePos === 2 ? 'continuation' : 'cadence';
+      motivicRole =
+        phrasePos === 0 ? 'contrast' : phrasePos === 1 ? 'sequence' : phrasePos === 2 ? 'continuation' : 'cadence';
     } else {
-      motivicRole = phrasePos === 0 ? 'statement' : phrasePos === 1 ? 'sequence' : phrasePos === 2 ? 'continuation' : 'cadence';
+      motivicRole =
+        phrasePos === 0 ? 'statement' : phrasePos === 1 ? 'sequence' : phrasePos === 2 ? 'continuation' : 'cadence';
     }
 
     let cadenceType: CadenceType = 'none';
@@ -171,6 +325,10 @@ export function planMusicalForm(length: 8 | 16 | 32, style: ResolvedStyleType): 
       else cadenceType = 'half';
     }
 
+    // In 32-bar form, optionally give the first 4-bar B phrase (bars 17-20, start of Page 2!) to LH melody
+    const handRole: HandRole =
+      useLhMelodyInB && phraseIndex === 4 ? 'lh-melody' : baseHandRole;
+
     blueprints.push(
       makeBlueprint(
         i + 1,
@@ -179,6 +337,7 @@ export function planMusicalForm(length: 8 | 16 | 32, style: ResolvedStyleType): 
         phrasePos,
         motivicRole,
         cadenceType,
+        handRole,
         phraseEnergies[phraseIndex][phrasePos],
         isFinal
       )

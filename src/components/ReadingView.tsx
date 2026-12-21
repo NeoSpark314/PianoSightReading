@@ -81,12 +81,21 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
   const [isFullscreen, setIsFullscreen] = useState(!!document.fullscreenElement);
   const [showToolbar, setShowToolbar] = useState(true);
   const [zoomScale, setZoomScale] = useState<number>(getInitialZoomScale);
+  const [currentPage, setCurrentPage] = useState<number>(0);
 
-  const canGoPrev = historyIndex > 0;
+  const pageRanges =
+    currentPieceResult.piece.pageRanges && currentPieceResult.piece.pageRanges.length > 0
+      ? currentPieceResult.piece.pageRanges
+      : [{ startIdx: 0, endIdx: currentPieceResult.piece.measures.length - 1 }];
+  const totalPages = pageRanges.length;
+  const safePage = Math.min(currentPage, totalPages - 1);
 
-  // Apply responsive layout & render on the existing OSMD instance
+  const canGoLeft = safePage > 0 || historyIndex > 0;
+  const hasNextPage = safePage < totalPages - 1;
+
+  // Apply responsive layout & page slice on the existing OSMD instance
   const applyLayoutAndRender = useCallback(
-    (scale: number) => {
+    (scale: number, pageIdx: number) => {
       const osmd = osmdInstanceRef.current;
       const container = osmdContainerRef.current;
       if (!osmd || !container || !isLoadedRef.current) return;
@@ -94,13 +103,24 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
       const width = container.clientWidth;
       if (width <= 0) return;
 
+      const range =
+        pageRanges[Math.min(pageIdx, pageRanges.length - 1)] || {
+          startIdx: 0,
+          endIdx: currentPieceResult.piece.measures.length - 1
+        };
+
       const { zoom, measuresPerSystem } = computeResponsiveLayout(width, scale);
       osmd.EngravingRules.RenderXMeasuresPerLineAkaSystem = measuresPerSystem;
+      osmd.EngravingRules.MinMeasureToDrawIndex = range.startIdx;
+      osmd.EngravingRules.MaxMeasureToDrawIndex = range.endIdx;
+      // Keep Number bounds at 0 so OSMD's ImplicitMeasure pickup branch never overrides our exact 0-based indices
+      osmd.EngravingRules.MinMeasureToDrawNumber = 0;
+      osmd.EngravingRules.MaxMeasureToDrawNumber = 0;
       osmd.zoom = zoom;
       osmd.render();
       lastRenderedWidthRef.current = width;
     },
-    []
+    [pageRanges, currentPieceResult.piece.measures.length]
   );
 
   // 1. Create OSMD instance ONCE on mount and clean up on unmount
@@ -157,20 +177,21 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
     };
   }, []);
 
-  // 2. Load new MusicXML whenever the piece changes (with stale-load cancellation)
+  // 2. Load new MusicXML whenever the piece changes (resetting to Page 1)
   useEffect(() => {
     const osmd = osmdInstanceRef.current;
     if (!osmd) return;
 
     let cancelled = false;
     isLoadedRef.current = false;
+    setCurrentPage(0);
 
     osmd
       .load(currentPieceResult.musicXml)
       .then(() => {
         if (cancelled) return;
         isLoadedRef.current = true;
-        applyLayoutAndRender(zoomScale);
+        applyLayoutAndRender(zoomScale, 0);
         if (scrollContainerRef.current) {
           scrollContainerRef.current.scrollTop = 0;
         }
@@ -185,11 +206,11 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
     return () => {
       cancelled = true;
     };
-    // Intentionally exclude zoomScale here so zoom adjustments re-render without reloading XML
+    // Intentionally exclude zoomScale so zoom adjustments re-render without reloading XML
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentPieceResult, applyLayoutAndRender]);
+  }, [currentPieceResult]);
 
-  // 3. Re-render when user adjusts zoom scale
+  // 3. Re-render when user turns a page or adjusts zoom scale
   useEffect(() => {
     try {
       localStorage.setItem(ZOOM_STORAGE_KEY, String(zoomScale));
@@ -197,11 +218,15 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
       // Ignore storage errors
     }
     if (isLoadedRef.current) {
-      applyLayoutAndRender(zoomScale);
+      applyLayoutAndRender(zoomScale, safePage);
+      if (scrollContainerRef.current) {
+        scrollContainerRef.current.scrollTop = 0;
+      }
+      isNavigatingRef.current = false;
     }
-  }, [zoomScale, applyLayoutAndRender]);
+  }, [zoomScale, safePage, applyLayoutAndRender]);
 
-  // 4. Debounced ResizeObserver on container width (ignores Android vertical address-bar jitter)
+  // 4. Debounced ResizeObserver on container width
   useEffect(() => {
     const container = osmdContainerRef.current;
     if (!container) return;
@@ -212,7 +237,7 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
       if (Math.abs(currentWidth - lastRenderedWidthRef.current) < 4) return;
       window.clearTimeout(timer);
       timer = window.setTimeout(() => {
-        applyLayoutAndRender(zoomScale);
+        applyLayoutAndRender(zoomScale, safePage);
       }, 150);
     };
 
@@ -223,7 +248,7 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
       window.clearTimeout(timer);
       observer.disconnect();
     };
-  }, [zoomScale, applyLayoutAndRender]);
+  }, [zoomScale, safePage, applyLayoutAndRender]);
 
   // 5. Screen Wake Lock so the tablet stays awake on a music stand
   useEffect(() => {
@@ -275,22 +300,32 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
   }, []);
 
   const triggerLeftAction = useCallback(() => {
-    if (!canGoPrev || isNavigatingRef.current) return;
+    if (!canGoLeft || isNavigatingRef.current) return;
     isNavigatingRef.current = true;
 
     setLeftTouchFlash(true);
-    window.setTimeout(() => setLeftTouchFlash(false), 200);
-    onGeneratePrev();
-  }, [canGoPrev, onGeneratePrev]);
+    window.setTimeout(() => setLeftTouchFlash(false), 180);
+
+    if (safePage > 0) {
+      setCurrentPage(safePage - 1);
+    } else {
+      onGeneratePrev();
+    }
+  }, [canGoLeft, safePage, onGeneratePrev]);
 
   const triggerRightAction = useCallback(() => {
     if (isNavigatingRef.current) return;
     isNavigatingRef.current = true;
 
     setRightTouchFlash(true);
-    window.setTimeout(() => setRightTouchFlash(false), 200);
-    onGenerateNext();
-  }, [onGenerateNext]);
+    window.setTimeout(() => setRightTouchFlash(false), 180);
+
+    if (hasNextPage) {
+      setCurrentPage(safePage + 1);
+    } else {
+      onGenerateNext();
+    }
+  }, [hasNextPage, safePage, onGenerateNext]);
 
   const adjustZoom = useCallback((delta: number) => {
     setZoomScale(prev => {
@@ -359,18 +394,24 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      {/* Edge Touch Zones (Leaves center unobstructed for scrolling & toolbar toggle) */}
+      {/* Edge Touch Zones (Single-tap page turns & piece navigation) */}
       <div
-        className={`touch-zone-left ${leftTouchFlash ? 'touch-flash' : ''} ${!canGoPrev ? 'touch-zone-disabled' : ''}`}
+        className={`touch-zone-left ${leftTouchFlash ? 'touch-flash' : ''} ${!canGoLeft ? 'touch-zone-disabled' : ''}`}
         onClick={triggerLeftAction}
-        title={canGoPrev ? 'Tap left edge for previous piece' : undefined}
-        aria-label="Previous piece"
+        title={
+          safePage > 0
+            ? 'Tap left edge for previous page'
+            : canGoLeft
+              ? 'Tap left edge for previous piece'
+              : undefined
+        }
+        aria-label={safePage > 0 ? 'Previous page' : 'Previous piece'}
       />
       <div
         className={`touch-zone-right ${rightTouchFlash ? 'touch-flash' : ''}`}
         onClick={triggerRightAction}
-        title="Tap right edge for next piece"
-        aria-label="Next piece"
+        title={hasNextPage ? 'Tap right edge to turn page' : 'Tap right edge for next piece'}
+        aria-label={hasNextPage ? 'Next page' : 'Next piece'}
       />
 
       {/* Auto-Hiding Floating Control Bar */}
@@ -384,9 +425,9 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
         <button
           className="icon-btn"
           onClick={triggerLeftAction}
-          disabled={!canGoPrev}
-          title="Previous Piece"
-          aria-label="Previous Piece"
+          disabled={!canGoLeft}
+          title={safePage > 0 ? 'Previous Page' : 'Previous Piece'}
+          aria-label={safePage > 0 ? 'Previous Page' : 'Previous Piece'}
         >
           <ChevronLeft size={19} />
         </button>
@@ -396,13 +437,14 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
           title={currentPieceResult.piece.pedagogicalTags.join(' · ')}
         >
           #{historyIndex + 1} · {currentPieceResult.piece.keyName} · L{currentPieceResult.piece.difficulty}
+          {totalPages > 1 ? ` · p. ${safePage + 1}/${totalPages}` : ''}
         </span>
 
         <button
           className="icon-btn"
           onClick={triggerRightAction}
-          title="Next Piece"
-          aria-label="Next Piece"
+          title={hasNextPage ? 'Turn Page' : 'Next Piece'}
+          aria-label={hasNextPage ? 'Turn Page' : 'Next Piece'}
         >
           <ChevronRight size={19} />
         </button>
@@ -446,11 +488,28 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
         className="osmd-paper-sheet"
         onClick={() => setShowToolbar(prev => !prev)}
       >
-        <header className="score-header">
-          <h1 className="score-title">{currentPieceResult.piece.title}</h1>
-          <p className="score-subtitle">{currentPieceResult.piece.composer}</p>
-        </header>
+        {safePage === 0 ? (
+          <header className="score-header">
+            <h1 className="score-title">{currentPieceResult.piece.title}</h1>
+            <p className="score-subtitle">{currentPieceResult.piece.composer}</p>
+          </header>
+        ) : (
+          <header className="score-running-header">
+            <span>{currentPieceResult.piece.title}</span>
+            <span>Page {safePage + 1} of {totalPages}</span>
+          </header>
+        )}
+
         <div ref={osmdContainerRef} style={{ width: '100%' }} />
+
+        {totalPages > 1 && (
+          <footer className="score-page-footer">
+            <span>
+              Page {safePage + 1} of {totalPages}
+              {hasNextPage ? ' · Tap right margin to turn page' : ' · Tap right margin for next study'}
+            </span>
+          </footer>
+        )}
       </div>
     </div>
   );
