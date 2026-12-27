@@ -1,4 +1,4 @@
-import { chooseReturn, popPhrases, phraseBar } from './phrases';
+import { popPhrases, developPhrase } from './phrases';
 import {
   ArticulationType,
   ChordDefinition,
@@ -960,7 +960,6 @@ export const popStyle: StyleRealizer = {
     const motifA = pick(primaryPool.length > 0 ? primaryPool : eligibleMotifs);
     const contrastPool = eligibleMotifs.filter(m => m.id !== motifA.id);
     const motifB = contrastPool.length > 0 ? pick(contrastPool) : motifA;
-    const motifAprime = chooseReturn(motifA, motifB, contrastPool);
 
     const verseLh: PopLhTexture =
       difficulty === 1
@@ -1037,13 +1036,9 @@ export const popStyle: StyleRealizer = {
           enableChorusDyads
         );
       } else {
-        const activeMotif = isChorusLift
-          ? motifB
-          : blueprint.sectionId === "A'" && blueprint.phrasePos === 1 && difficulty >= 2
-            ? motifAprime
-            : motifA;
+        const activeMotif = isChorusLift ? motifB : motifA;
         trebleNotes = realizePopMotifRh(
-          phraseBar(activeMotif, blueprint.phrasePos),
+          developPhrase(activeMotif, blueprint, timeSignature),
           hm,
           keyKey,
           prevRhPitch,

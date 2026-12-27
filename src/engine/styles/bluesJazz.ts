@@ -1,4 +1,4 @@
-import { bluesPhrases, phraseBar } from './phrases';
+import { bluesPhrases, developPhrase } from './phrases';
 import {
   ArticulationType,
   ChordDefinition,
@@ -1015,7 +1015,7 @@ export const bluesJazzStyle: StyleRealizer = {
       } else {
         const activeMotif = isCompingSection ? motifB : motifA;
         trebleNotes = realizeBluesMotifRh(
-          phraseBar(activeMotif, blueprint.phrasePos),
+          developPhrase(activeMotif, blueprint, timeSignature),
           hm,
           keyKey,
           prevRhPitch,

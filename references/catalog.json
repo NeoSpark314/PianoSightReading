@@ -321,6 +321,1334 @@
           "sha256": "5802613dedb30041f5045b3f16bb31e336a7acaedd2d0764121537fa5ab95816"
         }
       ]
+    },
+    {
+      "id": "burgmuller-op100-01",
+      "composer": "Friedrich Burgmüller",
+      "title": "La Candeur",
+      "meter": "4/4",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Bas Wassink",
+        "license": "Public Domain",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=202",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/BurgmullerJFF/O100/25EF-01/"
+      },
+      "patterns": [
+        {
+          "patternId": "sincerity",
+          "style": "alberti",
+          "measures": [
+            1,
+            2
+          ],
+          "adaptation": "Repeat a descending four-note cell and sustain the answer."
+        }
+      ],
+      "files": [
+        {
+          "name": "25EF-01-a4.pdf",
+          "format": "pdf",
+          "bytes": 64659,
+          "sha256": "d65e0d8132da464b7c2f1e2f1c7b649946f89b8596b95e7373c454d0d223d319"
+        },
+        {
+          "name": "25EF-01.ly",
+          "format": "lilypond",
+          "bytes": 3594,
+          "sha256": "d1720877ca1b813148cb3c09cc0f26ca5e88c63aab321d2765efde0dd91ec6d6"
+        },
+        {
+          "name": "25EF-01.mid",
+          "format": "midi",
+          "bytes": 2564,
+          "sha256": "ad185dbf3cb7e3e187cbe6e38c5ead706cf375b9d441f7191429027436b2a8e4"
+        }
+      ]
+    },
+    {
+      "id": "burgmuller-op100-02",
+      "composer": "Friedrich Burgmüller",
+      "title": "l'Arabesque",
+      "meter": "2/4",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Bas Wassink",
+        "license": "Public Domain",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=203",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/BurgmullerJFF/O100/25EF-02/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "25EF-02-a4.pdf",
+          "format": "pdf",
+          "bytes": 66907,
+          "sha256": "38e77d34af818774ff888a7ba64637b8820b0ace4e7ece5aa67c0d157cd2a661"
+        },
+        {
+          "name": "25EF-02.ly",
+          "format": "lilypond",
+          "bytes": 3921,
+          "sha256": "9ee203a6c2059700b10d45a7a1fd7a122803793af9a2e328d634bee538819a94"
+        },
+        {
+          "name": "25EF-02.mid",
+          "format": "midi",
+          "bytes": 2643,
+          "sha256": "9b689a9b3f178e7bb2b5899d0559e223e9d8de7081d83fc087760ac2b4d378e1"
+        }
+      ]
+    },
+    {
+      "id": "burgmuller-op100-03",
+      "composer": "Friedrich Burgmüller",
+      "title": "La Pastorale",
+      "meter": "6/8",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Bas Wassink",
+        "license": "Public Domain",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=218",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/BurgmullerJFF/O100/25EF-03/"
+      },
+      "patterns": [
+        {
+          "patternId": "pastorale",
+          "style": "barcarolle",
+          "measures": [
+            1,
+            2
+          ],
+          "adaptation": "Preserve the two compound pulses, then lengthen the response."
+        }
+      ],
+      "files": [
+        {
+          "name": "25EF-03-a4.pdf",
+          "format": "pdf",
+          "bytes": 67060,
+          "sha256": "278500ead2c9f578a6a7158fd382ecf7210cc89cf063b643026661044bddd43c"
+        },
+        {
+          "name": "25EF-03.ly",
+          "format": "lilypond",
+          "bytes": 4125,
+          "sha256": "be3b90be0fcfe7d92e34ef189cb633f7007e38ea8d5f290e4c3e5a988f097c81"
+        },
+        {
+          "name": "25EF-03.mid",
+          "format": "midi",
+          "bytes": 3416,
+          "sha256": "192500ee12358537bf92811064ee4ad0b680c78302d5762175a3c32fe573a577"
+        }
+      ]
+    },
+    {
+      "id": "burgmuller-op100-04",
+      "composer": "Friedrich Burgmüller",
+      "title": "La Petite Réunion",
+      "meter": "4/4",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Bas Wassink",
+        "license": "Public Domain",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=219",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/BurgmullerJFF/O100/25EF-04/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "25EF-04-a4.pdf",
+          "format": "pdf",
+          "bytes": 68505,
+          "sha256": "42fa49948bbe6f04583b6a660fe7ee8c4743474ce0ee8ce5e757839b6765c26a"
+        },
+        {
+          "name": "25EF-04.ly",
+          "format": "lilypond",
+          "bytes": 4336,
+          "sha256": "97c25bd304d8972a6aca488d2f61b52b4cb229c17bcec14b5922bb4d92f6aeee"
+        },
+        {
+          "name": "25EF-04.mid",
+          "format": "midi",
+          "bytes": 3860,
+          "sha256": "c88010cace8858c30ca95e3075cf5e4afdde19b5ad7c37cceb96159f6c55326c"
+        }
+      ]
+    },
+    {
+      "id": "burgmuller-op100-05",
+      "composer": "Friedrich Burgmüller",
+      "title": "Innocence",
+      "meter": "3/4",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Bas Wassink",
+        "license": "Public Domain",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=214",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/BurgmullerJFF/O100/25EF-05/"
+      },
+      "patterns": [
+        {
+          "patternId": "innocence",
+          "style": "waltz",
+          "measures": [
+            1,
+            2
+          ],
+          "adaptation": "Reduce running sixteenths to eighths, retaining the resting answer."
+        }
+      ],
+      "files": [
+        {
+          "name": "25EF-05-a4.pdf",
+          "format": "pdf",
+          "bytes": 64189,
+          "sha256": "a94740fa90a20752564b103456b6bae941cd65c0539bbab2db239e08b20e7301"
+        },
+        {
+          "name": "25EF-05.ly",
+          "format": "lilypond",
+          "bytes": 3320,
+          "sha256": "f19c5f5986cfc75d56263a4cab98eac7d3927c10bce75917766e49351280286a"
+        },
+        {
+          "name": "25EF-05.mid",
+          "format": "midi",
+          "bytes": 2139,
+          "sha256": "39768b50abb623d24986b0e3993518ca92a6f1340d6154fc092f218cb6b97fee"
+        }
+      ]
+    },
+    {
+      "id": "burgmuller-op100-06",
+      "composer": "Friedrich Burgmüller",
+      "title": "Progrès",
+      "meter": "4/4",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Bas Wassink",
+        "license": "Public Domain",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=215",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/BurgmullerJFF/O100/25EF-06/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "25EF-06-a4.pdf",
+          "format": "pdf",
+          "bytes": 64932,
+          "sha256": "cb1f238292b6164eeff7425aea36ce3ffbc07cbb734d7aaa0dab5c9176d02fa8"
+        },
+        {
+          "name": "25EF-06.ly",
+          "format": "lilypond",
+          "bytes": 3303,
+          "sha256": "e3f05f6bd21543333f1843d1f024f721bba34f63699de71e09def1d0d6f5ad61"
+        },
+        {
+          "name": "25EF-06.mid",
+          "format": "midi",
+          "bytes": 2148,
+          "sha256": "d28e280d333d8a97262a4ffeba00fab251d382cd9a17e45a517d6613cb03f722"
+        }
+      ]
+    },
+    {
+      "id": "burgmuller-op100-07",
+      "composer": "Friedrich Burgmüller",
+      "title": "Le Courant Limpide",
+      "meter": "4/4",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Bas Wassink",
+        "license": "Public Domain",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=216",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/BurgmullerJFF/O100/25EF-07/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "25EF-07-a4.pdf",
+          "format": "pdf",
+          "bytes": 64435,
+          "sha256": "ebf5caf9766509f518f848863e712266b253aabf3a664e8d0f7ed7725d48b72d"
+        },
+        {
+          "name": "25EF-07.ly",
+          "format": "lilypond",
+          "bytes": 3964,
+          "sha256": "c53e24fd09d82f95c34684bbcc51e5a59378d0263a2ee92a6f8e1ab997c1ce18"
+        },
+        {
+          "name": "25EF-07.mid",
+          "format": "midi",
+          "bytes": 2293,
+          "sha256": "9547c21afbaa004cd95174752098bf6997a541d97759d2ef34f499432c5ecab5"
+        }
+      ]
+    },
+    {
+      "id": "burgmuller-op100-08",
+      "composer": "Friedrich Burgmüller",
+      "title": "La Gracieuse",
+      "meter": "3/4",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Bas Wassink",
+        "license": "Public Domain",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=217",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/BurgmullerJFF/O100/25EF-08/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "25EF-08-a4.pdf",
+          "format": "pdf",
+          "bytes": 65753,
+          "sha256": "69b7e2e74694d81603eb75ac683aff68d3b12471e8c2dccc662630cb98acaee4"
+        },
+        {
+          "name": "25EF-08.ly",
+          "format": "lilypond",
+          "bytes": 3772,
+          "sha256": "67a2b204b7a4757522fcdc67adf368df923cd2f9208da4bde7548b3365f73f7a"
+        },
+        {
+          "name": "25EF-08.mid",
+          "format": "midi",
+          "bytes": 2958,
+          "sha256": "f103bc6cb67cdbbad517170d6a7c51428e9a8481c74eec10258ea34a58b832fd"
+        }
+      ]
+    },
+    {
+      "id": "burgmuller-op100-09",
+      "composer": "Friedrich Burgmüller",
+      "title": "La Chasse",
+      "meter": "6/8",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Bas Wassink",
+        "license": "Public Domain",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=220",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/BurgmullerJFF/O100/25EF-09/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "25EF-09-a4.pdf",
+          "format": "pdf",
+          "bytes": 77350,
+          "sha256": "819b7c94b1a0c61583b1977b0144fa41bcfb3ff6c0530e23bf2fc0034de5fcbf"
+        },
+        {
+          "name": "25EF-09.ly",
+          "format": "lilypond",
+          "bytes": 5534,
+          "sha256": "dffb7f9c2d2b3f4a1fbcc24c1e6854909143188e5bea4f96be06f75599feaa89"
+        },
+        {
+          "name": "25EF-09.mid",
+          "format": "midi",
+          "bytes": 5072,
+          "sha256": "eb2d52c7df1681e23b8dc258d6933060984c7013d32c1a140c121fda48801848"
+        }
+      ]
+    },
+    {
+      "id": "burgmuller-op100-10",
+      "composer": "Friedrich Burgmüller",
+      "title": "Tendre Fleur",
+      "meter": "4/4",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Bas Wassink",
+        "license": "Public Domain",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=221",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/BurgmullerJFF/O100/25EF-10/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "25EF-10-a4.pdf",
+          "format": "pdf",
+          "bytes": 70203,
+          "sha256": "4f1ad5a19a76b69f5aebabc621258fbd4aac9abdbf4a34c1a6bc457f386807dd"
+        },
+        {
+          "name": "25EF-10.ly",
+          "format": "lilypond",
+          "bytes": 3786,
+          "sha256": "facd4daa13d8b44afb23aa69c21149d4249f2befa99cb83b449b8254a66327f9"
+        },
+        {
+          "name": "25EF-10.mid",
+          "format": "midi",
+          "bytes": 2773,
+          "sha256": "58dd9eec57bfcb7fb8a924530e8f6c1e1599a02fc10cc4f79ae6d1ef6e2a0c85"
+        }
+      ]
+    },
+    {
+      "id": "burgmuller-op100-11",
+      "composer": "Friedrich Burgmüller",
+      "title": "La Bergeronnette",
+      "meter": "2/4",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Bas Wassink",
+        "license": "Public Domain",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=222",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/BurgmullerJFF/O100/25EF-11/"
+      },
+      "patterns": [
+        {
+          "patternId": "wagtail",
+          "style": "alberti",
+          "measures": [
+            1,
+            2
+          ],
+          "adaptation": "Alternate descending broken chords with a held response."
+        }
+      ],
+      "files": [
+        {
+          "name": "25EF-11-a4.pdf",
+          "format": "pdf",
+          "bytes": 69949,
+          "sha256": "303f658e2be3029766fa1174af67e7e35191fd0e42a3ad0dc0d76093e9146220"
+        },
+        {
+          "name": "25EF-11.ly",
+          "format": "lilypond",
+          "bytes": 3971,
+          "sha256": "d77672593d1a66f323c9f4a615ebdb9a62ca927c07813acd08b2a2ecabf11fd5"
+        },
+        {
+          "name": "25EF-11.mid",
+          "format": "midi",
+          "bytes": 2432,
+          "sha256": "815d6886a43312608acfe1a8ffbd3b4ff982a8ac857be771dc102b1916d34754"
+        }
+      ]
+    },
+    {
+      "id": "burgmuller-op100-12",
+      "composer": "Friedrich Burgmüller",
+      "title": "L'Adieu",
+      "meter": "4/4",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Bas Wassink",
+        "license": "Public Domain",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=223",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/BurgmullerJFF/O100/25EF-12/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "25EF-12-a4.pdf",
+          "format": "pdf",
+          "bytes": 83460,
+          "sha256": "67ae554980bba36e0b337f8e0096e4a487eec99215ff991aca58639d4dded0a0"
+        },
+        {
+          "name": "25EF-12.ly",
+          "format": "lilypond",
+          "bytes": 5300,
+          "sha256": "e7fdda1ded2cfc8e25645a5bb5235e60edbebb6ba15ba868405dfb61f675c1c6"
+        },
+        {
+          "name": "25EF-12.mid",
+          "format": "midi",
+          "bytes": 5949,
+          "sha256": "4df722747c392323660dc4f9940acbb38af8b9952759d4c5cc7a02cf2e7f5cf8"
+        }
+      ]
+    },
+    {
+      "id": "burgmuller-op100-13",
+      "composer": "Friedrich Burgmüller",
+      "title": "Consolation",
+      "meter": "4/4",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Bas Wassink",
+        "license": "Public Domain",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=224",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/BurgmullerJFF/O100/25EF-13/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "25EF-13-a4.pdf",
+          "format": "pdf",
+          "bytes": 65325,
+          "sha256": "49defcba5ae5471533c98744d4cb7d8ed65ace77673ea6e6ae4e18016fddd252"
+        },
+        {
+          "name": "25EF-13.ly",
+          "format": "lilypond",
+          "bytes": 4097,
+          "sha256": "54f46cb419baa9a7b11faa1bc271450fa811474c883a77ef315aa9792e124066"
+        },
+        {
+          "name": "25EF-13.mid",
+          "format": "midi",
+          "bytes": 2810,
+          "sha256": "e06faed242a40debad24cfd95f0376bbba8ec12f88a75cc6443dc53c9db5eb6e"
+        }
+      ]
+    },
+    {
+      "id": "burgmuller-op100-14",
+      "composer": "Friedrich Burgmüller",
+      "title": "La Styrienne",
+      "meter": "3/4",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Bas Wassink",
+        "license": "Public Domain",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=225",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/BurgmullerJFF/O100/25EF-14/"
+      },
+      "patterns": [
+        {
+          "patternId": "styrian-dance",
+          "style": "waltz",
+          "measures": [
+            5,
+            6
+          ],
+          "adaptation": "Reduce the running gesture and retain separated response beats."
+        }
+      ],
+      "files": [
+        {
+          "name": "25EF-14-a4.pdf",
+          "format": "pdf",
+          "bytes": 68836,
+          "sha256": "166c40d7f8968fa6fe87f2b79db7116d357dfe9a91962a43f58428dbab534e43"
+        },
+        {
+          "name": "25EF-14.ly",
+          "format": "lilypond",
+          "bytes": 5102,
+          "sha256": "8a386d1b6a8e9ca853901aa86a880cffd8a48f7e66612a886be0f70e11c143b5"
+        },
+        {
+          "name": "25EF-14.mid",
+          "format": "midi",
+          "bytes": 3272,
+          "sha256": "99052280f7e0895f4850f7691540ad8931b3f0fec3961ee6ad538faace0190fc"
+        }
+      ]
+    },
+    {
+      "id": "burgmuller-op100-15",
+      "composer": "Friedrich Burgmüller",
+      "title": "Ballade",
+      "meter": "3/8",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Bas Wassink",
+        "license": "Public Domain",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=227",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/BurgmullerJFF/O100/25EF-15/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "25EF-15-a4.pdf",
+          "format": "pdf",
+          "bytes": 77055,
+          "sha256": "96c1dd8bcc4fbc167428800c24e5db41f3e27e2e25e9eb4604bc781fb7d386ca"
+        },
+        {
+          "name": "25EF-15.ly",
+          "format": "lilypond",
+          "bytes": 6137,
+          "sha256": "e3bceaa09399412ae4161955c4885780b4a2e0de5194a24b098fab0c49e7114e"
+        },
+        {
+          "name": "25EF-15.mid",
+          "format": "midi",
+          "bytes": 6911,
+          "sha256": "cfba2544b8049f72bfda038620ff0543e9e1845b6e4d7431e4798f50ce06f716"
+        }
+      ]
+    },
+    {
+      "id": "burgmuller-op100-16",
+      "composer": "Friedrich Burgmüller",
+      "title": "Douce Plainte",
+      "meter": "4/4",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Bas Wassink",
+        "license": "Public Domain",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=228",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/BurgmullerJFF/O100/25EF-16/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "25EF-16-a4.pdf",
+          "format": "pdf",
+          "bytes": 67035,
+          "sha256": "c840a4b536e11ab8a5c4278a1d867f2be76c234d48c6b57855d3fb7a526446ff"
+        },
+        {
+          "name": "25EF-16.ly",
+          "format": "lilypond",
+          "bytes": 3969,
+          "sha256": "a1d4901914dbcc31ef2e2251b816933edaf5018a0d3ced225496633e2ad8a37c"
+        },
+        {
+          "name": "25EF-16.mid",
+          "format": "midi",
+          "bytes": 2599,
+          "sha256": "c2ae841112f76ee00732264d501f9c66df048d7626f61f95883292a8867ece8c"
+        }
+      ]
+    },
+    {
+      "id": "burgmuller-op100-17",
+      "composer": "Friedrich Burgmüller",
+      "title": "La Babillarde",
+      "meter": "3/8",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Bas Wassink",
+        "license": "Public Domain",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=229",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/BurgmullerJFF/O100/25EF-17/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "25EF-17-a4.pdf",
+          "format": "pdf",
+          "bytes": 66936,
+          "sha256": "babe300ced7e46b45945d3266fe0e8a20b7f589c4fcc01b0a97fcc843afddf08"
+        },
+        {
+          "name": "25EF-17.ly",
+          "format": "lilypond",
+          "bytes": 3924,
+          "sha256": "d8d420be806e58de50c4340efa70bce3f87f5511f3e14528a617e119aa71b3e1"
+        },
+        {
+          "name": "25EF-17.mid",
+          "format": "midi",
+          "bytes": 2710,
+          "sha256": "5893fa14e84e9c5e19080a365b76db400f861e4197dcf5ee402d9fea79f68e8c"
+        }
+      ]
+    },
+    {
+      "id": "burgmuller-op100-18",
+      "composer": "Friedrich Burgmüller",
+      "title": "Inquiétude",
+      "meter": "2/4",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Bas Wassink",
+        "license": "Public Domain",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=230",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/BurgmullerJFF/O100/25EF-18/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "25EF-18-a4.pdf",
+          "format": "pdf",
+          "bytes": 70165,
+          "sha256": "eeba38b4d61e91eb7113025fc11a9c32eec10a2ccad75b25f0a3cd65b16c4c7c"
+        },
+        {
+          "name": "25EF-18.ly",
+          "format": "lilypond",
+          "bytes": 4039,
+          "sha256": "19798a410dc258d8733d7428d8d9a1381c942e3609988f86fa1b646ad3f6a681"
+        },
+        {
+          "name": "25EF-18.mid",
+          "format": "midi",
+          "bytes": 2946,
+          "sha256": "355c12bf2789ad7d95b2afab18b08556c9d1e31602256026ce5fa71c1f9244fe"
+        }
+      ]
+    },
+    {
+      "id": "schumann-op68-1",
+      "composer": "Robert Schumann",
+      "title": "Album pour la jeunesse - 1.Mélodie",
+      "meter": "4/4",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Philippe Hézaine",
+        "license": "CC-BY-SA-2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=647",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/SchumannR/O68/schumann-op68-01-melodie/"
+      },
+      "patterns": [
+        {
+          "patternId": "op68-melody",
+          "style": "alberti",
+          "measures": [
+            1,
+            2
+          ],
+          "adaptation": "Descending quarters followed by a moving answer."
+        }
+      ],
+      "files": [
+        {
+          "name": "schumann-op68-01-melodie-a4.pdf",
+          "format": "pdf",
+          "bytes": 58683,
+          "sha256": "be5fbd28ff8b3abf3c594b1562ef1808d4ef8d01634371d4730ca5f2b32f6f63"
+        },
+        {
+          "name": "schumann-op68-01-melodie.ly",
+          "format": "lilypond",
+          "bytes": 5250,
+          "sha256": "b43629f999e5a2af407d048df5538c97a42e5e467b5472fac7afbb7153bff2b9"
+        },
+        {
+          "name": "schumann-op68-01-melodie.mid",
+          "format": "midi",
+          "bytes": 2883,
+          "sha256": "f05a2e1f1fa397f4617d13d6b7bf679550ad9ae8032ed8c6b0f8446d519f5419"
+        }
+      ]
+    },
+    {
+      "id": "schumann-op68-2",
+      "composer": "Robert Schumann",
+      "title": "Album pour la jeunesse - 2.Marche militaire",
+      "meter": "2/4",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Philippe Hézaine",
+        "license": "CC-BY-SA-2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=650",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/SchumannR/O68/schumann-op68-02-marche-militaire/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "schumann-op68-02-marche-militaire-a4.pdf",
+          "format": "pdf",
+          "bytes": 55249,
+          "sha256": "ed9b08914cc32a834d543135c74683895b5f428ecd1cee770a8449ab85686474"
+        },
+        {
+          "name": "schumann-op68-02-marche-militaire.ly",
+          "format": "lilypond",
+          "bytes": 5337,
+          "sha256": "bb168c924302899bc09ba19223bba679db9d0d0189758d82a8f2692d1a0115dd"
+        },
+        {
+          "name": "schumann-op68-02-marche-militaire.mid",
+          "format": "midi",
+          "bytes": 3061,
+          "sha256": "7af6c1c20db09d34963adf9e18d99266e51b6b26c361f0ba8d0d09d001a46bb7"
+        }
+      ]
+    },
+    {
+      "id": "schumann-op68-3",
+      "composer": "Robert Schumann",
+      "title": "Album pour la jeunesse - 3.Chanson fredonnée",
+      "meter": "4/4",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Philippe Hézaine",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=651",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/SchumannR/O68/schumann-op68-03-chanson-fredonnee/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "schumann-op68-03-chanson-fredonnee-a4.pdf",
+          "format": "pdf",
+          "bytes": 58933,
+          "sha256": "fe4955c234d6170d9324166320b6d56af68a0d8e08cd783288bcb86f0d8ca811"
+        },
+        {
+          "name": "schumann-op68-03-chanson-fredonnee.ly",
+          "format": "lilypond",
+          "bytes": 7366,
+          "sha256": "f6577f20a86b7728484d0af862581e0d68bfd82f63600f7251c8f0dd0ff9f03f"
+        },
+        {
+          "name": "schumann-op68-03-chanson-fredonnee.mid",
+          "format": "midi",
+          "bytes": 2673,
+          "sha256": "9d8872ff88f556e4426b1c304947e8eb396807d06d593bc3e9a5e29c364c1462"
+        }
+      ]
+    },
+    {
+      "id": "schumann-op68-5",
+      "composer": "Robert Schumann",
+      "title": "Album pour la jeunesse - 5.Petite pièce",
+      "meter": "4/4",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Philippe Hézaine",
+        "license": "CC-BY-SA-2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=653",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/SchumannR/O68/schumann-op68-05-petite-piece/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "schumann-op68-05-petite-piece-a4.pdf",
+          "format": "pdf",
+          "bytes": 58338,
+          "sha256": "b621f17d0b23d082d1774823c2ca0f0696c22ba716c5449b2312e925aa3ef780"
+        },
+        {
+          "name": "schumann-op68-05-petite-piece.ly",
+          "format": "lilypond",
+          "bytes": 6621,
+          "sha256": "f1f6e3d2a53132bf96e1c703df3131b2d3c34cf43f920fa5bd6088bd691ee8c0"
+        },
+        {
+          "name": "schumann-op68-05-petite-piece.mid",
+          "format": "midi",
+          "bytes": 2677,
+          "sha256": "85e286ab96e4929d6d2c1fd340f57ce9452f21cedfed84504e9ad01d05577193"
+        }
+      ]
+    },
+    {
+      "id": "schumann-op68-6",
+      "composer": "Robert Schumann",
+      "title": "Album pour la jeunesse - 6.Pauvre orpheline",
+      "meter": "2/4",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Philippe Hézaine",
+        "license": "CC-BY-SA-2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=687",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/SchumannR/O68/schumann-op68-06-pauvre-orpheline/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "schumann-op68-06-pauvre-orpheline-a4.pdf",
+          "format": "pdf",
+          "bytes": 60329,
+          "sha256": "db4c7f6edb159a420909e9ca56f60ab22f2dca4d0eb29e9506963f0cacb1567e"
+        },
+        {
+          "name": "schumann-op68-06-pauvre-orpheline.ly",
+          "format": "lilypond",
+          "bytes": 6326,
+          "sha256": "fbad0bf993ef0bf5d70d2069acfc8f0d95b7b04b89fbba581acc1a99af02d2d1"
+        },
+        {
+          "name": "schumann-op68-06-pauvre-orpheline.mid",
+          "format": "midi",
+          "bytes": 3763,
+          "sha256": "e69b6b3a8bd76079bd3550e233b31c1bf49018e34352dfe9245e2903b9a3a509"
+        }
+      ]
+    },
+    {
+      "id": "schumann-op68-7",
+      "composer": "Robert Schumann",
+      "title": "Album pour la jeunesse - 7.Chanson du chasseur",
+      "meter": "6/8",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Philippe Hézaine",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=691",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/SchumannR/O68/schumann-op68-07-chanson-du-chasseur/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "schumann-op68-07-chanson-du-chasseur-a4.pdf",
+          "format": "pdf",
+          "bytes": 70678,
+          "sha256": "03d227708f8c8b9cea05f3fb1085535d1280332a78e1cca23b6b00eba322c4aa"
+        },
+        {
+          "name": "schumann-op68-07-chanson-du-chasseur.ly",
+          "format": "lilypond",
+          "bytes": 6260,
+          "sha256": "4425e1e372e77ed8e1a22f41fb4fc1bb2b21a33ec79c1275379e566ffdff9f45"
+        },
+        {
+          "name": "schumann-op68-07-chanson-du-chasseur.mid",
+          "format": "midi",
+          "bytes": 5633,
+          "sha256": "18e7ae891edeafdc39d46f61864a88d3a52d2604cd213c2bae8cb3d32e523a46"
+        }
+      ]
+    },
+    {
+      "id": "schumann-op68-8",
+      "composer": "Robert Schumann",
+      "title": "Album pour la jeunesse - 8.Le cavalier sauvage",
+      "meter": "6/8",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Philippe Hézaine",
+        "license": "CC-BY-SA-2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=655",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/SchumannR/O68/schumann-op68-08-cavalier-sauvage/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "schumann-op68-08-cavalier-sauvage-a4.pdf",
+          "format": "pdf",
+          "bytes": 58686,
+          "sha256": "8336f59892cf44d548be194ff516e21f7d888b4df6afaac34cfd6e3231b7969b"
+        },
+        {
+          "name": "schumann-op68-08-cavalier-sauvage.ly",
+          "format": "lilypond",
+          "bytes": 5928,
+          "sha256": "f2801366007e71f98f459a68550a2a63e433eac41b42b18dd16b2254be47d11a"
+        },
+        {
+          "name": "schumann-op68-08-cavalier-sauvage.mid",
+          "format": "midi",
+          "bytes": 3954,
+          "sha256": "197f870dea372a09c7905b9b02c6ed3b4c6b10b18a3b79c421ca01947dc45991"
+        }
+      ]
+    },
+    {
+      "id": "schumann-op68-9",
+      "composer": "Robert Schumann",
+      "title": "Album pour la jeunesse - 9.Chanson populaire",
+      "meter": "4/4",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Philippe Hézaine",
+        "license": "CC-BY-SA-2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=675",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/SchumannR/O68/schumann-op68-09-chanson-populaire/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "schumann-op68-09-chanson-populaire-a4.pdf",
+          "format": "pdf",
+          "bytes": 70717,
+          "sha256": "b3c011a44b5b360a18b1de85b9c71c2b0686759348e994ae34ddad6fc4efb5c2"
+        },
+        {
+          "name": "schumann-op68-09-chanson-populaire.ly",
+          "format": "lilypond",
+          "bytes": 7009,
+          "sha256": "7c076c071c9c1c102d386b8977d1fd447de9265acc35f48ff3cebe839537f01b"
+        },
+        {
+          "name": "schumann-op68-09-chanson-populaire.mid",
+          "format": "midi",
+          "bytes": 3003,
+          "sha256": "97d723d1349f461d83a5744dec1151efd9f53b9d1e9fbe5ba4d4de7facf78908"
+        }
+      ]
+    },
+    {
+      "id": "schumann-op68-10",
+      "composer": "Robert Schumann",
+      "title": "Album pour la jeunesse - 10.Le gai laboureur",
+      "meter": "4/4",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Philippe Hézaine",
+        "license": "CC-BY-SA-2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=659",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/SchumannR/O68/schumann-op68-10-gai-laboureur/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "schumann-op68-10-gai-laboureur-a4.pdf",
+          "format": "pdf",
+          "bytes": 59274,
+          "sha256": "ebce5486a3a279cf6e49662b341b392e5d6f2c6abd9f6058efc987314323c416"
+        },
+        {
+          "name": "schumann-op68-10-gai-laboureur.ly",
+          "format": "lilypond",
+          "bytes": 6364,
+          "sha256": "288dd52e0bbfd04a89e737300499ca687e5a05686b30ee3e93bca3d3d5daabc0"
+        },
+        {
+          "name": "schumann-op68-10-gai-laboureur.mid",
+          "format": "midi",
+          "bytes": 3299,
+          "sha256": "2cdada01ea988df090bfd0ab4bc377b28d97c7dee390a862822e541a47d921de"
+        }
+      ]
+    },
+    {
+      "id": "schumann-op68-11",
+      "composer": "Robert Schumann",
+      "title": "Album pour la jeunesse - 11.Sicilienne",
+      "meter": "6/8",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Philippe Hézaine",
+        "license": "CC-BY-SA-2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=783",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/SchumannR/O68/schumann-op68-11-sicilienne/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "schumann-op68-11-sicilienne-a4.pdf",
+          "format": "pdf",
+          "bytes": 97049,
+          "sha256": "51a9e879180cdf75fd81a04e0c8a6de898e6500993aa8b0e2fff993350b52cea"
+        },
+        {
+          "name": "schumann-op68-11-sicilienne.ly",
+          "format": "lilypond",
+          "bytes": 9087,
+          "sha256": "f0a0b7874b357ecd5bc8684c356a39992e4c5816688be08f7a1056ec5a697975"
+        },
+        {
+          "name": "schumann-op68-11-sicilienne.mid",
+          "format": "midi",
+          "bytes": 7081,
+          "sha256": "faa91b513ff620d2f6a07d75b36240f67787dbdf5492fae4b1895a5e716c0ee2"
+        }
+      ]
+    },
+    {
+      "id": "schumann-op68-12",
+      "composer": "Robert Schumann",
+      "title": "Album pour la jeunesse - 12.Le Père Fouettard",
+      "meter": "2/4",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Philippe Hézaine",
+        "license": "CC-BY-SA-2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=784",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/SchumannR/O68/schumann-op68-12-Pere-Fouettard/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "schumann-op68-12-Pere-Fouettard-a4.pdf",
+          "format": "pdf",
+          "bytes": 98815,
+          "sha256": "57b1541c333aef3a3d46e142ec4f30d24c7e5e5d934f3b288347c2d2afd0ae58"
+        },
+        {
+          "name": "schumann-op68-12-Pere-Fouettard.ly",
+          "format": "lilypond",
+          "bytes": 9526,
+          "sha256": "35a3b0773f5e3e72cb33191ceced474a4832be9411cca2cb8f5c8ef32eecdc01"
+        },
+        {
+          "name": "schumann-op68-12-Pere-Fouettard.mid",
+          "format": "midi",
+          "bytes": 11654,
+          "sha256": "e0734d0730a10dd2e048beb9f3b09ab5b6c68f245930497cf05c59a9417b3e16"
+        }
+      ]
+    },
+    {
+      "id": "schumann-op68-14",
+      "composer": "Robert Schumann",
+      "title": "Album pour la jeunesse - 14.Petite Etude",
+      "meter": "6/8",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Philippe Hézaine",
+        "license": "CC-BY-SA-2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=786",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/SchumannR/O68/schumann-op68-14-petite-etude/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "schumann-op68-14-petite-etude-a4.pdf",
+          "format": "pdf",
+          "bytes": 75065,
+          "sha256": "7d0cfad27b1f6f1efe9b3abdc1045cbd39ba9d8fba91967c68882bb2b61929eb"
+        },
+        {
+          "name": "schumann-op68-14-petite-etude.ly",
+          "format": "lilypond",
+          "bytes": 17635,
+          "sha256": "84ebb44ee48b58bc21991b2cb869b3d9270ad607b3230f49ae93293f450af3ff"
+        },
+        {
+          "name": "schumann-op68-14-petite-etude.mid",
+          "format": "midi",
+          "bytes": 5472,
+          "sha256": "96fe02faefd0103097e5ff5892beb4cb9e4a7a4eaff11c1d80813d1a71fc62aa"
+        }
+      ]
+    },
+    {
+      "id": "schumann-op68-16",
+      "composer": "Robert Schumann",
+      "title": "Album pour la jeunesse - 16.Premier chagrin",
+      "meter": "2/4",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Philippe Hézaine",
+        "license": "CC-BY-SA-2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=676",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/SchumannR/O68/schumann-op68-16-premier-chagrin/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "schumann-op68-16-premier-chagrin-a4.pdf",
+          "format": "pdf",
+          "bytes": 61047,
+          "sha256": "32bdc23ad50e66c5a66919b437a7e5f80cb25a1a4993ec6d78a0191e1ed67b67"
+        },
+        {
+          "name": "schumann-op68-16-premier-chagrin.ly",
+          "format": "lilypond",
+          "bytes": 6065,
+          "sha256": "71cd3ce1834c65212f80a58e76861a7ed224d4bf764be6662dc631021ce01413"
+        },
+        {
+          "name": "schumann-op68-16-premier-chagrin.mid",
+          "format": "midi",
+          "bytes": 2993,
+          "sha256": "55156715e3a34eeebb8cc6e8066b6c77c703ecd6f2a76de2d98928efdc619a9c"
+        }
+      ]
+    },
+    {
+      "id": "schumann-op68-36",
+      "composer": "Robert Schumann",
+      "title": "Album pour la jeunesse - 36.Chant de marins italiens",
+      "meter": "6/8",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Philippe Hézaine",
+        "license": "CC-BY-SA-2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=688",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/SchumannR/O68/schumann-op68-36-chant-de-marins-italiens/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "schumann-op68-36-chant-de-marins-italiens-a4.pdf",
+          "format": "pdf",
+          "bytes": 93068,
+          "sha256": "b8108b2d4ccdbbf4162c83f3afedfa4e3693e3adb01dd083a5e4531f367a9e73"
+        },
+        {
+          "name": "schumann-op68-36-chant-de-marins-italiens.ly",
+          "format": "lilypond",
+          "bytes": 10651,
+          "sha256": "9b8a753c04c16a74ca19c86ac30d6247677afa897f51b4ef3315b4696b6718bf"
+        },
+        {
+          "name": "schumann-op68-36-chant-de-marins-italiens.mid",
+          "format": "midi",
+          "bytes": 7824,
+          "sha256": "b822b59b40fd076dc963687da1b5ff9cfe37b8c86cf7958f88b5b392385d5999"
+        }
+      ]
+    },
+    {
+      "id": "tchaikovsky-op39-1",
+      "composer": "Pyotr Ilyich Tchaikovsky",
+      "title": "Morning Prayer",
+      "meter": "3/4",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Rem Zolotykh",
+        "license": "Public Domain",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2032",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/TchaikovskyPI/O39/01MorningPrayer/"
+      },
+      "patterns": [
+        {
+          "patternId": "morning-prayer",
+          "style": "waltz",
+          "measures": [
+            1,
+            2
+          ],
+          "adaptation": "Transfer the sustained dotted upper line to a waltz pulse."
+        }
+      ],
+      "files": [
+        {
+          "name": "01MorningPrayer-a4.pdf",
+          "format": "pdf",
+          "bytes": 182348,
+          "sha256": "4001cb8625c891213fff128e543d3af8559daea75caa94dae8d142f01ded09c7"
+        },
+        {
+          "name": "01MorningPrayer.ly",
+          "format": "lilypond",
+          "bytes": 4635,
+          "sha256": "928e8f72045b5e23ebf0b52973d847572702a21b00e122e6ee578f441c046bfb"
+        },
+        {
+          "name": "01MorningPrayer.mid",
+          "format": "midi",
+          "bytes": 2661,
+          "sha256": "7ec37d25e8ea12d0b2053a5916140f7d03b4cdf1357c01171fd8a3c1d8c6e50f"
+        }
+      ]
+    },
+    {
+      "id": "tchaikovsky-op39-5",
+      "composer": "Pyotr Ilyich Tchaikovsky",
+      "title": "March of the Wooden Soldiers",
+      "meter": "2/4",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Anonymous",
+        "license": "Public Domain",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1806",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/TchaikovskyPI/O39/05MarchOfTheWoodenSoldiers/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "05MarchOfTheWoodenSoldiers-a4.pdf",
+          "format": "pdf",
+          "bytes": 309711,
+          "sha256": "4e408cc23ec5888f5558811f20ad005a1053fefdca750db9abd901f5bc390b73"
+        },
+        {
+          "name": "05MarchOfTheWoodenSoldiers.ly",
+          "format": "lilypond",
+          "bytes": 3636,
+          "sha256": "ef760e0dbd11fefcadbd3f1d3415fe4d1a443ce7f43af3805fd84e3c7739654e"
+        },
+        {
+          "name": "05MarchOfTheWoodenSoldiers.mid",
+          "format": "midi",
+          "bytes": 2983,
+          "sha256": "a9717d793785c3c702d85e20f99a81de60faedd29fc4e7dcb240fbc99a9b0d2b"
+        }
+      ]
+    },
+    {
+      "id": "tchaikovsky-op39-16",
+      "composer": "Pyotr Ilyich Tchaikovsky",
+      "title": "Old French Song",
+      "meter": "2/4",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "David McNamara",
+        "license": "Public Domain",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2080",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/TchaikovskyPI/O39/16OldFrenchSong/"
+      },
+      "patterns": [
+        {
+          "patternId": "old-french-song",
+          "style": "alberti",
+          "measures": [
+            1,
+            2
+          ],
+          "adaptation": "Ascending eighths followed by a dotted arrival."
+        }
+      ],
+      "files": [
+        {
+          "name": "16OldFrenchSong-a4.pdf",
+          "format": "pdf",
+          "bytes": 163813,
+          "sha256": "e051dabc69b63bf9e665ac8579273a5f2583768ea4c453de8ea138d55fae5c7e"
+        },
+        {
+          "name": "16OldFrenchSong.ly",
+          "format": "lilypond",
+          "bytes": 5753,
+          "sha256": "b65b68630d04552ff7d6f56d0282a219feba407f1038ad544eb4f7d716876628"
+        },
+        {
+          "name": "16OldFrenchSong.mid",
+          "format": "midi",
+          "bytes": 1900,
+          "sha256": "112c3b61dab55f58bc44d9f3522ef21b3479ffa1953097783ff8c4f10e40175d"
+        }
+      ]
+    },
+    {
+      "id": "petzold-anh115",
+      "composer": "Christian Petzold (attributed)",
+      "title": "Minuet in G minor, BWV Anh. 115",
+      "meter": "3/4",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Allen Garvin",
+        "license": "Public Domain",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=76",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/BachJS/BWVAnh115/anna-magdalena-05/"
+      },
+      "patterns": [
+        {
+          "patternId": "anh115-minuet",
+          "style": "baroque",
+          "measures": [
+            3,
+            4
+          ],
+          "adaptation": "Scale after a reduced leap followed by a long arrival."
+        }
+      ],
+      "files": [
+        {
+          "name": "anna-magdalena-05-a4.pdf",
+          "format": "pdf",
+          "bytes": 170184,
+          "sha256": "77f284dc8d5e6b79f5ea93c37fb3df9b97e7dafe708a7c4d527ed53486275525"
+        },
+        {
+          "name": "anna-magdalena-05.ly",
+          "format": "lilypond",
+          "bytes": 3348,
+          "sha256": "711410e4af706979ca0b344b0ae4a23cb1592c1e4d799f4fad29ab06032adc5f"
+        },
+        {
+          "name": "anna-magdalena-05.mid",
+          "format": "midi",
+          "bytes": 1957,
+          "sha256": "6584a133df31cc3635af7c616b14e8c67f8d99df96a91371c54daf3745d4f444"
+        }
+      ]
     }
   ]
 }

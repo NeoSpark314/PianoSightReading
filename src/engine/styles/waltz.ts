@@ -1,4 +1,4 @@
-import { chooseReturn, waltzPhrases, phraseBar } from './phrases';
+import { waltzPhrases, developPhrase } from './phrases';
 import {
   ArticulationType,
   ChordDefinition,
@@ -746,7 +746,6 @@ export const waltzStyle: StyleRealizer = {
     const motifA = pick(primaryPool.length > 0 ? primaryPool : eligibleMotifs);
     const contrastPool = eligibleMotifs.filter(m => m.id !== motifA.id);
     const motifB = contrastPool.length > 0 ? pick(contrastPool) : motifA;
-    const motifAprime = chooseReturn(motifA, motifB, contrastPool);
 
     const useAprimeBrokenContrast = Math.random() < 0.6;
     const useRegisterLift = difficulty >= 3 && Math.random() < 0.5;
@@ -820,14 +819,9 @@ export const waltzStyle: StyleRealizer = {
           enableRhDyads
         );
       } else {
-        const activeMotif =
-          blueprint.sectionId === 'B'
-            ? motifB
-            : blueprint.sectionId === "A'" && blueprint.phrasePos === 1 && difficulty >= 2
-              ? motifAprime
-              : motifA;
+        const activeMotif = blueprint.sectionId === 'B' ? motifB : motifA;
         trebleNotes = realizeWaltzMotifRh(
-          phraseBar(activeMotif, blueprint.phrasePos),
+          developPhrase(activeMotif, blueprint, timeSignature),
           hm,
           keyKey,
           prevRhPitch,

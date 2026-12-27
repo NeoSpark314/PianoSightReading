@@ -1,4 +1,4 @@
-import { barcarollePhrases, phraseBar } from './phrases';
+import { barcarollePhrases, developPhrase } from './phrases';
 import {
   ArticulationType,
   ChordDefinition,
@@ -868,7 +868,7 @@ export const barcarolleStyle: StyleRealizer = {
         const encourageDyads =
           difficulty >= 2 && (blueprint.sectionId === "A'" || blueprint.sectionId === 'B' || blueprint.sectionId === "A''");
         trebleNotes = realizeBarcarolleMotifRh(
-          phraseBar(activeMotif, blueprint.phrasePos),
+          developPhrase(activeMotif, blueprint, timeSignature),
           hm,
           keyKey,
           prevRhPitch,

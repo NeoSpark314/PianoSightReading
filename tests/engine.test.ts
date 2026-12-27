@@ -4,18 +4,19 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { op68Contours } from '../src/engine/styles/chorale';
 import { choosePlayableTake, playabilityCost } from '../src/engine/playability';
+import { melodyCost } from '../src/engine/melody';
 import { makeNote, makeRest, makeChord } from '../src/engine/durationUtils';
 import assert from 'node:assert/strict';
 import { buildKeyChordPalette, generateHarmonicProgression } from '../src/engine/harmonics';
 import { planMusicalForm } from '../src/engine/formPlanner';
 import {
-  barcarollePhrases, baroquePhrases, bluesPhrases, classicalPhrases, popPhrases, waltzPhrases
+  barcarollePhrases, baroquePhrases, bluesPhrases, classicalPhrases, developPhrase, popPhrases, waltzPhrases
 } from '../src/engine/styles/phrases';
 import { generateSightReadingPiece } from '../src/engine/generator';
 import { ALL_STYLES, getStyleRealizer } from '../src/engine/styles';
 import { ALL_KEYS } from '../src/engine/pitchUtils';
 import { DURATION_SPECS, getExpectedMeasureDivisions, sumDivisions } from '../src/engine/durationUtils';
-import { DifficultyLevel, LengthOption, MeasureData, NoteData, NotePitch, ResolvedKeyCenter } from '../src/engine/types';
+import { DifficultyLevel, LengthOption, MeasureData, NoteData, NoteDuration, NotePitch, ResolvedKeyCenter } from '../src/engine/types';
 
 const DIFFICULTIES: DifficultyLevel[] = [1, 2, 3];
 const LENGTH_PRESETS: LengthOption[] = ['short', 'standard', 'extended'];
@@ -68,6 +69,28 @@ describe('Keyboard movement', () => {
   const line = (...keys: number[]) => keys.map(k => makeNote(pitch(k), 'eighth'));
   const bar = (trebleNotes: NoteData[], bassNotes: NoteData[] = []): MeasureData =>
     ({ trebleNotes, bassNotes, measureNumber: 1 });
+
+  it('assesses the melodic hand, allows hooks and resets after a breath', () => {
+    const rh = [{ phrasePos: 0, handRole: 'rh-melody' }] as const;
+    const repeated = [bar(line(60, 60, 60, 60, 60))];
+    assert.equal(melodyCost(repeated, [...rh], 'pop'), 0);
+    assert.equal(melodyCost(repeated, [...rh], 'waltz'), 1);
+    assert.equal(melodyCost([bar(line(60, 69, 67))], [...rh], 'alberti'), 0);
+    assert.equal(melodyCost([bar([...line(60, 69), makeRest('quarter'), ...line(71)])], [...rh], 'alberti'), 0);
+    const lh = [{ phrasePos: 0, handRole: 'lh-melody' }] as const;
+    const passage = [bar(line(72, 74), line(48, 57, 59))];
+    assert.equal(melodyCost(passage, [...rh], 'alberti'), 0);
+    assert.equal(melodyCost(passage, [...lh], 'alberti'), 1);
+  });
+
+  it('prefers a moving melody when the hand positions are equally easy', () => {
+    const staticTake = { measures: [bar(line(60, 60, 60, 60, 60, 60))] };
+    const moving = { measures: [bar(line(60, 62, 64, 65, 64, 62))] };
+    const queue = [staticTake, moving];
+    const selected = choosePlayableTake(() => queue.shift()!, 1, 100,
+      bars => melodyCost(bars, [{ phrasePos: 0, handRole: 'rh-melody' }], 'alberti'));
+    assert.equal(selected, moving);
+  });
 
   it('distinguishes a fixed position, a fast crossing and an octave stretch', () => {
     assert.equal(playabilityCost([bar(line(60, 67, 64, 67, 60, 67))], 1, 120), 0);
@@ -127,6 +150,26 @@ describe('Two-bar phrase library', () => {
     alberti: classicalPhrases, baroque: baroquePhrases, waltz: waltzPhrases,
     pop: popPhrases, blues: bluesPhrases, barcarolle: barcarollePhrases
   };
+
+  it('develops an answer while retaining the original for the final return', () => {
+    const meter = { name: '3/4', beats: 3, beatType: 4 } as const;
+    const cells: { duration: NoteDuration; motion: string; delta: number }[] = [
+      { duration: 'quarter', motion: 'chordAnchor', delta: 1 }
+    ];
+    const motif = {
+      cells: [...cells],
+      answer: [...cells, ...cells, { duration: 'eighth' as const, motion: 'scaleStep', delta: 1 },
+        { duration: 'eighth' as const, motion: 'scaleStep', delta: -1 }]
+    };
+    const position = { phraseIndex: 1, phrasePos: 1, sectionId: 'A' } as const;
+    const mirror = developPhrase(motif, position, meter);
+    assert.equal(mirror[2].delta, -1);
+    assert.equal(motif.answer[2].delta, 1);
+    assert.equal(developPhrase(motif, { ...position, phrasePos: 0 }, meter), motif.cells);
+    assert.equal(developPhrase(motif, { ...position, sectionId: "A''" }, meter), motif.answer);
+    const arrival = developPhrase(motif, { ...position, sectionId: "A'" }, meter);
+    assert.deepEqual(arrival.map(n => n.duration), ['quarter', 'quarter', 'quarter']);
+  });
 
   it('verifies the local repertoire archive and its pattern IDs', () => {
     const catalog = JSON.parse(readFileSync('references/catalog.json', 'utf8'));

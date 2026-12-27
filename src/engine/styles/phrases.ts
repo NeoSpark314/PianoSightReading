@@ -1,4 +1,4 @@
-import type { DifficultyLevel, NoteDuration, TimeSignature } from '../types';
+import type { DifficultyLevel, MeasureBlueprint, NoteDuration, TimeSignature } from '../types';
 
 // Each pair occupies the first two bars of a phrase. Pitches are relative to
 // the local harmony so a return can keep its rhythm even over different chords.
@@ -22,6 +22,19 @@ const repeat = (d: NoteDuration) => note('repeat', d);
 const rest = (d: NoteDuration) => ({ ...anchor(d), isRest: true });
 
 export const classicalPhrases = [
+  pair('sincerity', '4/4', 2,
+    [anchor('eighth'), fall('eighth'), down('eighth'), down('eighth'),
+      rise('eighth'), fall('eighth'), down('eighth'), down('eighth')],
+    [anchor('eighth'), fall('eighth'), down('eighth'), down('eighth'), anchor('half')]),
+  pair('op68-melody', '4/4', 1,
+    [anchor('quarter'), down('quarter'), down('quarter'), down('quarter')],
+    [anchor('eighth'), rise('eighth'), down('eighth'), rise('eighth'), anchor('quarter'), fall('quarter')]),
+  pair('wagtail', '2/4', 2,
+    [anchor('sixteenth'), fall('sixteenth'), fall('eighth'), rise('sixteenth'), fall('sixteenth'), fall('eighth')],
+    [anchor('sixteenth'), fall('sixteenth'), fall('eighth'), anchor('quarter')]),
+  pair('old-french-song', '2/4', 2,
+    [anchor('eighth'), up('eighth'), up('eighth'), up('eighth')],
+    [anchor('dotted-quarter'), anchor('eighth')]),
   // Source passages and transformations are indexed in references/catalog.json.
   pair('k545-opening', '4/4', 1,
     [anchor('half'), rise('quarter'), rise('quarter')],
@@ -49,6 +62,21 @@ export const classicalPhrases = [
 ];
 
 export const waltzPhrases = [
+  pair('sigh-and-settle', '3/4', 1,
+    [anchor('half'), down('quarter')],
+    [anchor('quarter'), fall('half')]),
+  pair('arch-and-breath', '3/4', 1,
+    [anchor('quarter'), up('eighth'), up('eighth'), down('quarter')],
+    [anchor('quarter'), down('quarter'), anchor('eighth'), rest('eighth')]),
+  pair('morning-prayer', '3/4', 1,
+    [anchor('quarter'), anchor('dotted-quarter'), down('eighth')],
+    [anchor('quarter'), fall('half')]),
+  pair('innocence', '3/4', 2,
+    [anchor('eighth'), down('eighth'), down('eighth'), down('eighth'), up('eighth'), down('eighth')],
+    [anchor('eighth'), down('eighth'), anchor('quarter'), rest('quarter')]),
+  pair('styrian-dance', '3/4', 1,
+    [anchor('quarter'), down('eighth'), up('eighth'), rise('quarter')],
+    [anchor('quarter'), rest('quarter'), fall('quarter')]),
   pair('op64-circling', '3/4', 2,
     [anchor('quarter'), down('eighth'), up('eighth'), rise('eighth'), down('eighth')],
     [anchor('eighth'), up('eighth'), rise('eighth'), down('eighth'), down('eighth'), up('eighth')]),
@@ -67,6 +95,9 @@ export const waltzPhrases = [
 ];
 
 export const barcarollePhrases = [
+  pair('pastorale', '6/8', 2,
+    [land('eighth'), rise('eighth'), up('eighth'), up('eighth'), fall('eighth'), rise('eighth')],
+    [land('quarter'), rise('eighth'), land('eighth'), down('eighth'), up('eighth')]),
   pair('op19-sustained-song', '6/8', 1,
     [land('dotted-quarter'), rise('dotted-quarter')],
     [land('dotted-quarter'), down('quarter'), { ...land('eighth'), isRest: true }]),
@@ -85,6 +116,12 @@ export const barcarollePhrases = [
 ];
 
 export const popPhrases = [
+  pair('vocal-echo', '4/4', 1,
+    [anchor('quarter'), repeat('eighth'), up('eighth'), anchor('half')],
+    [rest('quarter'), anchor('eighth'), down('eighth'), anchor('half')]),
+  pair('long-short-hook', '4/4', 1,
+    [anchor('half'), rise('eighth'), repeat('eighth'), fall('quarter')],
+    [anchor('quarter'), repeat('quarter'), note('pentatonicStep', 'half', -1)]),
   pair('ragtime-hook', '4/4', 2,
     [anchor('eighth'), rise('quarter'), fall('eighth'), rise('quarter'), fall('eighth'), rise('eighth')],
     [anchor('half'), repeat('eighth'), up('eighth'), up('eighth'), anchor('eighth')]),
@@ -101,6 +138,12 @@ export const popPhrases = [
 ];
 
 export const bluesPhrases = [
+  pair('backbeat-answer', '4/4', 1,
+    [anchor('quarter'), rise('quarter'), rest('quarter'), repeat('quarter')],
+    [rest('quarter'), anchor('quarter'), note('chordScaleStep', 'quarter', -1), anchor('quarter')]),
+  pair('short-riff-release', '4/4', 1,
+    [anchor('eighth'), repeat('eighth'), rise('quarter'), fall('half')],
+    [anchor('eighth'), repeat('eighth'), rise('quarter'), fall('quarter'), rest('quarter')]),
   pair('ragtime-intro', '4/4', 2,
     [anchor('eighth'), note('chordScaleStep', 'eighth'), fall('eighth'),
       { ...fall('eighth'), tieStart: true }, { ...repeat('eighth'), tieStop: true },
@@ -120,6 +163,9 @@ export const bluesPhrases = [
 
 // Imitation changes hands. Keep the head of the subject intact in the answer.
 export const baroquePhrases = [
+  pair('anh115-minuet', '3/4', 1,
+    [land('quarter'), fall('eighth'), up('eighth'), up('eighth'), up('eighth')],
+    [land('dotted-half')]),
   pair('anh114-minuet', '3/4', 1,
     [land('quarter'), fall('eighth'), up('eighth'), up('eighth'), up('eighth')],
     [land('quarter'), fall('quarter'), land('quarter')]),
@@ -144,11 +190,45 @@ export function phraseBar<C>(motif: { cells: C[]; answer?: C[] }, position: numb
   return position === 1 && motif.answer ? motif.answer : motif.cells;
 }
 
-// Only standalone motifs may be substituted in bar two of the reprise.
-export function chooseReturn<T extends { id: string; answer?: unknown[] }>(
-  theme: T, contrast: T, alternatives: T[]
-): T {
-  if (theme.answer) return theme;
-  const options = alternatives.filter(m => !m.answer && m.id !== contrast.id);
-  return options.length ? options[Math.floor(Math.random() * options.length)] : theme;
+interface Gesture {
+  duration: NoteDuration;
+  motion: string;
+  delta?: number;
+  isRest?: boolean;
+  isTripletBeat?: boolean;
+  tieStart?: boolean;
+  tieStop?: boolean;
+}
+
+// Keep the call intact. Vary only the answer before the style resolves its
+// pitches against the current harmony. A'' restores the original ending.
+export function developPhrase<C extends Gesture>(
+  motif: { cells: C[]; answer?: C[] },
+  { phrasePos, phraseIndex, sectionId }: Pick<MeasureBlueprint, 'phrasePos' | 'phraseIndex' | 'sectionId'>,
+  meter: TimeSignature
+): C[] {
+  const cells = phraseBar(motif, phrasePos);
+  if (phrasePos !== 1 || phraseIndex === 0 || sectionId === 'B' || sectionId === "A''") return cells;
+  if (cells.some(c => c.tieStart || c.tieStop || c.isTripletBeat)) return cells;
+
+  // Lengthen the arrival on the reprise, without crossing a beat group.
+  if (sectionId === "A'" && cells.length >= 3) {
+    const penult = cells[cells.length - 2], last = cells[cells.length - 1];
+    const compound = meter.name === '6/8';
+    const fits = compound
+      ? penult.duration === 'quarter' && last.duration === 'eighth'
+      : penult.duration === 'eighth' && last.duration === 'eighth';
+    if (fits && !penult.isRest && !last.isRest) {
+      return [...cells.slice(0, -2), {
+        ...penult, motion: compound ? 'anchor' : 'chordAnchor',
+        duration: compound ? 'dotted-quarter' : 'quarter'
+      }];
+    }
+  }
+
+  // Mirror the direction of later steps, preserving the entry and rhythm.
+  return cells.map((cell, i) => {
+    if (i === 0 || cell.isRest || !cell.motion.endsWith('Step')) return cell;
+    return { ...cell, delta: -(cell.delta ?? 1) };
+  });
 }

@@ -1,4 +1,4 @@
-import { chooseReturn, classicalPhrases, phraseBar } from './phrases';
+import { classicalPhrases, developPhrase } from './phrases';
 import {
   ArticulationType,
   ChordDefinition,
@@ -1093,8 +1093,6 @@ export const classicalStyle: StyleRealizer = {
     const motifA = pick(primaryPool.length > 0 ? primaryPool : eligibleMotifs);
     const otherMotifs = eligibleMotifs.filter(m => m.id !== motifA.id);
     const motifB = otherMotifs.length > 0 ? pick(otherMotifs) : motifA;
-    // Alternate motif for A' variation so bars 13-14 don't feel mechanically stamped
-    const motifAprime = chooseReturn(motifA, motifB, otherMotifs);
 
     const primaryLh: ClassicalLhTexture =
       difficulty === 1 && Math.random() < 0.3 ? 'quarterBroken' : 'alberti';
@@ -1190,14 +1188,9 @@ export const classicalStyle: StyleRealizer = {
           rhMaxMidi
         );
       } else {
-        const activeMotif =
-          blueprint.sectionId === 'B'
-            ? motifB
-            : blueprint.sectionId === "A'" && blueprint.phrasePos === 1 && difficulty >= 2
-              ? motifAprime
-              : motifA;
+        const activeMotif = blueprint.sectionId === 'B' ? motifB : motifA;
         trebleNotes = realizeClassicalMotifRh(
-          phraseBar(activeMotif, blueprint.phrasePos),
+          developPhrase(activeMotif, blueprint, timeSignature),
           hm,
           keyKey,
           prevRhPitch,

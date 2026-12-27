@@ -4,10 +4,12 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "benchmark": "node scripts/benchmark.mjs",
+    "analyze": "node scripts/analyze.mjs",
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "test": "node scripts/run-tests.mjs"
+    "test": "node scripts/run-tests.mjs && node scripts/analyze.mjs --check"
   },
   "dependencies": {
     "lucide-react": "^0.344.0",
@@ -19,6 +21,7 @@
     "@types/react": "^18.2.64",
     "@types/react-dom": "^18.2.21",
     "@vitejs/plugin-react": "^4.2.1",
+    "midi-file": "^1.2.4",
     "typescript": "^5.2.2",
     "vite": "^5.1.6"
   }

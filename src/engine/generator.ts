@@ -22,6 +22,7 @@ import {
 } from './pitchUtils';
 import { planMusicalForm } from './formPlanner';
 import { choosePlayableTake } from './playability';
+import { melodyCost } from './melody';
 import { generateHarmonicProgression } from './harmonics';
 import { ALL_STYLES, getStyleRealizer } from './styles';
 import { applyExpressiveMarkers } from './expressive';
@@ -258,7 +259,8 @@ export function generateSightReadingPiece(config: GenerationConfig): GeneratedRe
     const raw = styleRealizer.realizePiece(harmonicProgression, timeSignature, keyKey, difficulty);
     const pickup = styleRealizer.getPickupQuarterBeats?.(timeSignature, difficulty) ?? 0;
     return buildPickupAndShortenFinal(raw, harmonicProgression, timeSignature, keyKey, pickup, difficulty);
-  }, difficulty, quarterBpm);
+  }, difficulty, quarterBpm, style === 'baroque' || style === 'chorale'
+    ? undefined : bars => melodyCost(bars, blueprints, style));
 
   // Validate rhythmic integrity of every generated measure (including pickup & shortened final bar)
   for (let i = 0; i < structuredMeasures.length; i++) {
