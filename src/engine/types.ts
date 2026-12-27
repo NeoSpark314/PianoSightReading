@@ -38,8 +38,8 @@ export type ResolvedKeyCenter = Exclude<KeyCenter, 'random'>;
 /**
  * Pedagogical length presets decoupled from difficulty:
  * - 'short'    : 8 bars (quick warm-up drill)
- * - 'standard' : 1-Page Study (16 bars, or authentic 12-bar Blues)
- * - 'extended' : 2-Page Study with single-tap page turn (32 bars, or 24-bar Blues)
+ * - 'standard' : 16 bars, or 12-bar Blues
+ * - 'extended' : 32 bars, or 24-bar Blues
  * Numeric values (8 | 12 | 16 | 24 | 32) and legacy 'random' are also accepted.
  */
 export type LengthOption = 'short' | 'standard' | 'extended' | 8 | 12 | 16 | 24 | 32 | 'random';
@@ -196,6 +196,7 @@ export interface MusicPiece {
   tempo: number;
   tempoText: string;
   measures: MeasureData[];
+  /** Safe page boundaries. The reader can combine ranges when the whole score fits. */
   pageRanges: PageRange[];
   hasPickup?: boolean;
 }

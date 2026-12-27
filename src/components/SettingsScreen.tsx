@@ -72,8 +72,8 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   const isBlues = config.style === 'blues';
   const lengthOptions: { value: 'short' | 'standard' | 'extended'; label: string; sub: string }[] = [
     { value: 'short', label: 'Short', sub: '8 Bars' },
-    { value: 'standard', label: '1 Page', sub: isBlues ? '12 Bars' : '16 Bars' },
-    { value: 'extended', label: '2 Pages', sub: isBlues ? '24 Bars' : '32 Bars' }
+    { value: 'standard', label: 'Standard', sub: isBlues ? '12 Bars' : '16 Bars' },
+    { value: 'extended', label: 'Extended', sub: isBlues ? '24 Bars' : '32 Bars' }
   ];
 
   const activeLength: 'short' | 'standard' | 'extended' =
@@ -216,7 +216,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         <div className="field-group" style={{ marginBottom: 0 }}>
           <span className="field-label">
             <span>Study Length</span>
-            <span className="field-hint">Single-tap page turn on 2-page studies</span>
+            <span className="field-hint">Page turns adapt to your screen and staff size</span>
           </span>
           <div
             className="segmented-control segmented-control--3"

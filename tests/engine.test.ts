@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { op68Contours } from '../src/engine/styles/chorale';
 import { choosePlayableTake, playabilityCost } from '../src/engine/playability';
 import { melodyCost } from '../src/engine/melody';
+import { fitScore } from '../src/components/scoreLayout';
 import { makeNote, makeRest, makeChord } from '../src/engine/durationUtils';
 import assert from 'node:assert/strict';
 import { buildKeyChordPalette, generateHarmonicProgression } from '../src/engine/harmonics';
@@ -63,6 +64,47 @@ function assertNoHandCollision(m: MeasureData, ctx: string): void {
     );
   }
 }
+
+describe('Responsive score layout', () => {
+  const ranges = [{ startIdx: 0, endIdx: 16 }, { startIdx: 17, endIdx: 32 }];
+
+  it('combines both pages including the pickup and resets page two after rotation', () => {
+    const result = fitScore(ranges, 768, 940, 1, 1, range => {
+      assert.deepEqual(range, { startIdx: 0, endIdx: 32 });
+      return 940;
+    });
+    assert.deepEqual(result, { page: 0, pages: 1 });
+  });
+
+  it('measures a compact layout before committing to a page turn', () => {
+    const sizes: number[] = [];
+    const result = fitScore(ranges, 960, 600, 1, 0, (_, zoom) => {
+      sizes.push(zoom);
+      return zoom < 0.8 ? 590 : 880;
+    });
+    assert.deepEqual(sizes, [0.95, 0.7]);
+    assert.equal(result.pages, 1);
+  });
+
+  it('retains the safe split for dense scores and skips the full preview on page turns', () => {
+    const calls: number[] = [];
+    const draw = (range: { startIdx: number; endIdx: number }) => {
+      calls.push(range.startIdx);
+      return range.endIdx - range.startIdx > 16 ? 2200 : 820;
+    };
+    assert.equal(fitScore(ranges, 720, 910, 1, 0, draw).pages, 2);
+    assert.equal(fitScore(ranges, 720, 910, 1, 1, draw, true).page, 1);
+    assert.deepEqual(calls, [0, 0, 17]);
+  });
+
+  it('respects manual enlargement and keeps narrow screens scrollable', () => {
+    const sizes: number[] = [];
+    const draw = (_: unknown, zoom: number) => { sizes.push(zoom); return 1100; };
+    assert.equal(fitScore(ranges, 760, 920, 1.2, 0, draw).pages, 2);
+    assert.equal(fitScore(ranges, 380, 920, 1, 0, draw).pages, 2);
+    assert.deepEqual(sizes, [1.03, 1.03, 0.78]);
+  });
+});
 
 describe('Keyboard movement', () => {
   const pitch = (midi: number): NotePitch => ({ midi, step: 'C', octave: 4 });

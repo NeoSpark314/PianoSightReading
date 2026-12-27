@@ -316,6 +316,7 @@ html, body, #root {
 }
 
 .osmd-paper-sheet {
+  flex: none;
   width: 100%;
   max-width: 980px;
   background-color: var(--paper-bg);
@@ -383,6 +384,43 @@ html, body, #root {
     border: 1px solid rgba(26, 25, 23, 0.08);
     min-height: calc(100dvh - 4.5rem);
   }
+}
+
+@media (min-width: 600px) and (orientation: landscape) {
+  .sheet-music-container {
+    padding-block: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-bottom));
+  }
+
+  .osmd-paper-sheet {
+    padding-block: 0.5rem;
+    min-height: calc(100dvh - 16px);
+  }
+
+  .score-header {
+    padding-block: 0.45rem 0;
+  }
+}
+
+/* Portrait music stand: an A4 sheet with a small, even desk margin. */
+@media (min-width: 600px) and (orientation: portrait) {
+  .sheet-music-container {
+    --sheet-height: calc(100dvh - max(12px, env(safe-area-inset-top)) - max(12px, env(safe-area-inset-bottom)));
+    background: var(--desk-bg);
+    padding: max(12px, env(safe-area-inset-top)) 10px max(12px, env(safe-area-inset-bottom));
+  }
+
+  .osmd-paper-sheet {
+    max-width: calc(var(--sheet-height) * 210 / 297);
+    min-height: min(var(--sheet-height), calc((100vw - 20px) * 297 / 210));
+    margin-block: auto;
+    padding: 2.5% 2%;
+    box-shadow: var(--paper-shadow);
+    border: 0;
+  }
+}
+
+.score-engraving svg {
+  display: block;
 }
 
 /* Edge tap zones (leaves center ~72% unobstructed for scrolling & toolbar toggle) */

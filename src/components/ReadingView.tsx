@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { OpenSheetMusicDisplay } from 'opensheetmusicdisplay';
+import { fitScore } from './scoreLayout';
+import type { PageRange } from '../engine/types';
 import { GeneratedResult } from '../engine/generator';
 import {
   ArrowLeft,
@@ -39,26 +41,10 @@ function getInitialZoomScale(): number {
   return 1.0;
 }
 
-function computeResponsiveLayout(containerWidth: number, zoomScale: number) {
-  let baseZoom = 0.95;
-  let measuresPerSystem = 4;
-
-  if (containerWidth < 560) {
-    // Narrow phone / split-screen
-    baseZoom = 0.78;
-    measuresPerSystem = 2;
-  } else if (containerWidth < 940) {
-    // Portrait tablet: let OSMD flow naturally by note density (typically 2-4 bars/system)
-    baseZoom = 0.86;
-    measuresPerSystem = 0;
-  } else {
-    // Landscape tablet / desktop
-    baseZoom = 0.95;
-    measuresPerSystem = 4;
-  }
-
-  const zoom = Math.max(0.55, Math.min(1.45, Number((baseZoom * zoomScale).toFixed(2))));
-  return { zoom, measuresPerSystem };
+function verticalInsets(element: HTMLElement) {
+  const css = getComputedStyle(element);
+  return parseFloat(css.paddingTop) + parseFloat(css.paddingBottom) +
+    parseFloat(css.borderTopWidth) + parseFloat(css.borderBottomWidth);
 }
 
 export const ReadingView: React.FC<ReadingViewProps> = ({
@@ -73,7 +59,11 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
   const osmdInstanceRef = useRef<OpenSheetMusicDisplay | null>(null);
   const isLoadedRef = useRef<boolean>(false);
   const isNavigatingRef = useRef<boolean>(false);
-  const lastRenderedWidthRef = useRef<number>(0);
+  const titleRef = useRef<HTMLElement>(null);
+  const layoutRef = useRef<{
+    width: number; height: number; scale: number; page: number;
+    pages: number;
+  } | null>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   const [leftTouchFlash, setLeftTouchFlash] = useState(false);
@@ -83,11 +73,8 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
   const [zoomScale, setZoomScale] = useState<number>(getInitialZoomScale);
   const [currentPage, setCurrentPage] = useState<number>(0);
 
-  const pageRanges =
-    currentPieceResult.piece.pageRanges && currentPieceResult.piece.pageRanges.length > 0
-      ? currentPieceResult.piece.pageRanges
-      : [{ startIdx: 0, endIdx: currentPieceResult.piece.measures.length - 1 }];
-  const totalPages = pageRanges.length;
+  const { pageRanges } = currentPieceResult.piece;
+  const [totalPages, setTotalPages] = useState(pageRanges.length);
   const safePage = Math.min(currentPage, totalPages - 1);
 
   const canGoLeft = safePage > 0 || historyIndex > 0;
@@ -98,29 +85,42 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
     (scale: number, pageIdx: number) => {
       const osmd = osmdInstanceRef.current;
       const container = osmdContainerRef.current;
-      if (!osmd || !container || !isLoadedRef.current) return;
+      const viewport = scrollContainerRef.current;
+      const title = titleRef.current;
+      const paper = container?.parentElement;
+      if (!osmd || !container || !viewport || !title || !paper || !isLoadedRef.current) return;
 
       const width = container.clientWidth;
+      const height = viewport.clientHeight - verticalInsets(viewport) - verticalInsets(paper) - title.offsetHeight;
       if (width <= 0) return;
 
-      const range =
-        pageRanges[Math.min(pageIdx, pageRanges.length - 1)] || {
-          startIdx: 0,
-          endIdx: currentPieceResult.piece.measures.length - 1
-        };
+      const previous = layoutRef.current;
+      const sameSize = previous && previous.width === width && previous.height === height && previous.scale === scale;
+      if (sameSize && previous.page === pageIdx) return;
 
-      const { zoom, measuresPerSystem } = computeResponsiveLayout(width, scale);
-      osmd.EngravingRules.RenderXMeasuresPerLineAkaSystem = measuresPerSystem;
-      osmd.EngravingRules.MinMeasureToDrawIndex = range.startIdx;
-      osmd.EngravingRules.MaxMeasureToDrawIndex = range.endIdx;
-      // Keep Number bounds at 0 so OSMD's ImplicitMeasure pickup branch never overrides our exact 0-based indices
-      osmd.EngravingRules.MinMeasureToDrawNumber = 0;
-      osmd.EngravingRules.MaxMeasureToDrawNumber = 0;
-      osmd.zoom = zoom;
-      osmd.render();
-      lastRenderedWidthRef.current = width;
+      const rules = osmd.EngravingRules;
+      rules.RenderXMeasuresPerLineAkaSystem = width < 560 ? 2 : 0;
+      // Use zero-based indices even for pieces with a pickup.
+      rules.MinMeasureToDrawNumber = 0;
+      rules.MaxMeasureToDrawNumber = 0;
+      const draw = (range: PageRange, zoom: number) => {
+        rules.MinMeasureToDrawIndex = range.startIdx;
+        rules.MaxMeasureToDrawIndex = range.endIdx;
+        const compact = zoom < 0.8 && width >= 560;
+        rules.MinimumDistanceBetweenSystems = compact ? 5 : 7.5;
+        rules.PageBottomMargin = compact ? 1.5 : 3.5;
+        osmd.zoom = zoom;
+        osmd.render();
+        return container.offsetHeight;
+      };
+
+      const { page, pages } = fitScore(pageRanges, width, height, scale, pageIdx, draw,
+        Boolean(sameSize && previous.pages > 1));
+      layoutRef.current = { width, height, scale, page, pages };
+      setTotalPages(pages);
+      if (page !== pageIdx) setCurrentPage(page);
     },
-    [pageRanges, currentPieceResult.piece.measures.length]
+    [pageRanges]
   );
 
   // 1. Create OSMD instance ONCE on mount and clean up on unmount
@@ -188,6 +188,7 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
 
     let cancelled = false;
     isLoadedRef.current = false;
+    layoutRef.current = null;
     setCurrentPage(0);
 
     osmd
@@ -230,23 +231,18 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
     }
   }, [zoomScale, safePage, applyLayoutAndRender]);
 
-  // 4. Debounced ResizeObserver on container width
+  // Observe the viewport and title, never the height of the rendered score.
   useEffect(() => {
-    const container = osmdContainerRef.current;
-    if (!container) return;
-
+    const viewport = scrollContainerRef.current;
+    const title = titleRef.current;
+    if (!viewport || !title) return;
     let timer: number | undefined;
-    const handleWidthChange = () => {
-      const currentWidth = container.clientWidth;
-      if (Math.abs(currentWidth - lastRenderedWidthRef.current) < 4) return;
+    const observer = new ResizeObserver(() => {
       window.clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        applyLayoutAndRender(zoomScale, safePage);
-      }, 150);
-    };
-
-    const observer = new ResizeObserver(handleWidthChange);
-    observer.observe(container);
+      timer = window.setTimeout(() => applyLayoutAndRender(zoomScale, safePage), 120);
+    });
+    observer.observe(viewport);
+    observer.observe(title);
 
     return () => {
       window.clearTimeout(timer);
@@ -492,19 +488,20 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
         className="osmd-paper-sheet"
         onClick={() => setShowToolbar(prev => !prev)}
       >
-        {safePage === 0 ? (
-          <header className="score-header">
+        <div aria-hidden={safePage !== 0} style={safePage ? { height: 0, overflow: 'hidden' } : undefined}>
+          <header ref={titleRef} className="score-header">
             <h1 className="score-title">{currentPieceResult.piece.title}</h1>
             <p className="score-subtitle">{currentPieceResult.piece.composer}</p>
           </header>
-        ) : (
+        </div>
+        {safePage > 0 && (
           <header className="score-running-header">
             <span>{currentPieceResult.piece.title}</span>
             <span>Page {safePage + 1} of {totalPages}</span>
           </header>
         )}
 
-        <div ref={osmdContainerRef} style={{ width: '100%' }} />
+        <div ref={osmdContainerRef} className="score-engraving" />
 
         {totalPages > 1 && (
           <footer className="score-page-footer">
