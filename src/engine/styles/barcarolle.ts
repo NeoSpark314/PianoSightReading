@@ -1,3 +1,4 @@
+import { barcarollePhrases, phraseBar } from './phrases';
 import {
   ArticulationType,
   ChordDefinition,
@@ -40,9 +41,11 @@ interface BarcarolleMotif {
   minDifficulty: DifficultyLevel;
   maxDifficulty?: DifficultyLevel;
   cells: BarcarolleMotifCell[];
+  answer?: BarcarolleMotifCell[];
 }
 
 const BARCAROLLE_MOTIFS: BarcarolleMotif[] = [
+  ...barcarollePhrases,
   // Level 1
   {
     id: 'venetian-sway',
@@ -667,7 +670,7 @@ function realizeBarcarolleCadenceRh(
 }
 
 function realizeBarcarolleMotifRh(
-  motif: BarcarolleMotif,
+  cells: BarcarolleMotifCell[],
   hm: HarmonicMeasure,
   keyKey: string,
   prevRhPitch: NotePitch | null,
@@ -698,8 +701,8 @@ function realizeBarcarolleMotifRh(
   let beatOffset = 0;
   const notes: NoteData[] = [];
 
-  for (let i = 0; i < motif.cells.length; i++) {
-    const cell = motif.cells[i];
+  for (let i = 0; i < cells.length; i++) {
+    const cell = cells[i];
     const durBeats = DURATION_SPECS[cell.duration].quarterBeats;
     const ev = getActiveHarmonicEvent(events, beatOffset);
 
@@ -865,7 +868,7 @@ export const barcarolleStyle: StyleRealizer = {
         const encourageDyads =
           difficulty >= 2 && (blueprint.sectionId === "A'" || blueprint.sectionId === 'B' || blueprint.sectionId === "A''");
         trebleNotes = realizeBarcarolleMotifRh(
-          activeMotif,
+          phraseBar(activeMotif, blueprint.phrasePos),
           hm,
           keyKey,
           prevRhPitch,

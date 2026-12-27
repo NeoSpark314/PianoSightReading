@@ -1,8 +1,18 @@
 import { describe, it } from 'node:test';
+import { isDeepStrictEqual } from 'node:util';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { op68Contours } from '../src/engine/styles/chorale';
+import { choosePlayableTake, playabilityCost } from '../src/engine/playability';
+import { makeNote, makeRest, makeChord } from '../src/engine/durationUtils';
 import assert from 'node:assert/strict';
-import { buildKeyChordPalette } from '../src/engine/harmonics';
+import { buildKeyChordPalette, generateHarmonicProgression } from '../src/engine/harmonics';
+import { planMusicalForm } from '../src/engine/formPlanner';
+import {
+  barcarollePhrases, baroquePhrases, bluesPhrases, classicalPhrases, popPhrases, waltzPhrases
+} from '../src/engine/styles/phrases';
 import { generateSightReadingPiece } from '../src/engine/generator';
-import { ALL_STYLES } from '../src/engine/styles';
+import { ALL_STYLES, getStyleRealizer } from '../src/engine/styles';
 import { ALL_KEYS } from '../src/engine/pitchUtils';
 import { DURATION_SPECS, getExpectedMeasureDivisions, sumDivisions } from '../src/engine/durationUtils';
 import { DifficultyLevel, LengthOption, MeasureData, NoteData, NotePitch, ResolvedKeyCenter } from '../src/engine/types';
@@ -52,6 +62,126 @@ function assertNoHandCollision(m: MeasureData, ctx: string): void {
     );
   }
 }
+
+describe('Keyboard movement', () => {
+  const pitch = (midi: number): NotePitch => ({ midi, step: 'C', octave: 4 });
+  const line = (...keys: number[]) => keys.map(k => makeNote(pitch(k), 'eighth'));
+  const bar = (trebleNotes: NoteData[], bassNotes: NoteData[] = []): MeasureData =>
+    ({ trebleNotes, bassNotes, measureNumber: 1 });
+
+  it('distinguishes a fixed position, a fast crossing and an octave stretch', () => {
+    assert.equal(playabilityCost([bar(line(60, 67, 64, 67, 60, 67))], 1, 120), 0);
+    const chromatic = [bar(line(60, 61, 62, 63, 64, 65))];
+    assert.ok(playabilityCost(chromatic, 1, 120) > playabilityCost(chromatic, 3, 120));
+    const octave = [bar([], [makeChord([pitch(48), pitch(60)], 'half')])];
+    assert.ok(playabilityCost(octave, 1, 80) > 0);
+    assert.equal(playabilityCost(octave, 3, 80), 0);
+  });
+
+  it('accounts for tempo, rests, ties and jumps across bar lines', () => {
+    const jump = [bar(line(48)), bar(line(64))];
+    const rested = [bar([...line(48), makeRest('quarter')]), bar(line(64))];
+    const tied = [bar([makeNote(pitch(48), 'eighth', { tie: 'start' })]),
+      bar([makeNote(pitch(48), 'quarter', { tie: 'stop' }), ...line(64)])];
+    assert.ok(playabilityCost(jump, 1, 120) > playabilityCost(jump, 1, 60));
+    assert.ok(playabilityCost(jump, 1, 120) > playabilityCost(rested, 1, 120));
+    assert.equal(playabilityCost(tied, 1, 120), playabilityCost(rested, 1, 120));
+  });
+
+  it('keeps an easy take and limits retries for difficult ones', () => {
+    const easy = { measures: [bar(line(60, 62))] };
+    const hard = { measures: [bar(line(60, 84))] };
+    const better = { measures: [bar(line(60, 76))] };
+    const queue = [easy, hard, better, hard, easy];
+    const take = () => queue.shift()!;
+    assert.equal(choosePlayableTake(take, 1, 120), easy);
+    assert.equal(choosePlayableTake(take, 1, 120), better);
+    assert.equal(queue.length, 1);
+  });
+
+  it('keeps beginner waltz bass-to-chord travel compact across keys', t => {
+    let seed = 891;
+    t.mock.method(Math, 'random', () => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    });
+    let checked = 0;
+    for (const keyCenter of ALL_KEYS) {
+      const { piece } = generateSightReadingPiece({
+        style: 'waltz', keyCenter, difficulty: 1, length: 'standard'
+      });
+      for (const { bassNotes } of piece.measures) {
+        const [bass, chord] = bassNotes;
+        if (!bass?.pitch || !chord?.pitches) continue;
+        const top = chord.pitches[chord.pitches.length - 1];
+        assert.ok(top.midi - bass.pitch.midi <= 12, keyCenter);
+        checked++;
+      }
+    }
+    assert.ok(checked > 0);
+  });
+});
+
+describe('Two-bar phrase library', () => {
+  const libraries = {
+    alberti: classicalPhrases, baroque: baroquePhrases, waltz: waltzPhrases,
+    pop: popPhrases, blues: bluesPhrases, barcarolle: barcarollePhrases
+  };
+
+  it('verifies the local repertoire archive and its pattern IDs', () => {
+    const catalog = JSON.parse(readFileSync('references/catalog.json', 'utf8'));
+    for (const work of catalog.works) {
+      for (const file of work.files) {
+        const data = readFileSync(`references/${work.id}/${file.name}`);
+        assert.equal(data.length, file.bytes);
+        assert.equal(createHash('sha256').update(data).digest('hex'), file.sha256, file.name);
+      }
+      for (const { style, patternId } of work.patterns) {
+        const ids = style === 'chorale' ? Object.keys(op68Contours) :
+          libraries[style as keyof typeof libraries].map(p => p.id);
+        assert.ok(ids.includes(patternId), patternId);
+      }
+    }
+  });
+
+  for (const style of Object.keys(libraries) as (keyof typeof libraries)[]) {
+    it(`plays each ${style} call and answer together at its entry level`, t => {
+      let roll = 0;
+      t.mock.method(Math, 'random', () => roll);
+      for (const phrase of libraries[style]) {
+        const { meter, minDifficulty: level } = phrase;
+        const [beats, beatType] = meter.split('/').map(Number);
+        const time = { beats, beatType, name: meter };
+        const expected = [phrase.cells, phrase.answer].map(bar =>
+          bar.flatMap(cell => 'isTripletBeat' in cell && cell.isTripletBeat
+            ? Array(3).fill('eighth-triplet')
+            : [('isRest' in cell && cell.isRest ? 'rest-' : '') + cell.duration])
+        );
+        assert.notDeepEqual(expected[0], expected[1], phrase.id);
+        roll = 0;
+        const { blueprints } = planMusicalForm(8, style, level);
+        const harmony = generateHarmonicProgression('C', blueprints, style, time, level);
+        // Sweep the motif pool without depending on its ordering or size.
+        let found = false;
+        for (let i = 0; i < 32 && !found; i++) {
+          roll = i / 32;
+          const bars = getStyleRealizer(style).realizePiece(harmony, time, 'C', level);
+          const answer = style === 'baroque' ? bars[1].bassNotes : bars[1].trebleNotes;
+          const actual = [bars[0].trebleNotes, answer].map(notes =>
+            notes.map(n => (n.isRest ? 'rest-' : '') + n.duration)
+          );
+          if (!isDeepStrictEqual(actual, expected)) continue;
+          found = true;
+          for (const bar of bars.slice(0, 2)) {
+            assert.equal(sumDivisions(bar.trebleNotes), getExpectedMeasureDivisions(time), phrase.id);
+            assertNoHandCollision(bar, phrase.id);
+          }
+        }
+        assert.ok(found, `Missing paired rhythms for ${phrase.id}`);
+      }
+    });
+  }
+});
 
 describe('Harmonics & Enharmonic Spelling (All 18 Keys)', () => {
   it('spells secondary dominants, borrowed chords, and 4-sharp/4-flat keys with textbook enharmonics', () => {

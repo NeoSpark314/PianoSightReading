@@ -1,3 +1,4 @@
+import { bluesPhrases, phraseBar } from './phrases';
 import {
   ArticulationType,
   ChordDefinition,
@@ -39,9 +40,11 @@ interface BluesMotif {
   id: string;
   minDifficulty: DifficultyLevel;
   cells: BluesMotifCell[];
+  answer?: BluesMotifCell[];
 }
 
 const BLUES_MOTIFS: BluesMotif[] = [
+  ...bluesPhrases,
   // Level 1
   {
     id: 'blues-call',
@@ -820,7 +823,7 @@ function realizeBluesCadenceRh(
 }
 
 function realizeBluesMotifRh(
-  motif: BluesMotif,
+  cells: BluesMotifCell[],
   hm: HarmonicMeasure,
   keyKey: string,
   prevRhPitch: NotePitch | null,
@@ -847,8 +850,8 @@ function realizeBluesMotifRh(
   const notes: NoteData[] = [];
   let hasSounded = false;
 
-  for (let i = 0; i < motif.cells.length; i++) {
-    const cell = motif.cells[i];
+  for (let i = 0; i < cells.length; i++) {
+    const cell = cells[i];
     const durBeats = DURATION_SPECS[cell.duration].quarterBeats;
     const activeEvent = getActiveHarmonicEvent(events, beatOffset);
 
@@ -1012,7 +1015,7 @@ export const bluesJazzStyle: StyleRealizer = {
       } else {
         const activeMotif = isCompingSection ? motifB : motifA;
         trebleNotes = realizeBluesMotifRh(
-          activeMotif,
+          phraseBar(activeMotif, blueprint.phrasePos),
           hm,
           keyKey,
           prevRhPitch,

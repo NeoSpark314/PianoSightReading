@@ -1,3 +1,4 @@
+import { chooseReturn, waltzPhrases, phraseBar } from './phrases';
 import {
   ArticulationType,
   ChordDefinition,
@@ -37,10 +38,12 @@ interface WaltzMotif {
   id: string;
   minDifficulty: DifficultyLevel;
   cells: WaltzMotifCell[];
+  answer?: WaltzMotifCell[];
 }
 
 // Curated Romantic Waltz (Chopin / Brahms / Schubert / Tchaikovsky) 3/4 RH motif library.
 const WALTZ_MOTIFS: WaltzMotif[] = [
+  ...waltzPhrases,
   // Level 1: singing, accessible 3/4 waltz phrases
   {
     id: 'waltz-cantabile',
@@ -249,6 +252,15 @@ function maybeHarmonizeWaltzNote(
   return makeChord([lower, melody], duration, opts);
 }
 
+// Keep a full octave of bass choices. Prefer closer inversions on beat two
+// while leaving at least twelve chromatic pitches available for the chord.
+const bassRanges = { 1: [43, 54], 2: [40, 51], 3: [33, 47] } as const;
+
+function chordCeiling(bass: NotePitch, max: number, level: DifficultyLevel) {
+  if (level === 3) return max;
+  return Math.min(max, Math.max(56, bass.midi + (level === 1 ? 12 : 15)));
+}
+
 function buildFinalWaltzBass(
   chord: ChordDefinition,
   prevBassMidi: number | null,
@@ -256,8 +268,7 @@ function buildFinalWaltzBass(
   lhChordMax: number,
   difficulty: DifficultyLevel
 ): NoteData[] {
-  const bassMin = difficulty === 1 ? 41 : difficulty === 2 ? 36 : 33;
-  const bassMax = difficulty === 1 ? 52 : 47;
+  const [bassMin, bassMax] = bassRanges[difficulty];
   const root = chooseBassNote(chord, prevBassMidi, bassMin, bassMax, false);
 
   if (difficulty === 1) {
@@ -267,7 +278,7 @@ function buildFinalWaltzBass(
     return fifth ? [makeChord([root, fifth], 'dotted-half')] : [makeNote(root, 'dotted-half')];
   }
 
-  const tonicChord = voiceClosePosition(chord, prevChordVoicing, 45, lhChordMax, 3, false);
+  const tonicChord = voiceClosePosition(chord, prevChordVoicing, 45, chordCeiling(root, lhChordMax, difficulty), 3, false);
   return [
     makeNote(root, 'quarter', { articulations: ['tenuto'] }),
     makeChord(tonicChord, 'half')
@@ -284,9 +295,7 @@ function realizeWaltzLhMeasure(
 ): { notes: NoteData[]; nextBassMidi: number; nextVoicing: NotePitch[] | null } {
   const { blueprint, events } = hm;
   const chordSize = difficulty === 1 ? 2 : 3;
-  // L1 compact (F2..E3), L2 Romantic (C2..B2), L3 deep concert bass ledger lines (A1..B2)
-  const bassMin = difficulty === 1 ? 41 : difficulty === 2 ? 36 : 33;
-  const bassMax = difficulty === 1 ? 52 : 47;
+  const [bassMin, bassMax] = bassRanges[difficulty];
   const chordMin = 45;
 
   if (blueprint.isFinal) {
@@ -297,7 +306,7 @@ function realizeWaltzLhMeasure(
 
   if (events.length === 2) {
     const b1 = chooseBassNote(events[0].chord, prevBassMidi, bassMin, bassMax, false);
-    const c1 = voiceClosePosition(events[0].chord, prevChordVoicing, chordMin, lhChordMax, chordSize, false);
+    const c1 = voiceClosePosition(events[0].chord, prevChordVoicing, chordMin, chordCeiling(b1, lhChordMax, difficulty), chordSize, false);
     const c2 = voiceClosePosition(events[1].chord, c1, chordMin, lhChordMax, chordSize, true);
     return {
       notes: [
@@ -322,7 +331,7 @@ function realizeWaltzLhMeasure(
     chord,
     prevChordVoicing,
     chordMin,
-    lhChordMax,
+    chordCeiling(bassNote, lhChordMax, difficulty),
     chordSize,
     false
   );
@@ -609,7 +618,7 @@ function realizeWaltzCadenceRh(
 }
 
 function realizeWaltzMotifRh(
-  motif: WaltzMotif,
+  cells: WaltzMotifCell[],
   hm: HarmonicMeasure,
   keyKey: string,
   prevRhPitch: NotePitch | null,
@@ -641,8 +650,8 @@ function realizeWaltzMotifRh(
   let beatOffset = 0;
   const notes: NoteData[] = [];
 
-  for (let i = 0; i < motif.cells.length; i++) {
-    const cell = motif.cells[i];
+  for (let i = 0; i < cells.length; i++) {
+    const cell = cells[i];
     const durBeats = DURATION_SPECS[cell.duration].quarterBeats;
     const activeEvent = getActiveHarmonicEvent(events, beatOffset);
 
@@ -737,7 +746,7 @@ export const waltzStyle: StyleRealizer = {
     const motifA = pick(primaryPool.length > 0 ? primaryPool : eligibleMotifs);
     const contrastPool = eligibleMotifs.filter(m => m.id !== motifA.id);
     const motifB = contrastPool.length > 0 ? pick(contrastPool) : motifA;
-    const motifAprime = contrastPool.length > 1 ? pick(contrastPool.filter(m => m.id !== motifB.id)) : motifA;
+    const motifAprime = chooseReturn(motifA, motifB, contrastPool);
 
     const useAprimeBrokenContrast = Math.random() < 0.6;
     const useRegisterLift = difficulty >= 3 && Math.random() < 0.5;
@@ -818,7 +827,7 @@ export const waltzStyle: StyleRealizer = {
               ? motifAprime
               : motifA;
         trebleNotes = realizeWaltzMotifRh(
-          activeMotif,
+          phraseBar(activeMotif, blueprint.phrasePos),
           hm,
           keyKey,
           prevRhPitch,

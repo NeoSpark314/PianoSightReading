@@ -1,3 +1,4 @@
+import { chooseReturn, classicalPhrases, phraseBar } from './phrases';
 import {
   ArticulationType,
   ChordDefinition,
@@ -47,10 +48,12 @@ interface ClassicalMotif {
   meter: '4/4' | '3/4' | '2/4';
   minDifficulty: DifficultyLevel;
   cells: ClassicalMotifCell[];
+  answer?: ClassicalMotifCell[];
 }
 
 // Curated Classical Sonatina (Clementi / Kuhlau / Mozart / Haydn) motifs across 4/4, 3/4, and 2/4
 const CLASSICAL_MOTIFS: ClassicalMotif[] = [
+  ...classicalPhrases,
   // --- 4/4 Motifs ---
   {
     id: 'cantabile-arch',
@@ -939,7 +942,7 @@ function realizeClassicalCadenceRh(
 }
 
 function realizeClassicalMotifRh(
-  motif: ClassicalMotif,
+  cells: ClassicalMotifCell[],
   hm: HarmonicMeasure,
   keyKey: string,
   prevRhPitch: NotePitch | null,
@@ -971,8 +974,8 @@ function realizeClassicalMotifRh(
   let beatOffset = 0;
   const notes: NoteData[] = [];
 
-  for (let i = 0; i < motif.cells.length; i++) {
-    const cell = motif.cells[i];
+  for (let i = 0; i < cells.length; i++) {
+    const cell = cells[i];
     const durBeats = DURATION_SPECS[cell.duration].quarterBeats;
     const activeEvent = getActiveHarmonicEvent(events, beatOffset);
 
@@ -1091,7 +1094,7 @@ export const classicalStyle: StyleRealizer = {
     const otherMotifs = eligibleMotifs.filter(m => m.id !== motifA.id);
     const motifB = otherMotifs.length > 0 ? pick(otherMotifs) : motifA;
     // Alternate motif for A' variation so bars 13-14 don't feel mechanically stamped
-    const motifAprime = otherMotifs.length > 1 ? pick(otherMotifs.filter(m => m.id !== motifB.id)) : motifA;
+    const motifAprime = chooseReturn(motifA, motifB, otherMotifs);
 
     const primaryLh: ClassicalLhTexture =
       difficulty === 1 && Math.random() < 0.3 ? 'quarterBroken' : 'alberti';
@@ -1194,7 +1197,7 @@ export const classicalStyle: StyleRealizer = {
               ? motifAprime
               : motifA;
         trebleNotes = realizeClassicalMotifRh(
-          activeMotif,
+          phraseBar(activeMotif, blueprint.phrasePos),
           hm,
           keyKey,
           prevRhPitch,

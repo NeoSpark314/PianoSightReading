@@ -1,3 +1,4 @@
+import { baroquePhrases, phraseBar } from './phrases';
 import {
   ArticulationType,
   ChordDefinition,
@@ -35,10 +36,12 @@ interface BaroqueSubject {
   minDifficulty: DifficultyLevel;
   maxDifficulty?: DifficultyLevel;
   cells: BaroqueSubjectCell[];
+  answer?: BaroqueSubjectCell[];
 }
 
 // Curated idiomatic Baroque 4/4 & 3/4 subjects (Anna Magdalena -> Little Preludes -> Two-Part Inventions).
 const BAROQUE_SUBJECTS: BaroqueSubject[] = [
+  ...baroquePhrases,
   // --- 4/4 Level 1 ---
   {
     id: 'canon-walk',
@@ -479,7 +482,7 @@ function applyBaroqueArticulation(notes: NoteData[]): NoteData[] {
 }
 
 function realizeBaroqueSubject(
-  subject: BaroqueSubject,
+  cells: BaroqueSubjectCell[],
   events: HarmonicEvent[],
   startTargetMidi: number,
   invertContour: boolean,
@@ -499,8 +502,8 @@ function realizeBaroqueSubject(
   let beatOffset = 0;
   const notes: NoteData[] = [];
 
-  for (let i = 0; i < subject.cells.length; i++) {
-    const cell = subject.cells[i];
+  for (let i = 0; i < cells.length; i++) {
+    const cell = cells[i];
     const durBeats = DURATION_SPECS[cell.duration].quarterBeats;
     const ev = getActiveHarmonicEvent(events, beatOffset);
 
@@ -1219,7 +1222,7 @@ export const baroqueStyle: StyleRealizer = {
 
       const isSectionB = blueprint.sectionId === 'B';
       const isSecondPhraseSwap = blueprint.phraseIndex % 2 === 1;
-      const activeSubject = isSectionB ? subjectB : subjectA;
+      const activeSubject = phraseBar(isSectionB ? subjectB : subjectA, blueprint.phrasePos);
       const invertContour =
         isSectionB || (difficulty >= 2 && isSecondPhraseSwap && blueprint.phrasePos === 1);
 

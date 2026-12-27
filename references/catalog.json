@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 1,
+  "works": [
+    {
+      "id": "mozart-k545-i",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Sonata in C major, K. 545, I. Allegro",
+      "meter": "4/4",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Alejandro Sierra",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=998",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/MozartWA/KV545/K545-1/"
+      },
+      "patterns": [
+        {
+          "patternId": "k545-opening",
+          "style": "alberti",
+          "measures": [
+            1,
+            2
+          ],
+          "adaptation": "Triadic half-quarter-quarter opening with a simplified turning answer and breath."
+        },
+        {
+          "patternId": "k545-scale-wave",
+          "style": "alberti",
+          "measures": [
+            5,
+            6
+          ],
+          "adaptation": "Shorten the rising and falling scales to eighth-note waves."
+        }
+      ],
+      "files": [
+        {
+          "name": "K545-1-a4.pdf",
+          "format": "pdf",
+          "bytes": 142440,
+          "sha256": "97a3a59fe632fe1ee8f603d0fdca8dedfa78fa636d308cf4e0969eb74ed29151"
+        },
+        {
+          "name": "K545-1.ly",
+          "format": "lilypond",
+          "bytes": 8195,
+          "sha256": "84d0e951e6d8807d3286f31ed7878a35dfddb9850bbae9156be0f5ac0a3e2e10"
+        },
+        {
+          "name": "K545-1.mid",
+          "format": "midi",
+          "bytes": 11580,
+          "sha256": "54e510ba1e5865aeedc4e96bf70b83c93ecddf5b66660033ef98a5a8204ab02d"
+        }
+      ]
+    },
+    {
+      "id": "petzold-anh114",
+      "composer": "Christian Petzold (attributed)",
+      "title": "Minuet in G major, BWV Anh. 114",
+      "meter": "3/4",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Allen Garvin",
+        "license": "Public Domain",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=75",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/BachJS/BWVAnh114/anna-magdalena-04/"
+      },
+      "patterns": [
+        {
+          "patternId": "anh114-minuet",
+          "style": "baroque",
+          "measures": [
+            1,
+            2
+          ],
+          "adaptation": "Reduce the opening leap to an adjacent chord tone, then climb by step."
+        },
+        {
+          "patternId": "anh114-descending",
+          "style": "baroque",
+          "measures": [
+            5,
+            6
+          ],
+          "adaptation": "Pass the descending sequence between hands and lengthen the last note."
+        }
+      ],
+      "files": [
+        {
+          "name": "anna-magdalena-04-a4.pdf",
+          "format": "pdf",
+          "bytes": 180708,
+          "sha256": "6b34ba44122d9694156a113c749eee0bf3232f54ead431a44be6f2a1b6f32c8b"
+        },
+        {
+          "name": "anna-magdalena-04.ly",
+          "format": "lilypond",
+          "bytes": 3866,
+          "sha256": "aa6c19e6fecf20753591d739f9e6cf32f3d925fa8a50245c011c8928a1cd1d83"
+        },
+        {
+          "name": "anna-magdalena-04.mid",
+          "format": "midi",
+          "bytes": 1987,
+          "sha256": "fd87a6673e18104047842a1c858d2c9d8eb9ad845d7a8fa46e3664b17642cb75"
+        }
+      ]
+    },
+    {
+      "id": "chopin-op64-1",
+      "composer": "Frédéric Chopin",
+      "title": "Waltz in D-flat major, Op. 64 No. 1",
+      "meter": "3/4",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Magnus Lewis-Smith",
+        "license": "Public Domain",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=483",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/ChopinFF/O64/chopin_valse_op64_no1/"
+      },
+      "patterns": [
+        {
+          "patternId": "op64-circling",
+          "style": "waltz",
+          "measures": [
+            1,
+            2
+          ],
+          "adaptation": "Alternate stepwise turns and chord skips in a six-eighth pulse."
+        },
+        {
+          "patternId": "op64-falling-line",
+          "style": "waltz",
+          "measures": [
+            9,
+            10
+          ],
+          "adaptation": "Keep the dotted opening and simplify the ornament in the answer."
+        }
+      ],
+      "files": [
+        {
+          "name": "chopin_valse_op64_no1-a4.pdf",
+          "format": "pdf",
+          "bytes": 369432,
+          "sha256": "bef0557dd6d14aff2c52e132fb52df1864e61951289bde9fa47fc0667eb1a16f"
+        },
+        {
+          "name": "chopin_valse_op64_no1-lys.zip",
+          "format": "lilypond-zip",
+          "bytes": 7967,
+          "sha256": "454db76ff64d7a9d55698df98fb3637f0c805ff66c276e041c84d87896e73f75"
+        },
+        {
+          "name": "chopin_valse_op64_no1.mid",
+          "format": "midi",
+          "bytes": 13086,
+          "sha256": "62333ad9f9b22603d009734ab500330a12ac09aeca13d185ac0ba64a7fb9d206"
+        }
+      ]
+    },
+    {
+      "id": "joplin-entertainer",
+      "composer": "Scott Joplin",
+      "title": "The Entertainer",
+      "meter": "2/4",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Chris Sawer, revised by Simon Albrecht",
+        "license": "Public Domain",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=263",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/JoplinS/entertainer/"
+      },
+      "patterns": [
+        {
+          "patternId": "ragtime-intro",
+          "style": "blues",
+          "measures": [
+            1,
+            2
+          ],
+          "adaptation": "Double rhythmic values for 4/4 and shorten the response."
+        },
+        {
+          "patternId": "ragtime-hook",
+          "style": "pop",
+          "measures": [
+            5,
+            6
+          ],
+          "adaptation": "Double rhythmic values for 4/4, omit the cross-bar tie and substitute a single-line fill."
+        }
+      ],
+      "files": [
+        {
+          "name": "entertainer-a4.pdf",
+          "format": "pdf",
+          "bytes": 255142,
+          "sha256": "c1371e0827ee8ec5df5f1a56483bc826035c2608e2f3e5f35cd43fc12fe292f7"
+        },
+        {
+          "name": "entertainer.ly",
+          "format": "lilypond",
+          "bytes": 11100,
+          "sha256": "3a07fcf4f47b6000ced3e6579ef74bebb3c15af82d542a3aa42271f797544f7d"
+        },
+        {
+          "name": "entertainer.mid",
+          "format": "midi",
+          "bytes": 22084,
+          "sha256": "33e4e81ee64ffb2edf90d1c6a1ddee7276507296bfb915c2bb775231a467f066"
+        }
+      ]
+    },
+    {
+      "id": "schumann-op68-4",
+      "composer": "Robert Schumann",
+      "title": "Album for the Young, Op. 68 No. 4, Chorale",
+      "meter": "4/4",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Philippe Hézaine",
+        "license": "CC-BY-SA-2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=782",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/SchumannR/O68/schumann-op68-04-choral/"
+      },
+      "patterns": [
+        {
+          "patternId": "op68-descent",
+          "style": "chorale",
+          "measures": [
+            1,
+            4
+          ],
+          "adaptation": "Use the first three bars of half-note soprano targets with an independent cadence."
+        },
+        {
+          "patternId": "op68-arch",
+          "style": "chorale",
+          "measures": [
+            5,
+            8
+          ],
+          "adaptation": "Raise the high point of the second phrase before the cadence."
+        }
+      ],
+      "files": [
+        {
+          "name": "schumann-op68-04-choral-a4.pdf",
+          "format": "pdf",
+          "bytes": 52694,
+          "sha256": "319037440382f8c0f5125b38be6c0399b2f734f42536b386fae81b932fba5fc1"
+        },
+        {
+          "name": "schumann-op68-04-choral.ly",
+          "format": "lilypond",
+          "bytes": 5561,
+          "sha256": "657ee774a74ac536c7d134b752a3bdb32c8fd5c3fee3fbbc559bc5963a774eb3"
+        },
+        {
+          "name": "schumann-op68-04-choral.mid",
+          "format": "midi",
+          "bytes": 2237,
+          "sha256": "bd9d599df0929ae20a211fb40e528a1e17125c656ad979cebad2ad37499f2c86"
+        }
+      ]
+    },
+    {
+      "id": "mendelssohn-op19-6",
+      "composer": "Felix Mendelssohn",
+      "title": "Venetian Gondola Song, Op. 19 No. 6",
+      "meter": "6/8",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Ryan Prince",
+        "license": "CC-BY-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1679",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/Mendelssohn-BartholdyF/O19/Lieder-ohne-Worte-Venetianisches-Gondellied-Op19-No6/"
+      },
+      "patterns": [
+        {
+          "patternId": "op19-sustained-song",
+          "style": "barcarolle",
+          "measures": [
+            3,
+            5
+          ],
+          "adaptation": "Compress the sustained opening to two measures with a breath."
+        },
+        {
+          "patternId": "op19-cantabile",
+          "style": "barcarolle",
+          "measures": [
+            12,
+            13
+          ],
+          "adaptation": "Thin the descending dyads to a decorated melody with optional supporting tones."
+        }
+      ],
+      "files": [
+        {
+          "name": "Lieder-ohne-Worte-Venetianisches-Gondellied-Op19-No6-a4.pdf",
+          "format": "pdf",
+          "bytes": 75947,
+          "sha256": "cfddc20fd217811589f5d424781107c7c46ac03c581de29bb4a9d173052abe2d"
+        },
+        {
+          "name": "Lieder-ohne-Worte-Venetianisches-Gondellied-Op19-No6.ly",
+          "format": "lilypond",
+          "bytes": 9418,
+          "sha256": "9527e0539e4be9ca23652538dcf68b87e6c69ec389a1953ec7aa56bbc5d9376c"
+        },
+        {
+          "name": "Lieder-ohne-Worte-Venetianisches-Gondellied-Op19-No6.mid",
+          "format": "midi",
+          "bytes": 5456,
+          "sha256": "5802613dedb30041f5045b3f16bb31e336a7acaedd2d0764121537fa5ab95816"
+        }
+      ]
+    }
+  ]
+}

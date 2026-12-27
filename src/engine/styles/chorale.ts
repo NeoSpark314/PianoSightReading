@@ -94,6 +94,22 @@ function tryBuildSopranoSuspension(
   return safeSopranoStep(satb.soprano, satb.alto, 1, keyKey, ev, sopMax);
 }
 
+// Semitone offsets for the soprano target, one per bar. The voicer can
+// prefer a closer chord tone to preserve spacing and smooth inner voices.
+const sopranoContours = [
+  [0, 0, 0, 0],   // follow the form's register curve
+  [-2, 2, 1, -1], // early arch
+  [3, 1, -2, -2], // descending line
+  [0, -2, 3, 0]   // dip before the high point
+];
+
+// Schumann Op. 68 No. 4, mm. 1–4 and 5–8. Half-note targets relative
+// to the opening register. Cadence bars retain the form's own resolution.
+export const op68Contours = {
+  'op68-descent': [[0, 2], [4, 2], [0, -1]],
+  'op68-arch': [[0, 2], [4, 5], [4, 2]]
+};
+
 export const choraleStyle: StyleRealizer = {
   id: 'chorale',
   displayName: 'Chorale (4-Part Voice Leading)',
@@ -122,13 +138,20 @@ export const choraleStyle: StyleRealizer = {
     const sopMax = difficulty === 1 ? 76 : difficulty === 2 ? 79 : 81;
     const voiceOptsBase = { bassMinMidi: bassMin, bassMaxMidi: bassMax, sopranoMaxMidi: sopMax };
     const fullDur = getFullMeasureDuration(timeSignature);
+    const theme = Math.floor(Math.random() * sopranoContours.length);
+    const contrast = (theme + 1 + Math.floor(Math.random() * (sopranoContours.length - 1))) % sopranoContours.length;
+    const hymn = timeSignature.name === '4/4' && Math.random() < 0.35;
 
     let prevSatb: SATBVoicing | null = null;
 
     for (let i = 0; i < harmonicMeasures.length; i++) {
       const hm = harmonicMeasures[i];
       const { blueprint, events } = hm;
-      const targetSop = 68 + Math.round((blueprint.energy - 0.45) * 9);
+      const contour = sopranoContours[blueprint.sectionId === 'B' ? contrast : theme];
+      const line = blueprint.phraseIndex % 2 ? op68Contours['op68-arch'] : op68Contours['op68-descent'];
+      const targets = hymn ? line[blueprint.phrasePos] : undefined;
+      const targetSop = targets ? 67 + targets[0] :
+        68 + Math.round((blueprint.energy - 0.45) * 9) + contour[blueprint.phrasePos];
 
       const trebleNotes: NoteData[] = [];
       const bassNotes: NoteData[] = [];
@@ -207,7 +230,7 @@ export const choraleStyle: StyleRealizer = {
         const s2 = voiceFourPartChorale(
           events[1].chord,
           s1,
-          targetSop + (blueprint.phrasePos === 2 ? 2 : -1),
+          targets ? 67 + targets[1] : targetSop + (blueprint.phrasePos === 2 ? 2 : -1),
           { ...voiceOptsBase, forceRootBass: forceRoot2 }
         );
         prevSatb = s2;
@@ -216,7 +239,9 @@ export const choraleStyle: StyleRealizer = {
         const bassInterval = s2.bass.midi - s1.bass.midi;
         const d2: NoteDuration = timeSignature.name === '3/4' ? 'quarter' : 'half';
 
-        if (difficulty >= 2 && (Math.abs(sopInterval) === 3 || Math.abs(sopInterval) === 4)) {
+        if (targets) {
+          trebleNotes.push(makeRh(s1, 'half'), makeRh(s2, 'half'));
+        } else if (difficulty >= 2 && (Math.abs(sopInterval) === 3 || Math.abs(sopInterval) === 4)) {
           const dir = sopInterval > 0 ? 1 : -1;
           const passing = safeSopranoStep(s1.soprano, s1.alto, dir, keyKey, events[0], sopMax);
           if (passing && passing.midi !== s2.soprano.midi) {
@@ -263,7 +288,7 @@ export const choraleStyle: StyleRealizer = {
           ...voiceOptsBase,
           forceRootBass: i === 0
         });
-        const altTarget =
+        const altTarget = targets ? 67 + targets[1] :
           satb.soprano.midi >= sopMax - 4 ? satb.soprano.midi - 3 : satb.soprano.midi + 3;
         const altSatb = voiceFourPartChorale(events[0].chord, satb, altTarget, voiceOptsBase);
         prevSatb = altSatb;
@@ -271,7 +296,10 @@ export const choraleStyle: StyleRealizer = {
         const sopDir = altSatb.soprano.midi >= satb.soprano.midi ? 1 : -1;
         const passingSop = safeSopranoStep(satb.soprano, satb.alto, sopDir, keyKey, events[0], sopMax);
 
-        if (timeSignature.name === '3/4') {
+        if (targets) {
+          trebleNotes.push(makeRh(satb, 'half'), makeRh(altSatb, 'half'));
+          bassNotes.push(makeLh(satb, 'half', difficulty), makeLh(altSatb, 'half', difficulty));
+        } else if (timeSignature.name === '3/4') {
           if (difficulty >= 2 && passingSop && passingSop.midi !== altSatb.soprano.midi) {
             trebleNotes.push(
               makeRh(satb, 'quarter'),

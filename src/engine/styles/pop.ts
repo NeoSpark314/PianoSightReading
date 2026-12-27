@@ -1,3 +1,4 @@
+import { chooseReturn, popPhrases, phraseBar } from './phrases';
 import {
   ArticulationType,
   ChordDefinition,
@@ -46,9 +47,11 @@ interface PopMotif {
   id: string;
   minDifficulty: DifficultyLevel;
   cells: PopMotifCell[];
+  answer?: PopMotifCell[];
 }
 
 const POP_MOTIFS: PopMotif[] = [
+  ...popPhrases,
   // Level 1
   {
     id: 'ballad-dotted',
@@ -808,7 +811,7 @@ function realizePopCadenceRh(
 }
 
 function realizePopMotifRh(
-  motif: PopMotif,
+  cells: PopMotifCell[],
   hm: HarmonicMeasure,
   keyKey: string,
   prevRhPitch: NotePitch | null,
@@ -839,8 +842,8 @@ function realizePopMotifRh(
   let beatOffset = 0;
   const notes: NoteData[] = [];
 
-  for (let i = 0; i < motif.cells.length; i++) {
-    const cell = motif.cells[i];
+  for (let i = 0; i < cells.length; i++) {
+    const cell = cells[i];
     const durBeats = DURATION_SPECS[cell.duration].quarterBeats;
     const activeEvent = getActiveHarmonicEvent(events, beatOffset);
 
@@ -873,7 +876,7 @@ function realizePopMotifRh(
         rhMinMidi,
         maxMidi
       );
-    } else if (i === 0 && !motif.cells[0].isRest) {
+    } else if (i === 0 && !cells[0].isRest) {
       nextPitch = lastSounded;
     } else if (needsRecovery) {
       nextPitch = stepScaleForEvent(lastSounded, recoveryDir, keyKey, activeEvent, rhMinMidi, maxMidi);
@@ -957,7 +960,7 @@ export const popStyle: StyleRealizer = {
     const motifA = pick(primaryPool.length > 0 ? primaryPool : eligibleMotifs);
     const contrastPool = eligibleMotifs.filter(m => m.id !== motifA.id);
     const motifB = contrastPool.length > 0 ? pick(contrastPool) : motifA;
-    const motifAprime = contrastPool.length > 1 ? pick(contrastPool.filter(m => m.id !== motifB.id)) : motifA;
+    const motifAprime = chooseReturn(motifA, motifB, contrastPool);
 
     const verseLh: PopLhTexture =
       difficulty === 1
@@ -1040,7 +1043,7 @@ export const popStyle: StyleRealizer = {
             ? motifAprime
             : motifA;
         trebleNotes = realizePopMotifRh(
-          activeMotif,
+          phraseBar(activeMotif, blueprint.phrasePos),
           hm,
           keyKey,
           prevRhPitch,

@@ -1,0 +1,5 @@
+# Preserve upstream bytes and catalog checksums across operating systems.
+*/*.ly -text
+*/*.mid binary
+*/*.pdf binary
+*/*.zip binary
