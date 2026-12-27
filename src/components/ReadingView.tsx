@@ -155,6 +155,10 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
     rules.TitleBottomDistance = 1.5;
     rules.StaffDistance = 6.5;
     rules.BetweenStaffDistance = 5.5;
+    // OSMD gates long-slur flattening on the starting tangent alone. A
+    // shallow start with a steep end can otherwise push the bass staff down.
+    rules.SlurHeightFlattenLongSlursCutoffAngle = rules.SlurTangentMinAngle - 1;
+    rules.SlurHeightFlattenLongSlursFactorByWidth = 1.2;
     rules.MinimumDistanceBetweenSystems = 7.5;
     rules.MinNoteDistance = 2.2;
     rules.StretchLastSystemLine = false;
