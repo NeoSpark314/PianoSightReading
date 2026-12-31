@@ -1,4 +1,4 @@
-import { waltzPhrases, developPhrase } from './phrases';
+import { waltzPhrases, developPhrase, phraseEcho } from './phrases';
 import {
   ArticulationType,
   ChordDefinition,
@@ -805,10 +805,12 @@ export const waltzStyle: StyleRealizer = {
       const registerLift =
         useRegisterLift && (blueprint.sectionId === "A'" || blueprint.sectionId === "A''") ? 5 : 0;
 
+      const activeMotif = blueprint.sectionId === 'B' ? motifB : motifA;
+      const echo = phraseEcho(activeMotif, blueprint, timeSignature);
       let trebleNotes: NoteData[];
       if (blueprint.isFinal || blueprint.motivicRole === 'cadence') {
         trebleNotes = realizeWaltzCadenceRh(hm, keyKey, prevRhPitch, difficulty, dynamicRhMin, rhMaxMidi);
-      } else if (blueprint.motivicRole === 'continuation') {
+      } else if (blueprint.motivicRole === 'continuation' && !echo) {
         trebleNotes = realizeWaltzContinuationRh(
           hm,
           keyKey,
@@ -819,9 +821,8 @@ export const waltzStyle: StyleRealizer = {
           enableRhDyads
         );
       } else {
-        const activeMotif = blueprint.sectionId === 'B' ? motifB : motifA;
         trebleNotes = realizeWaltzMotifRh(
-          developPhrase(activeMotif, blueprint, timeSignature),
+          echo ?? developPhrase(activeMotif, blueprint, timeSignature),
           hm,
           keyKey,
           prevRhPitch,

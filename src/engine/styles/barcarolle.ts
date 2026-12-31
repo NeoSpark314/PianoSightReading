@@ -1,4 +1,4 @@
-import { barcarollePhrases, developPhrase } from './phrases';
+import { barcarollePhrases, developPhrase, phraseEcho } from './phrases';
 import {
   ArticulationType,
   ChordDefinition,
@@ -849,10 +849,12 @@ export const barcarolleStyle: StyleRealizer = {
       const lhHighest = getMaxMidi(lhResult.notes);
       const dynamicRhMin = Math.max(baseRhMin, lhHighest + 2);
 
+      const activeMotif = blueprint.sectionId === 'B' ? motifB : motifA;
+      const echo = phraseEcho(activeMotif, blueprint, timeSignature);
       let trebleNotes: NoteData[];
       if (blueprint.isFinal || blueprint.motivicRole === 'cadence') {
         trebleNotes = realizeBarcarolleCadenceRh(hm, keyKey, prevRhPitch, difficulty, dynamicRhMin, rhMaxMidi);
-      } else if (blueprint.motivicRole === 'continuation') {
+      } else if (blueprint.motivicRole === 'continuation' && !echo) {
         const isPreFinalDrive = i === harmonicMeasures.length - 2;
         trebleNotes = realizeBarcarolleContinuationRh(
           hm,
@@ -864,11 +866,10 @@ export const barcarolleStyle: StyleRealizer = {
           isPreFinalDrive
         );
       } else {
-        const activeMotif = blueprint.sectionId === 'B' ? motifB : motifA;
         const encourageDyads =
           difficulty >= 2 && (blueprint.sectionId === "A'" || blueprint.sectionId === 'B' || blueprint.sectionId === "A''");
         trebleNotes = realizeBarcarolleMotifRh(
-          developPhrase(activeMotif, blueprint, timeSignature),
+          echo ?? developPhrase(activeMotif, blueprint, timeSignature),
           hm,
           keyKey,
           prevRhPitch,

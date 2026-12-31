@@ -1,4 +1,4 @@
-import { classicalPhrases, developPhrase } from './phrases';
+import { classicalPhrases, developPhrase, phraseEcho } from './phrases';
 import {
   ArticulationType,
   ChordDefinition,
@@ -1166,6 +1166,8 @@ export const classicalStyle: StyleRealizer = {
           ? 5
           : 0;
 
+      const activeMotif = blueprint.sectionId === 'B' ? motifB : motifA;
+      const echo = phraseEcho(activeMotif, blueprint, timeSignature);
       let trebleNotes: NoteData[];
       if (blueprint.isFinal || blueprint.motivicRole === 'cadence') {
         trebleNotes = realizeClassicalCadenceRh(
@@ -1177,7 +1179,7 @@ export const classicalStyle: StyleRealizer = {
           dynamicRhMin,
           rhMaxMidi
         );
-      } else if (blueprint.motivicRole === 'continuation') {
+      } else if (blueprint.motivicRole === 'continuation' && !echo) {
         trebleNotes = realizeClassicalContinuationRh(
           hm,
           timeSignature,
@@ -1188,9 +1190,8 @@ export const classicalStyle: StyleRealizer = {
           rhMaxMidi
         );
       } else {
-        const activeMotif = blueprint.sectionId === 'B' ? motifB : motifA;
         trebleNotes = realizeClassicalMotifRh(
-          developPhrase(activeMotif, blueprint, timeSignature),
+          echo ?? developPhrase(activeMotif, blueprint, timeSignature),
           hm,
           keyKey,
           prevRhPitch,

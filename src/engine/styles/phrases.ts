@@ -1,4 +1,5 @@
 import type { DifficultyLevel, MeasureBlueprint, NoteDuration, TimeSignature } from '../types';
+import { DURATION_SPECS } from '../durationUtils';
 
 // Each pair occupies the first two bars of a phrase. Pitches are relative to
 // the local harmony so a return can keep its rhythm even over different chords.
@@ -198,6 +199,37 @@ interface Gesture {
   isTripletBeat?: boolean;
   tieStart?: boolean;
   tieStop?: boolean;
+}
+
+// Recall the opening gesture before the first cadence, then give the
+// accompaniment room to answer. Later continuations keep their style's
+// original drive. Never cut a tie or a triplet to make a fragment fit.
+export function phraseEcho<C extends Gesture>(
+  { cells, answer }: { cells: C[]; answer?: C[] }, bp: MeasureBlueprint, meter: TimeSignature
+): C[] | undefined {
+  if (bp.motivicRole !== 'continuation' || bp.phraseIndex !== 0 || bp.phrasePos !== 2) return;
+  const compound = meter.name === '6/8';
+  const split = compound ? 18 : meter.name === '2/4' ? 12 : 24;
+  let elapsed = 0;
+  for (let i = 0; i < cells.length; i++) {
+    const cell = cells[i];
+    if (cell.tieStart || cell.tieStop || cell.isRest) return;
+    elapsed += cell.isTripletBeat ? 12 : DURATION_SPECS[cell.duration].divisions;
+    if (elapsed < split) continue;
+    if (elapsed !== split || (i === 0 && !cell.isTripletBeat)) return;
+    const tail = cells[i + 1];
+    if (!tail || tail.tieStop || tail.tieStart) return;
+    const duration = compound ? 'dotted-quarter' : meter.name === '4/4' ? 'half' : 'quarter';
+    const landing = { ...tail, duration, motion: compound ? 'anchor' : 'chordAnchor',
+      isRest: false, isTripletBeat: false, tieStart: false, tieStop: false, articulations: undefined };
+    const echo = [...cells.slice(0, i + 1), landing];
+    const previous = answer ?? cells;
+    if (previous.length === echo.length && previous.every((c, j) =>
+      c.duration === echo[j].duration && c.motion === echo[j].motion &&
+      !!c.isRest === !!echo[j].isRest && !!c.isTripletBeat === !!echo[j].isTripletBeat &&
+      (c.delta ?? 1) === (echo[j].delta ?? 1))) return;
+    return echo;
+  }
 }
 
 // Keep the call intact. Vary only the answer before the style resolves its

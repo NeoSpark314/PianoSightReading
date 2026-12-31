@@ -8,7 +8,7 @@ const limits = {
 };
 
 function handCost(bars: MeasureData[], staff: 'trebleNotes' | 'bassNotes',
-  level: DifficultyLevel, quarterBpm: number) {
+  level: DifficultyLevel, quarterBpm: number, shifts: Map<number, number>) {
   const { position, chord } = limits[level];
   // Interval of possible keyboard positions (left edges) that cover all
   // attacks since the last shift. A broken chord can stay in one position.
@@ -32,6 +32,9 @@ function handCost(bars: MeasureData[], staff: 'trebleNotes' | 'bassNotes',
       const minEdge = right - Math.max(position, span);
       const distance = Math.max(0, low - left, minEdge - high);
       if (distance > 0) {
+        // Both hands changing position at once leaves less opportunity to
+        // watch each landing. Match in milliseconds across tuplets and ties.
+        shifts.set(Math.round(onset * 1000), distance * urgency);
         cost += distance * urgency * (onset - lastShift < 1 ? 2 : 1);
         lastShift = onset;
         low = minEdge;
@@ -57,8 +60,13 @@ function handCost(bars: MeasureData[], staff: 'trebleNotes' | 'bassNotes',
 }
 
 export function playabilityCost(bars: MeasureData[], level: DifficultyLevel, quarterBpm: number) {
-  return handCost(bars, 'trebleNotes', level, quarterBpm) +
-    handCost(bars, 'bassNotes', level, quarterBpm);
+  const upper = new Map<number, number>(), lower = new Map<number, number>();
+  let cost = handCost(bars, 'trebleNotes', level, quarterBpm, upper) +
+    handCost(bars, 'bassNotes', level, quarterBpm, lower);
+  for (const [time, effort] of upper) {
+    cost += Math.min(effort, lower.get(time) ?? 0) * (4 - level) / 3;
+  }
+  return cost;
 }
 
 // Keep complete musical takes. Never move individual notes out of their

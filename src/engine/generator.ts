@@ -22,6 +22,7 @@ import {
 } from './pitchUtils';
 import { planMusicalForm } from './formPlanner';
 import { choosePlayableTake } from './playability';
+import { shapeAccompaniment } from './styles/accompaniment';
 import { melodyCost } from './melody';
 import { generateHarmonicProgression } from './harmonics';
 import { ALL_STYLES, getStyleRealizer } from './styles';
@@ -256,7 +257,8 @@ export function generateSightReadingPiece(config: GenerationConfig): GeneratedRe
   const tempo = config.tempo || styleRealizer.tempoByDifficulty[difficulty];
   const quarterBpm = timeSignature.name === '6/8' ? tempo * 1.5 : tempo;
   const { measures: structuredMeasures, hasPickup } = choosePlayableTake(() => {
-    const raw = styleRealizer.realizePiece(harmonicProgression, timeSignature, keyKey, difficulty);
+    const raw = styleRealizer.realizePiece(harmonicProgression, timeSignature, keyKey, difficulty)
+      .map((bar, i) => shapeAccompaniment(bar, harmonicProgression[i], style, timeSignature, difficulty));
     const pickup = styleRealizer.getPickupQuarterBeats?.(timeSignature, difficulty) ?? 0;
     return buildPickupAndShortenFinal(raw, harmonicProgression, timeSignature, keyKey, pickup, difficulty);
   }, difficulty, quarterBpm, style === 'baroque' || style === 'chorale'

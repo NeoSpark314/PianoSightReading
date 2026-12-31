@@ -1,4 +1,4 @@
-import { popPhrases, developPhrase } from './phrases';
+import { popPhrases, developPhrase, phraseEcho } from './phrases';
 import {
   ArticulationType,
   ChordDefinition,
@@ -1022,10 +1022,12 @@ export const popStyle: StyleRealizer = {
       const lhHighest = getMaxMidi(lhResult.notes);
       const dynamicRhMin = Math.max(baseRhMin, lhHighest + 2);
 
+      const activeMotif = isChorusLift ? motifB : motifA;
+      const echo = phraseEcho(activeMotif, blueprint, timeSignature);
       let trebleNotes: NoteData[];
       if (blueprint.isFinal || blueprint.motivicRole === 'cadence') {
         trebleNotes = realizePopCadenceRh(hm, keyKey, prevRhPitch, difficulty, dynamicRhMin, rhMaxMidi);
-      } else if (blueprint.motivicRole === 'continuation') {
+      } else if (blueprint.motivicRole === 'continuation' && !echo) {
         trebleNotes = realizePopContinuationRh(
           hm,
           keyKey,
@@ -1036,9 +1038,8 @@ export const popStyle: StyleRealizer = {
           enableChorusDyads
         );
       } else {
-        const activeMotif = isChorusLift ? motifB : motifA;
         trebleNotes = realizePopMotifRh(
-          developPhrase(activeMotif, blueprint, timeSignature),
+          echo ?? developPhrase(activeMotif, blueprint, timeSignature),
           hm,
           keyKey,
           prevRhPitch,

@@ -9,7 +9,7 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "test": "node scripts/run-tests.mjs && node scripts/analyze.mjs --check"
+    "test": "node scripts/run-tests.mjs && node --test tests/structure.test.mjs && node scripts/analyze.mjs --check"
   },
   "dependencies": {
     "lucide-react": "^0.344.0",
@@ -21,6 +21,8 @@
     "@types/react": "^18.2.64",
     "@types/react-dom": "^18.2.21",
     "@vitejs/plugin-react": "^4.2.1",
+    "@xmldom/xmldom": "^0.9.12",
+    "jszip": "3.10.1",
     "midi-file": "^1.2.4",
     "typescript": "^5.2.2",
     "vite": "^5.1.6"

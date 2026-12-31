@@ -3,3 +3,6 @@
 */*.mid binary
 */*.pdf binary
 */*.zip binary
+*/*.mxl binary
+*/*.musicxml -text
+*/*.xml -text

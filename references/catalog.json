@@ -53,7 +53,9 @@
           "bytes": 11580,
           "sha256": "54e510ba1e5865aeedc4e96bf70b83c93ecddf5b66660033ef98a5a8204ab02d"
         }
-      ]
+      ],
+      "level": 2,
+      "focus": "Triadic opening and Alberti bass"
     },
     {
       "id": "petzold-anh114",
@@ -106,7 +108,9 @@
           "bytes": 1987,
           "sha256": "fd87a6673e18104047842a1c858d2c9d8eb9ad845d7a8fa46e3664b17642cb75"
         }
-      ]
+      ],
+      "level": 1,
+      "focus": "Stepwise recovery after a leap"
     },
     {
       "id": "chopin-op64-1",
@@ -159,7 +163,9 @@
           "bytes": 13086,
           "sha256": "62333ad9f9b22603d009734ab500330a12ac09aeca13d185ac0ba64a7fb9d206"
         }
-      ]
+      ],
+      "level": 3,
+      "focus": "Circling eighths and register changes"
     },
     {
       "id": "joplin-entertainer",
@@ -212,7 +218,9 @@
           "bytes": 22084,
           "sha256": "33e4e81ee64ffb2edf90d1c6a1ddee7276507296bfb915c2bb775231a467f066"
         }
-      ]
+      ],
+      "level": 3,
+      "focus": "Syncopation over a regular bass"
     },
     {
       "id": "schumann-op68-4",
@@ -266,7 +274,9 @@
           "bytes": 2237,
           "sha256": "bd9d599df0929ae20a211fb40e528a1e17125c656ad979cebad2ad37499f2c86"
         }
-      ]
+      ],
+      "level": 1,
+      "focus": "Shared attacks in block harmony"
     },
     {
       "id": "mendelssohn-op19-6",
@@ -320,7 +330,9 @@
           "bytes": 5456,
           "sha256": "5802613dedb30041f5045b3f16bb31e336a7acaedd2d0764121537fa5ab95816"
         }
-      ]
+      ],
+      "level": 2,
+      "focus": "Sustained melody against a rocking bass"
     },
     {
       "id": "burgmuller-op100-01",
@@ -364,7 +376,9 @@
           "bytes": 2564,
           "sha256": "ad185dbf3cb7e3e187cbe6e38c5ead706cf375b9d441f7191429027436b2a8e4"
         }
-      ]
+      ],
+      "level": 1,
+      "focus": "Descending figures and held bass"
     },
     {
       "id": "burgmuller-op100-02",
@@ -398,7 +412,9 @@
           "bytes": 2643,
           "sha256": "9b689a9b3f178e7bb2b5899d0559e223e9d8de7081d83fc087760ac2b4d378e1"
         }
-      ]
+      ],
+      "level": 2,
+      "focus": "Short running figures and rests"
     },
     {
       "id": "burgmuller-op100-03",
@@ -442,7 +458,9 @@
           "bytes": 3416,
           "sha256": "192500ee12358537bf92811064ee4ad0b680c78302d5762175a3c32fe573a577"
         }
-      ]
+      ],
+      "level": 1,
+      "focus": "Compound meter and sustained notes"
     },
     {
       "id": "burgmuller-op100-04",
@@ -476,7 +494,9 @@
           "bytes": 3860,
           "sha256": "c88010cace8858c30ca95e3075cf5e4afdde19b5ad7c37cceb96159f6c55326c"
         }
-      ]
+      ],
+      "level": 2,
+      "focus": "Upper intervals in parallel motion"
     },
     {
       "id": "burgmuller-op100-05",
@@ -520,7 +540,9 @@
           "bytes": 2139,
           "sha256": "39768b50abb623d24986b0e3993518ca92a6f1340d6154fc092f218cb6b97fee"
         }
-      ]
+      ],
+      "level": 1,
+      "focus": "Compact turns in triple time"
     },
     {
       "id": "burgmuller-op100-06",
@@ -554,7 +576,9 @@
           "bytes": 2148,
           "sha256": "d28e280d333d8a97262a4ffeba00fab251d382cd9a17e45a517d6613cb03f722"
         }
-      ]
+      ],
+      "level": 2,
+      "focus": "Moving lines between hands"
     },
     {
       "id": "burgmuller-op100-07",
@@ -588,7 +612,9 @@
           "bytes": 2293,
           "sha256": "9547c21afbaa004cd95174752098bf6997a541d97759d2ef34f499432c5ecab5"
         }
-      ]
+      ],
+      "level": 2,
+      "focus": "Even triplet groups"
     },
     {
       "id": "burgmuller-op100-08",
@@ -622,7 +648,9 @@
           "bytes": 2958,
           "sha256": "f103bc6cb67cdbbad517170d6a7c51428e9a8481c74eec10258ea34a58b832fd"
         }
-      ]
+      ],
+      "level": 2,
+      "focus": "Ornamented turns"
     },
     {
       "id": "burgmuller-op100-09",
@@ -656,7 +684,9 @@
           "bytes": 5072,
           "sha256": "eb2d52c7df1681e23b8dc258d6933060984c7013d32c1a140c121fda48801848"
         }
-      ]
+      ],
+      "level": 2,
+      "focus": "Dotted pulse and hunting calls"
     },
     {
       "id": "burgmuller-op100-10",
@@ -690,7 +720,9 @@
           "bytes": 2773,
           "sha256": "58dd9eec57bfcb7fb8a924530e8f6c1e1599a02fc10cc4f79ae6d1ef6e2a0c85"
         }
-      ]
+      ],
+      "level": 2,
+      "focus": "Light articulated figures"
     },
     {
       "id": "burgmuller-op100-11",
@@ -734,7 +766,9 @@
           "bytes": 2432,
           "sha256": "815d6886a43312608acfe1a8ffbd3b4ff982a8ac857be771dc102b1916d34754"
         }
-      ]
+      ],
+      "level": 2,
+      "focus": "Short detached phrases"
     },
     {
       "id": "burgmuller-op100-12",
@@ -768,7 +802,9 @@
           "bytes": 5949,
           "sha256": "4df722747c392323660dc4f9940acbb38af8b9952759d4c5cc7a02cf2e7f5cf8"
         }
-      ]
+      ],
+      "level": 3,
+      "focus": "Pickup and running triplets"
     },
     {
       "id": "burgmuller-op100-13",
@@ -802,7 +838,9 @@
           "bytes": 2810,
           "sha256": "e06faed242a40debad24cfd95f0376bbba8ec12f88a75cc6443dc53c9db5eb6e"
         }
-      ]
+      ],
+      "level": 2,
+      "focus": "Singing line over accompaniment"
     },
     {
       "id": "burgmuller-op100-14",
@@ -846,7 +884,9 @@
           "bytes": 3272,
           "sha256": "99052280f7e0895f4850f7691540ad8931b3f0fec3961ee6ad538faace0190fc"
         }
-      ]
+      ],
+      "level": 3,
+      "focus": "Grace notes in a dance pulse"
     },
     {
       "id": "burgmuller-op100-15",
@@ -880,7 +920,9 @@
           "bytes": 6911,
           "sha256": "cfba2544b8049f72bfda038620ff0543e9e1845b6e4d7431e4798f50ce06f716"
         }
-      ]
+      ],
+      "level": 3,
+      "focus": "Rapid changes in register"
     },
     {
       "id": "burgmuller-op100-16",
@@ -914,7 +956,9 @@
           "bytes": 2599,
           "sha256": "c2ae841112f76ee00732264d501f9c66df048d7626f61f95883292a8867ece8c"
         }
-      ]
+      ],
+      "level": 2,
+      "focus": "Melody and inner voices"
     },
     {
       "id": "burgmuller-op100-17",
@@ -948,7 +992,9 @@
           "bytes": 2710,
           "sha256": "5893fa14e84e9c5e19080a365b76db400f861e4197dcf5ee402d9fea79f68e8c"
         }
-      ]
+      ],
+      "level": 3,
+      "focus": "Continuous short figures"
     },
     {
       "id": "burgmuller-op100-18",
@@ -982,7 +1028,9 @@
           "bytes": 2946,
           "sha256": "355c12bf2789ad7d95b2afab18b08556c9d1e31602256026ce5fa71c1f9244fe"
         }
-      ]
+      ],
+      "level": 3,
+      "focus": "Offbeat entries and rests"
     },
     {
       "id": "schumann-op68-1",
@@ -1027,7 +1075,9 @@
           "bytes": 2883,
           "sha256": "f05a2e1f1fa397f4617d13d6b7bf679550ad9ae8032ed8c6b0f8446d519f5419"
         }
-      ]
+      ],
+      "level": 1,
+      "focus": "Stepwise melody over held harmony"
     },
     {
       "id": "schumann-op68-2",
@@ -1062,7 +1112,9 @@
           "bytes": 3061,
           "sha256": "7af6c1c20db09d34963adf9e18d99266e51b6b26c361f0ba8d0d09d001a46bb7"
         }
-      ]
+      ],
+      "level": 1,
+      "focus": "March pulse and dotted rhythm"
     },
     {
       "id": "schumann-op68-3",
@@ -1097,7 +1149,9 @@
           "bytes": 2673,
           "sha256": "9d8872ff88f556e4426b1c304947e8eb396807d06d593bc3e9a5e29c364c1462"
         }
-      ]
+      ],
+      "level": 1,
+      "focus": "Melody and answering figures"
     },
     {
       "id": "schumann-op68-5",
@@ -1132,7 +1186,9 @@
           "bytes": 2677,
           "sha256": "85e286ab96e4929d6d2c1fd340f57ce9452f21cedfed84504e9ad01d05577193"
         }
-      ]
+      ],
+      "level": 1,
+      "focus": "Pickup into a short phrase"
     },
     {
       "id": "schumann-op68-6",
@@ -1167,7 +1223,9 @@
           "bytes": 3763,
           "sha256": "e69b6b3a8bd76079bd3550e233b31c1bf49018e34352dfe9245e2903b9a3a509"
         }
-      ]
+      ],
+      "level": 1,
+      "focus": "Paired notes and breath"
     },
     {
       "id": "schumann-op68-7",
@@ -1202,7 +1260,9 @@
           "bytes": 5633,
           "sha256": "18e7ae891edeafdc39d46f61864a88d3a52d2604cd213c2bae8cb3d32e523a46"
         }
-      ]
+      ],
+      "level": 2,
+      "focus": "Compound pulse and pickup"
     },
     {
       "id": "schumann-op68-8",
@@ -1237,7 +1297,9 @@
           "bytes": 3954,
           "sha256": "197f870dea372a09c7905b9b02c6ed3b4c6b10b18a3b79c421ca01947dc45991"
         }
-      ]
+      ],
+      "level": 2,
+      "focus": "Alternating attacks in compound time"
     },
     {
       "id": "schumann-op68-9",
@@ -1272,7 +1334,9 @@
           "bytes": 3003,
           "sha256": "97d723d1349f461d83a5744dec1151efd9f53b9d1e9fbe5ba4d4de7facf78908"
         }
-      ]
+      ],
+      "level": 1,
+      "focus": "Repeated rhythms and phrase endings"
     },
     {
       "id": "schumann-op68-10",
@@ -1307,7 +1371,9 @@
           "bytes": 3299,
           "sha256": "2cdada01ea988df090bfd0ab4bc377b28d97c7dee390a862822e541a47d921de"
         }
-      ]
+      ],
+      "level": 2,
+      "focus": "Lower-staff melody"
     },
     {
       "id": "schumann-op68-11",
@@ -1342,7 +1408,9 @@
           "bytes": 7081,
           "sha256": "faa91b513ff620d2f6a07d75b36240f67787dbdf5492fae4b1895a5e716c0ee2"
         }
-      ]
+      ],
+      "level": 3,
+      "focus": "Meter changes and pickups"
     },
     {
       "id": "schumann-op68-12",
@@ -1377,7 +1445,9 @@
           "bytes": 11654,
           "sha256": "e0734d0730a10dd2e048beb9f3b09ab5b6c68f245930497cf05c59a9417b3e16"
         }
-      ]
+      ],
+      "level": 3,
+      "focus": "Fast articulated patterns"
     },
     {
       "id": "schumann-op68-14",
@@ -1412,7 +1482,9 @@
           "bytes": 5472,
           "sha256": "96fe02faefd0103097e5ff5892beb4cb9e4a7a4eaff11c1d80813d1a71fc62aa"
         }
-      ]
+      ],
+      "level": 2,
+      "focus": "Broken chords and hand exchange"
     },
     {
       "id": "schumann-op68-16",
@@ -1447,7 +1519,9 @@
           "bytes": 2993,
           "sha256": "55156715e3a34eeebb8cc6e8066b6c77c703ecd6f2a76de2d98928efdc619a9c"
         }
-      ]
+      ],
+      "level": 2,
+      "focus": "Melodic hand exchange"
     },
     {
       "id": "schumann-op68-36",
@@ -1482,7 +1556,9 @@
           "bytes": 7824,
           "sha256": "b822b59b40fd076dc963687da1b5ff9cfe37b8c86cf7958f88b5b392385d5999"
         }
-      ]
+      ],
+      "level": 2,
+      "focus": "Compound meter and two-voice motion"
     },
     {
       "id": "tchaikovsky-op39-1",
@@ -1526,7 +1602,9 @@
           "bytes": 2661,
           "sha256": "7ec37d25e8ea12d0b2053a5916140f7d03b4cdf1357c01171fd8a3c1d8c6e50f"
         }
-      ]
+      ],
+      "level": 1,
+      "focus": "Slow chord reading"
     },
     {
       "id": "tchaikovsky-op39-5",
@@ -1560,7 +1638,9 @@
           "bytes": 2983,
           "sha256": "a9717d793785c3c702d85e20f99a81de60faedd29fc4e7dcb240fbc99a9b0d2b"
         }
-      ]
+      ],
+      "level": 2,
+      "focus": "Detached chord patterns"
     },
     {
       "id": "tchaikovsky-op39-16",
@@ -1604,7 +1684,9 @@
           "bytes": 1900,
           "sha256": "112c3b61dab55f58bc44d9f3522ef21b3479ffa1953097783ff8c4f10e40175d"
         }
-      ]
+      ],
+      "level": 1,
+      "focus": "Sustained melody and regular bass"
     },
     {
       "id": "petzold-anh115",
@@ -1647,6 +1729,933 @@
           "format": "midi",
           "bytes": 1957,
           "sha256": "6584a133df31cc3635af7c616b14e8c67f8d99df96a91371c54daf3745d4f444"
+        }
+      ],
+      "level": 2,
+      "focus": "Minor-key dance phrases"
+    },
+    {
+      "id": "notebook-anh131",
+      "composer": "Anna Magdalena Bach notebook (collection)",
+      "title": "Air, BWV Anh. 131",
+      "meter": "4/4",
+      "level": 1,
+      "focus": "Spaced two-voice phrases",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Anonymous",
+        "license": "CC-BY-SA-2.5",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=767",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/BachJS/BWVAnh131/air/",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "air-a4.pdf",
+          "format": "pdf",
+          "bytes": 48515,
+          "sha256": "d22cf5b55fc1dd184ffeb7d9995f40df327cd7d34e1ebf19030589e8665697e4"
+        },
+        {
+          "name": "air.ly",
+          "format": "lilypond",
+          "bytes": 2267,
+          "sha256": "e08bc8e5e633a84d0987459c28f03d3f05113afd8ec6c05afd964f39a8e06170"
+        },
+        {
+          "name": "air.mid",
+          "format": "midi",
+          "bytes": 1341,
+          "sha256": "9b6b5c0d106734dc1784b81b30f9dd6b70c21c55c76bf5a88333a2bfe023b0fe"
+        }
+      ]
+    },
+    {
+      "id": "notebook-anh113",
+      "composer": "Anna Magdalena Bach notebook (collection)",
+      "title": "Menuet, BWV Anh. 113",
+      "meter": "3/4",
+      "level": 1,
+      "focus": "Two single lines in triple time",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Allen Garvin",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=74",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/BachJS/BWVAnh113/anna-magdalena-03/",
+        "license": "Public Domain"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "anna-magdalena-03-a4.pdf",
+          "format": "pdf",
+          "bytes": 58988,
+          "sha256": "aafdce6a00ee160f09d661ba711bf3a5c7ab2fe8ff7e21b245031e5b71277d86"
+        },
+        {
+          "name": "anna-magdalena-03.ly",
+          "format": "lilypond",
+          "bytes": 3057,
+          "sha256": "b221377c045a053dbc495d940d7dec8b0c105c7db0a65bca11d6e21389369f97"
+        },
+        {
+          "name": "anna-magdalena-03.mid",
+          "format": "midi",
+          "bytes": 2479,
+          "sha256": "aef4b7f879bec1feb9970df6ac8b8f69314a3ba0ad69512be8d0834acd54c499"
+        }
+      ]
+    },
+    {
+      "id": "notebook-anh116",
+      "composer": "Anna Magdalena Bach notebook (collection)",
+      "title": "Menuet, BWV Anh. 116",
+      "meter": "3/4",
+      "level": 2,
+      "focus": "Two-voice dance phrasing",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Allen Garvin",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=77",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/BachJS/BWVAnh116/anna-magdalena-07/",
+        "license": "Public Domain"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "anna-magdalena-07-a4.pdf",
+          "format": "pdf",
+          "bytes": 52456,
+          "sha256": "a1606be224bd4264cdab8161ef7aeff1be72fae284cce83bbf89c3972ac85ca8"
+        },
+        {
+          "name": "anna-magdalena-07.ly",
+          "format": "lilypond",
+          "bytes": 3298,
+          "sha256": "8fbbf2f3f69454c29e6171c046d07c46ee7c44a9f47653e10811fc4b9890a020"
+        },
+        {
+          "name": "anna-magdalena-07.mid",
+          "format": "midi",
+          "bytes": 2947,
+          "sha256": "d304586f42030116f2996a140022dc4b93eee63f12226a337c6f29117441dc7c"
+        }
+      ]
+    },
+    {
+      "id": "notebook-anh126",
+      "composer": "Anna Magdalena Bach notebook (collection)",
+      "title": "Musette, BWV Anh. 126",
+      "meter": "2/4",
+      "level": 2,
+      "focus": "Alternating registers",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Allen Garvin",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=79",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/BachJS/BWVAnh126/anna-magdalena-22/",
+        "license": "Public Domain"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "anna-magdalena-22-a4.pdf",
+          "format": "pdf",
+          "bytes": 50159,
+          "sha256": "ce856121b2af534253655488231f8509862522c7eb92b32114de2f6f4c74388d"
+        },
+        {
+          "name": "anna-magdalena-22.ly",
+          "format": "lilypond",
+          "bytes": 2845,
+          "sha256": "36c105c4c696aac3bbdc63f444cd05d6ca3e97f438eef21575e15669aa31b6aa"
+        },
+        {
+          "name": "anna-magdalena-22.mid",
+          "format": "midi",
+          "bytes": 1650,
+          "sha256": "3b03c3939b767a0d46b77eba058d6decc0f191bfb1aa81a1a3bafc9c49098275"
+        }
+      ]
+    },
+    {
+      "id": "notebook-anh117b",
+      "composer": "Anna Magdalena Bach notebook (collection)",
+      "title": "Polonaise in F major, BWV Anh. 117b",
+      "meter": "3/4",
+      "level": 3,
+      "focus": "Independent subdivisions",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Steven McDougall",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1015",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/BachJS/BWVAnh117b/BWV-117b/",
+        "license": "Public Domain"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "BWV-117b-a4.pdf",
+          "format": "pdf",
+          "bytes": 69303,
+          "sha256": "0c47fda0e36d592605639faebbc87d7db2d346ee4be2863cd85e3d9d581aef85"
+        },
+        {
+          "name": "BWV-117b.ly",
+          "format": "lilypond",
+          "bytes": 5129,
+          "sha256": "039ffe3dce57208141fa0633f688702e491b5f18dce67a2d4c177623f3059869"
+        },
+        {
+          "name": "BWV-117b.mid",
+          "format": "midi",
+          "bytes": 2211,
+          "sha256": "7c47bc93443615b4532e11e7e9fc5532728589e445ede480bfe5b8c95df664aa"
+        }
+      ]
+    },
+    {
+      "id": "notebook-anh118",
+      "composer": "Anna Magdalena Bach notebook (collection)",
+      "title": "Minuet in B-flat major, BWV Anh. 118",
+      "meter": "3/4",
+      "level": 2,
+      "focus": "Two-voice dance phrasing",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Steven McDougall",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1014",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/BachJS/BWVAnh118/BWV-118/",
+        "license": "Public Domain"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "BWV-118-a4.pdf",
+          "format": "pdf",
+          "bytes": 69336,
+          "sha256": "7f0e9a1765897d1ee088a18c7daf851c6de037b25e278880cee15e34f3a5f0b6"
+        },
+        {
+          "name": "BWV-118.ly",
+          "format": "lilypond",
+          "bytes": 4449,
+          "sha256": "5da396a3b9e815b670645b78718ebfabba1348632ad75c64d2195f2ddb00a88b"
+        },
+        {
+          "name": "BWV-118.mid",
+          "format": "midi",
+          "bytes": 2168,
+          "sha256": "6b4c28b80a5a4ce6119468a75a020ad94ea4de227f62d175bd626b4e32307f07"
+        }
+      ]
+    },
+    {
+      "id": "notebook-anh119",
+      "composer": "Anna Magdalena Bach notebook (collection)",
+      "title": "Polonaise in G minor, BWV Anh. 119",
+      "meter": "3/4",
+      "level": 2,
+      "focus": "Two-voice dance phrasing",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Steven McDougall",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1016",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/BachJS/BWVAnh119/BWV-119/",
+        "license": "Public Domain"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "BWV-119-a4.pdf",
+          "format": "pdf",
+          "bytes": 57529,
+          "sha256": "3e4d8e4e02fa67709c2729713af5f20868069cefd7606325f71dd90920b314b1"
+        },
+        {
+          "name": "BWV-119.ly",
+          "format": "lilypond",
+          "bytes": 3592,
+          "sha256": "0f9412e5008845b31c1461d6144d90ce50dc709b94761ac1518a86efb72a661b"
+        },
+        {
+          "name": "BWV-119.mid",
+          "format": "midi",
+          "bytes": 1452,
+          "sha256": "69cfdd1d65d2062aa3326601e1aa5101c62c3932841af4d6de81a513dd8209c9"
+        }
+      ]
+    },
+    {
+      "id": "notebook-anh120",
+      "composer": "Anna Magdalena Bach notebook (collection)",
+      "title": "Minuet in A minor, BWV Anh. 120",
+      "meter": "3/4",
+      "level": 1,
+      "focus": "Quarter-note pickup and clear pulse",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Steven McDougall",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1612",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/BachJS/BWVAnh120/BWV-120/",
+        "license": "Public Domain"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "BWV-120-a4.pdf",
+          "format": "pdf",
+          "bytes": 53687,
+          "sha256": "86435e170268a04201966492e120371348abbc7d77712221e362b91d97832eeb"
+        },
+        {
+          "name": "BWV-120.ly",
+          "format": "lilypond",
+          "bytes": 4254,
+          "sha256": "94eb4cee31216e0c90157011774305ff898d19f37e6f5ed34195065f82e54bbe"
+        },
+        {
+          "name": "BWV-120.mid",
+          "format": "midi",
+          "bytes": 1624,
+          "sha256": "0946fa8ab89a3340e53edacb213bbc3e21e45522057b062614ccdfc8e99ffc66"
+        }
+      ]
+    },
+    {
+      "id": "notebook-anh121",
+      "composer": "Anna Magdalena Bach notebook (collection)",
+      "title": "Minuet in C minor, BWV Anh. 121",
+      "meter": "3/4",
+      "level": 3,
+      "focus": "Two-voice dance phrasing",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Steven McDougall",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1613",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/BachJS/BWVAnh121/BWV-121/",
+        "license": "Public Domain"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "BWV-121-a4.pdf",
+          "format": "pdf",
+          "bytes": 54960,
+          "sha256": "63ba508cad84451a0319ef999f3e70a1dad5d1df28560d2f917ea7ef1758ec31"
+        },
+        {
+          "name": "BWV-121.ly",
+          "format": "lilypond",
+          "bytes": 4271,
+          "sha256": "afe8a26dcf49476938428ee623f74dd8a5f1a4ab601236a3de70ee7d2c6ace83"
+        },
+        {
+          "name": "BWV-121.mid",
+          "format": "midi",
+          "bytes": 1503,
+          "sha256": "197d23ad4db1d3d6bb1963d3898e1cb0a4419d8078fbd34f9e9a1210357f1485"
+        }
+      ]
+    },
+    {
+      "id": "notebook-anh127",
+      "composer": "Anna Magdalena Bach notebook (collection)",
+      "title": "March in E-flat major, BWV Anh. 127",
+      "meter": "2/2",
+      "level": 3,
+      "focus": "Pickup and independent dotted rhythms",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Steven McDougall",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1614",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/BachJS/BWVAnh127/BWV-127/",
+        "license": "Public Domain"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "BWV-127-a4.pdf",
+          "format": "pdf",
+          "bytes": 56483,
+          "sha256": "0a078e3fa2aa9bbc3541684ae127eb93b20af66644069dd662505b24b19d02b4"
+        },
+        {
+          "name": "BWV-127.ly",
+          "format": "lilypond",
+          "bytes": 5340,
+          "sha256": "d01cf46e4b21df8e47f7c8ec858f91359edd1f592a0443bd15eec670291b5253"
+        },
+        {
+          "name": "BWV-127.mid",
+          "format": "midi",
+          "bytes": 3328,
+          "sha256": "2654b0732ab680381bd936a21542db0c7ed57b1ea9de18ea6a275934846c6418"
+        }
+      ]
+    },
+    {
+      "id": "notebook-anh128",
+      "composer": "Anna Magdalena Bach notebook (collection)",
+      "title": "Polonaise in D minor, BWV Anh. 128",
+      "meter": "3/4",
+      "level": 2,
+      "focus": "Two-voice dance phrasing",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Steven McDougall",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1615",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/BachJS/BWVAnh128/BWV-128/",
+        "license": "Public Domain"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "BWV-128-a4.pdf",
+          "format": "pdf",
+          "bytes": 54430,
+          "sha256": "517e15f8a4199da2443e2f1623f0e4a47832905fe18a996a861c270615380a5c"
+        },
+        {
+          "name": "BWV-128.ly",
+          "format": "lilypond",
+          "bytes": 3427,
+          "sha256": "ed704c6e540ff2e34ed85077d0ce9c7d1087ccabfd3c04a33b5fbdd75d0866d6"
+        },
+        {
+          "name": "BWV-128.mid",
+          "format": "midi",
+          "bytes": 1581,
+          "sha256": "0304fd1e65e1e27d613a0b6286a8dcabf99043389c0967addd6703b35d826da9"
+        }
+      ]
+    },
+    {
+      "id": "czerny-op821-1",
+      "composer": "Carl Czerny",
+      "title": "Eight-Measure Exercise, Op. 821 No. 1",
+      "meter": "4/4",
+      "level": 3,
+      "focus": "Scalar turns above sparse chords",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Manuel Castejon Limas",
+        "license": "Public Domain",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2060",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/CzernyC/Op_821/Czerny_Op_821_No_001/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "Czerny_Op_821_No_001-a4.pdf",
+          "format": "pdf",
+          "bytes": 174768,
+          "sha256": "37e447d72cce68bc2f2a98597159d8a095ee790b2bfef4da5b589a55e78db7b4"
+        },
+        {
+          "name": "Czerny_Op_821_No_001.ly",
+          "format": "lilypond",
+          "bytes": 3431,
+          "sha256": "7f41660da75dd7a81f2eb5ff7c8b2abb9c173fc111684d883366394712819d85"
+        },
+        {
+          "name": "Czerny_Op_821_No_001.mid",
+          "format": "midi",
+          "bytes": 1591,
+          "sha256": "4592e80dbc7e4bb76c9f8009e488774ccd751f08bf9f09cb3da83665471d345d"
+        }
+      ]
+    },
+    {
+      "id": "czerny-op821-3",
+      "composer": "Carl Czerny",
+      "title": "Eight-Measure Exercise, Op. 821 No. 3",
+      "meter": "4/4",
+      "level": 3,
+      "focus": "Parallel thirds",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Manuel Castejon Limas",
+        "license": "Public Domain",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2062",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/CzernyC/Op_821/Czerny_Op_821_No_003/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "Czerny_Op_821_No_003-a4.pdf",
+          "format": "pdf",
+          "bytes": 166697,
+          "sha256": "4f4012f501c39b1ff069a9507cfe53849f3342297fc3aeb1b7f2a5c43d03221f"
+        },
+        {
+          "name": "Czerny_Op_821_No_003.ly",
+          "format": "lilypond",
+          "bytes": 4574,
+          "sha256": "eaa0d5a3e4b81b70bf3ea9e3858e25ea14da9bcd5c7a1e0f6bab9d3ad407ad38"
+        },
+        {
+          "name": "Czerny_Op_821_No_003.mid",
+          "format": "midi",
+          "bytes": 2203,
+          "sha256": "2ef71cfa4c27166c3fe77126d4e7e22e1c0f1b34928d1f69493c064aba1dbc35"
+        }
+      ]
+    },
+    {
+      "id": "czerny-op821-4",
+      "composer": "Carl Czerny",
+      "title": "Eight-Measure Exercise, Op. 821 No. 4",
+      "meter": "6/8",
+      "level": 3,
+      "focus": "Flowing lower staff in compound time",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Manuel Castejon Limas",
+        "license": "Public Domain",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2063",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/CzernyC/Op_821/Czerny_Op_821_No_004/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "Czerny_Op_821_No_004-a4.pdf",
+          "format": "pdf",
+          "bytes": 181609,
+          "sha256": "d6fb0755587dbe2fbfaf151ce0e0fa64abc99fc07efcf37e05f07017b01f7721"
+        },
+        {
+          "name": "Czerny_Op_821_No_004.ly",
+          "format": "lilypond",
+          "bytes": 4297,
+          "sha256": "07d0ff8cb2c54f9c5a4082fba47d6f2672a554982ddb92ff444f2da9014ee903"
+        },
+        {
+          "name": "Czerny_Op_821_No_004.mid",
+          "format": "midi",
+          "bytes": 1544,
+          "sha256": "23676e4d016c013c34d1e1fb1ccd10b13b9b38524945d688e08f770a6cd835ad"
+        }
+      ]
+    },
+    {
+      "id": "czerny-op821-5",
+      "composer": "Carl Czerny",
+      "title": "Eight-Measure Exercise, Op. 821 No. 5",
+      "meter": "3/4",
+      "level": 3,
+      "focus": "Sixteenths against a regular pulse",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Manuel Castejon Limas",
+        "license": "Public Domain",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2066",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/CzernyC/Op_821/Czerny_Op_821_No_005/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "Czerny_Op_821_No_005-a4.pdf",
+          "format": "pdf",
+          "bytes": 183243,
+          "sha256": "0eca3ca77ffdcb4faad20058b78cdf521cd73249b9aca3b3d7b4c57b3101eb1a"
+        },
+        {
+          "name": "Czerny_Op_821_No_005.ly",
+          "format": "lilypond",
+          "bytes": 4581,
+          "sha256": "afd742dd1888bd9f91c6900f57c28e79ab91e659d6dd7cc9a457abca5cec5f81"
+        },
+        {
+          "name": "Czerny_Op_821_No_005.mid",
+          "format": "midi",
+          "bytes": 1464,
+          "sha256": "2c3a935fa76c4d860df16af79695ba470d42de2c601400953cec5bd1071574cc"
+        }
+      ]
+    },
+    {
+      "id": "czerny-op821-6",
+      "composer": "Carl Czerny",
+      "title": "Eight-Measure Exercise, Op. 821 No. 6",
+      "meter": "3/4",
+      "level": 3,
+      "focus": "Coordinated fast motion",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Manuel Castejon Limas",
+        "license": "Public Domain",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2067",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/CzernyC/Op_821/Czerny_Op_821_No_006/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "Czerny_Op_821_No_006-a4.pdf",
+          "format": "pdf",
+          "bytes": 175552,
+          "sha256": "8446758634f6dc3eca40b857bd4c3ebbb9873e6db29b10956c047bad0b94a769"
+        },
+        {
+          "name": "Czerny_Op_821_No_006.ly",
+          "format": "lilypond",
+          "bytes": 4399,
+          "sha256": "dab525c51c9181dccc244f78a79603c03ffcf607c0542ed1cda7425b11dc39f2"
+        },
+        {
+          "name": "Czerny_Op_821_No_006.mid",
+          "format": "midi",
+          "bytes": 1855,
+          "sha256": "febeae7dff845c37091870b3a6738554346e02d90b0fb60a7c1897236aa560d1"
+        }
+      ]
+    },
+    {
+      "id": "czerny-op821-8",
+      "composer": "Carl Czerny",
+      "title": "Eight-Measure Exercise, Op. 821 No. 8",
+      "meter": "4/4",
+      "level": 3,
+      "focus": "Lower-staff passagework",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Manuel Castejon Limas",
+        "license": "Public Domain",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2069",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/CzernyC/Op_821/Czerny_Op_821_No_008/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "Czerny_Op_821_No_008-a4.pdf",
+          "format": "pdf",
+          "bytes": 165717,
+          "sha256": "1f55ce4bcbfc575ea27b3ef3bf8be0a52174908c530fad4ed3748b40d2ce8651"
+        },
+        {
+          "name": "Czerny_Op_821_No_008.ly",
+          "format": "lilypond",
+          "bytes": 4299,
+          "sha256": "1d7afe1df66a7f9a6aeedba3af1d8c00d903fa8e84f76d74e3fc0e4658d8b91f"
+        },
+        {
+          "name": "Czerny_Op_821_No_008.mid",
+          "format": "midi",
+          "bytes": 1417,
+          "sha256": "33fe0d0c29fd4f1f76e813e1777e198ee32f0a3179d335a15e8cc00bf5073a85"
+        }
+      ]
+    },
+    {
+      "id": "czerny-op821-12",
+      "composer": "Carl Czerny",
+      "title": "Eight-Measure Exercise, Op. 821 No. 12",
+      "meter": "4/4",
+      "level": 3,
+      "focus": "Fast upper line against quarter notes",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Manuel Castejon Limas",
+        "license": "Public Domain",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2077",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/CzernyC/Op_821/Czerny_Op_821_No_012/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "Czerny_Op_821_No_012-a4.pdf",
+          "format": "pdf",
+          "bytes": 177510,
+          "sha256": "8be3db7577e064ab7a41cc6e656553ca7affc4c0524f87b620d5c694273157b0"
+        },
+        {
+          "name": "Czerny_Op_821_No_012.ly",
+          "format": "lilypond",
+          "bytes": 4317,
+          "sha256": "c5ddc59432d49a6390fb97f1f6389ddc4903ec769f924246f06e9bd9c8657c2d"
+        },
+        {
+          "name": "Czerny_Op_821_No_012.mid",
+          "format": "midi",
+          "bytes": 1564,
+          "sha256": "6d0295f540e2c605971c0dd7394c2b30bad0c661c56141c490b37dc957424276"
+        }
+      ]
+    },
+    {
+      "id": "czerny-op821-17",
+      "composer": "Carl Czerny",
+      "title": "Eight-Measure Exercise, Op. 821 No. 17",
+      "meter": "4/4",
+      "level": 3,
+      "focus": "Broken figures over a steady bass",
+      "edition": {
+        "publisher": "Mutopia Project",
+        "credit": "Manuel Castejon Limas",
+        "license": "Public Domain",
+        "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2083",
+        "sourceDirectory": "https://www.mutopiaproject.org/ftp/CzernyC/Op_821/Czerny_Op_821_No_017/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "Czerny_Op_821_No_017-a4.pdf",
+          "format": "pdf",
+          "bytes": 173250,
+          "sha256": "34e7d713111673e11372c060360c68d9b66c7ab23d34048bd5cf3e4d30fbadd8"
+        },
+        {
+          "name": "Czerny_Op_821_No_017.ly",
+          "format": "lilypond",
+          "bytes": 3780,
+          "sha256": "2499ea084d5721ae4a07c280011a95690adaddc012f271b2ca8a3f7e3f2fd098"
+        },
+        {
+          "name": "Czerny_Op_821_No_017.mid",
+          "format": "midi",
+          "bytes": 1417,
+          "sha256": "d6be8a38eacbecc54aeb37c58d45e553e5d549f979b9d371ba47edbbad4e8aac"
+        }
+      ]
+    },
+    {
+      "id": "canon-in-d",
+      "composer": "Johann Pachelbel",
+      "title": "Canon in D, easy piano",
+      "meter": "4/4",
+      "level": 2,
+      "focus": "Repeating bass and melodic variation",
+      "edition": {
+        "publisher": "MuseTrainer",
+        "credit": "MuseTrainer public domain MusicXML library",
+        "license": "Public Domain (library designation)",
+        "url": "https://github.com/musetrainer/library",
+        "sourceDirectory": "https://raw.githubusercontent.com/musetrainer/library/master/scores/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "Canon_in_D_easy.mxl",
+          "format": "mxl",
+          "bytes": 6687,
+          "sha256": "de018427df8cbe3bc8000bb08db058bf7ab6464fee4976ad691b0fd088433183"
+        }
+      ]
+    },
+    {
+      "id": "carol-bells",
+      "composer": "Mykola Leontovych",
+      "title": "Carol of the Bells, easy piano",
+      "meter": "3/4",
+      "level": 1,
+      "focus": "Short ostinato with sustained support",
+      "edition": {
+        "publisher": "MuseTrainer",
+        "credit": "MuseTrainer public domain MusicXML library",
+        "license": "Public Domain (library designation)",
+        "url": "https://github.com/musetrainer/library",
+        "sourceDirectory": "https://raw.githubusercontent.com/musetrainer/library/master/scores/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "Carol_of_the_Bells_easy_piano.mxl",
+          "format": "mxl",
+          "bytes": 3480,
+          "sha256": "77d17e0d394740ea8daa34961c493bba3bbe8cb33619ed4c9428b9e9ead57b00"
+        }
+      ]
+    },
+    {
+      "id": "beethoven-woo59",
+      "composer": "Ludwig van Beethoven",
+      "title": "Für Elise, WoO 59",
+      "meter": "3/8",
+      "level": 3,
+      "focus": "Pickup, hand exchanges and rapid episodes",
+      "edition": {
+        "publisher": "MuseTrainer",
+        "credit": "MuseTrainer public domain MusicXML library",
+        "license": "Public Domain (library designation)",
+        "url": "https://github.com/musetrainer/library",
+        "sourceDirectory": "https://raw.githubusercontent.com/musetrainer/library/master/scores/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "Fur_Elise.mxl",
+          "format": "mxl",
+          "bytes": 15021,
+          "sha256": "21787ffe3196193718ecfdca7c8b631d63d7fe66b532635f4c5e9cab039c524f"
+        }
+      ]
+    },
+    {
+      "id": "greensleeves",
+      "composer": "Traditional",
+      "title": "Greensleeves, easy piano",
+      "meter": "3/4",
+      "level": 1,
+      "focus": "Pickup and broken chord shapes",
+      "edition": {
+        "publisher": "MuseTrainer",
+        "credit": "MuseTrainer public domain MusicXML library",
+        "license": "Public Domain (library designation)",
+        "url": "https://github.com/musetrainer/library",
+        "sourceDirectory": "https://raw.githubusercontent.com/musetrainer/library/master/scores/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "Greensleeves_for_Piano_easy_and_beautiful.mxl",
+          "format": "mxl",
+          "bytes": 4918,
+          "sha256": "0ad671a423701077141599cfc76dbbe3830150fabc5b32314b3428d1d159c940"
+        }
+      ]
+    },
+    {
+      "id": "satie-gymnopedie-1",
+      "composer": "Erik Satie",
+      "title": "Gymnopédie No. 1",
+      "meter": "3/4",
+      "level": 3,
+      "focus": "Slow melody over wide bass-to-chord travel",
+      "edition": {
+        "publisher": "MuseTrainer",
+        "credit": "MuseTrainer public domain MusicXML library",
+        "license": "Public Domain (library designation)",
+        "url": "https://github.com/musetrainer/library",
+        "sourceDirectory": "https://raw.githubusercontent.com/musetrainer/library/master/scores/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "Gymnopdie_No._1__Satie.mxl",
+          "format": "mxl",
+          "bytes": 8296,
+          "sha256": "caa620432bb90503e62f5978e60935bc881e633e594f2d83eb655152968e424b"
+        }
+      ]
+    },
+    {
+      "id": "happy-birthday",
+      "composer": "Hill sisters (melody)",
+      "title": "Happy Birthday to You in C",
+      "meter": "3/4",
+      "level": 1,
+      "focus": "Phrase repetition and chord changes",
+      "edition": {
+        "publisher": "MuseTrainer",
+        "credit": "MuseTrainer public domain MusicXML library",
+        "license": "Public Domain (library designation)",
+        "url": "https://github.com/musetrainer/library",
+        "sourceDirectory": "https://raw.githubusercontent.com/musetrainer/library/master/scores/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "Happy_Birthday_To_You_C_Major.mxl",
+          "format": "mxl",
+          "bytes": 2274,
+          "sha256": "32cd97167d5c3dcef483c9d3e81a9e94b81e58f504416710c38524cd48b7eacf"
+        }
+      ]
+    },
+    {
+      "id": "ode-to-joy",
+      "composer": "Ludwig van Beethoven",
+      "title": "Ode to Joy, easy variation",
+      "meter": "4/4",
+      "level": 1,
+      "focus": "Stepwise tune over held chords",
+      "edition": {
+        "publisher": "MuseTrainer",
+        "credit": "MuseTrainer public domain MusicXML library",
+        "license": "Public Domain (library designation)",
+        "url": "https://github.com/musetrainer/library",
+        "sourceDirectory": "https://raw.githubusercontent.com/musetrainer/library/master/scores/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "Ode_to_Joy_Easy_variation.mxl",
+          "format": "mxl",
+          "bytes": 3209,
+          "sha256": "96e7b89cd7509749e554f8e7aaa4e566a33fdc9b7968115ed44b96da8c2f12b1"
+        }
+      ]
+    },
+    {
+      "id": "bach-bwv846",
+      "composer": "Johann Sebastian Bach",
+      "title": "Prelude in C major, BWV 846",
+      "meter": "4/4",
+      "level": 2,
+      "focus": "Repeated arpeggio shapes across the staves",
+      "edition": {
+        "publisher": "MuseTrainer",
+        "credit": "MuseTrainer public domain MusicXML library",
+        "license": "Public Domain (library designation)",
+        "url": "https://github.com/musetrainer/library",
+        "sourceDirectory": "https://raw.githubusercontent.com/musetrainer/library/master/scores/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "Prelude_I_in_C_major_BWV_846_-_Well_Tempered_Clavier_First_Book.mxl",
+          "format": "mxl",
+          "bytes": 7726,
+          "sha256": "286535dfb99cf841bfa9848e4cd71ddb2339c476a123971cb326b3d85e410018"
+        }
+      ]
+    },
+    {
+      "id": "swan-lake",
+      "composer": "Pyotr Ilyich Tchaikovsky",
+      "title": "Swan Lake, piano arrangement",
+      "meter": "4/4",
+      "level": 2,
+      "focus": "Regular broken accompaniment under a sustained tune",
+      "edition": {
+        "publisher": "MuseTrainer",
+        "credit": "MuseTrainer public domain MusicXML library",
+        "license": "Public Domain (library designation)",
+        "url": "https://github.com/musetrainer/library",
+        "sourceDirectory": "https://raw.githubusercontent.com/musetrainer/library/master/scores/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "Swan_Lake.mxl",
+          "format": "mxl",
+          "bytes": 5706,
+          "sha256": "5118e682a0b09e2b6e5107b3138edae211f6f63752fdd5ce7bd1ade55c7258b1"
+        }
+      ]
+    },
+    {
+      "id": "chopin-waltz-am",
+      "composer": "Frédéric Chopin",
+      "title": "Waltz in A minor",
+      "meter": "3/4",
+      "level": 3,
+      "focus": "Waltz leaps and ornaments",
+      "edition": {
+        "publisher": "MuseTrainer",
+        "credit": "MuseTrainer public domain MusicXML library",
+        "license": "Public Domain (library designation)",
+        "url": "https://github.com/musetrainer/library",
+        "sourceDirectory": "https://raw.githubusercontent.com/musetrainer/library/master/scores/"
+      },
+      "patterns": [],
+      "files": [
+        {
+          "name": "Waltz_in_A_MinorChopin.mxl",
+          "format": "mxl",
+          "bytes": 10408,
+          "sha256": "07c809a6d0f4bab8c6a3f11a10694087c8ecc8bd421e9ee0977cd17339a06613"
         }
       ]
     }

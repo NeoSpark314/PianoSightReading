@@ -6,6 +6,8 @@
       "id": "mozart-k545-i",
       "sha256": "54e510ba1e5865aeedc4e96bf70b83c93ecddf5b66660033ef98a5a8204ab02d",
       "ppq": 384,
+      "format": "midi",
+      "level": 2,
       "upper": {
         "attacks": 595,
         "distinct": 173,
@@ -1289,6 +1291,8 @@
       "id": "petzold-anh114",
       "sha256": "fd87a6673e18104047842a1c858d2c9d8eb9ad845d7a8fa46e3664b17642cb75",
       "ppq": 384,
+      "format": "midi",
+      "level": 1,
       "upper": {
         "attacks": 127,
         "distinct": 72,
@@ -1516,6 +1520,8 @@
       "id": "chopin-op64-1",
       "sha256": "62333ad9f9b22603d009734ab500330a12ac09aeca13d185ac0ba64a7fb9d206",
       "ppq": 384,
+      "format": "midi",
+      "level": 3,
       "upper": {
         "attacks": 688,
         "distinct": 160,
@@ -2361,6 +2367,8 @@
       "id": "joplin-entertainer",
       "sha256": "33e4e81ee64ffb2edf90d1c6a1ddee7276507296bfb915c2bb775231a467f066",
       "ppq": 384,
+      "format": "midi",
+      "level": 3,
       "upper": {
         "attacks": 789,
         "distinct": 224,
@@ -4460,6 +4468,8 @@
       "id": "schumann-op68-4",
       "sha256": "bd9d599df0929ae20a211fb40e528a1e17125c656ad979cebad2ad37499f2c86",
       "ppq": 384,
+      "format": "midi",
+      "level": 1,
       "upper": {
         "attacks": 64,
         "distinct": 29,
@@ -4639,6 +4649,8 @@
       "id": "mendelssohn-op19-6",
       "sha256": "5802613dedb30041f5045b3f16bb31e336a7acaedd2d0764121537fa5ab95816",
       "ppq": 384,
+      "format": "midi",
+      "level": 2,
       "upper": {
         "attacks": 168,
         "distinct": 105,
@@ -5070,6 +5082,8 @@
       "id": "burgmuller-op100-01",
       "sha256": "ad185dbf3cb7e3e187cbe6e38c5ead706cf375b9d441f7191429027436b2a8e4",
       "ppq": 384,
+      "format": "midi",
+      "level": 1,
       "upper": {
         "attacks": 139,
         "distinct": 73,
@@ -5321,6 +5335,8 @@
       "id": "burgmuller-op100-02",
       "sha256": "9b689a9b3f178e7bb2b5899d0559e223e9d8de7081d83fc087760ac2b4d378e1",
       "ppq": 384,
+      "format": "midi",
+      "level": 2,
       "upper": {
         "attacks": 105,
         "distinct": 63,
@@ -5500,6 +5516,8 @@
       "id": "burgmuller-op100-03",
       "sha256": "192500ee12358537bf92811064ee4ad0b680c78302d5762175a3c32fe573a577",
       "ppq": 384,
+      "format": "midi",
+      "level": 1,
       "upper": {
         "attacks": 128,
         "distinct": 90,
@@ -5739,6 +5757,8 @@
       "id": "burgmuller-op100-04",
       "sha256": "c88010cace8858c30ca95e3075cf5e4afdde19b5ad7c37cceb96159f6c55326c",
       "ppq": 384,
+      "format": "midi",
+      "level": 2,
       "upper": {
         "attacks": 149,
         "distinct": 54,
@@ -6104,6 +6124,8 @@
       "id": "burgmuller-op100-05",
       "sha256": "39768b50abb623d24986b0e3993518ca92a6f1340d6154fc092f218cb6b97fee",
       "ppq": 384,
+      "format": "midi",
+      "level": 1,
       "upper": {
         "attacks": 127,
         "distinct": 68,
@@ -6289,6 +6311,8 @@
       "id": "burgmuller-op100-06",
       "sha256": "d28e280d333d8a97262a4ffeba00fab251d382cd9a17e45a517d6613cb03f722",
       "ppq": 384,
+      "format": "midi",
+      "level": 2,
       "upper": {
         "attacks": 112,
         "distinct": 58,
@@ -6546,6 +6570,8 @@
       "id": "burgmuller-op100-07",
       "sha256": "9547c21afbaa004cd95174752098bf6997a541d97759d2ef34f499432c5ecab5",
       "ppq": 384,
+      "format": "midi",
+      "level": 2,
       "upper": {
         "attacks": 159,
         "distinct": 65,
@@ -6857,6 +6883,8 @@
       "id": "burgmuller-op100-08",
       "sha256": "f103bc6cb67cdbbad517170d6a7c51428e9a8481c74eec10258ea34a58b832fd",
       "ppq": 384,
+      "format": "midi",
+      "level": 2,
       "upper": {
         "attacks": 135,
         "distinct": 71,
@@ -7102,6 +7130,8 @@
       "id": "burgmuller-op100-09",
       "sha256": "eb2d52c7df1681e23b8dc258d6933060984c7013d32c1a140c121fda48801848",
       "ppq": 384,
+      "format": "midi",
+      "level": 2,
       "upper": {
         "attacks": 200,
         "distinct": 56,
@@ -7395,6 +7425,8 @@
       "id": "burgmuller-op100-10",
       "sha256": "58dd9eec57bfcb7fb8a924530e8f6c1e1599a02fc10cc4f79ae6d1ef6e2a0c85",
       "ppq": 384,
+      "format": "midi",
+      "level": 2,
       "upper": {
         "attacks": 160,
         "distinct": 72,
@@ -7868,6 +7900,8 @@
       "id": "burgmuller-op100-11",
       "sha256": "815d6886a43312608acfe1a8ffbd3b4ff982a8ac857be771dc102b1916d34754",
       "ppq": 384,
+      "format": "midi",
+      "level": 2,
       "upper": {
         "attacks": 114,
         "distinct": 96,
@@ -8011,6 +8045,8 @@
       "id": "burgmuller-op100-12",
       "sha256": "4df722747c392323660dc4f9940acbb38af8b9952759d4c5cc7a02cf2e7f5cf8",
       "ppq": 384,
+      "format": "midi",
+      "level": 3,
       "upper": {
         "attacks": 338,
         "distinct": 148,
@@ -8778,6 +8814,8 @@
       "id": "burgmuller-op100-13",
       "sha256": "e06faed242a40debad24cfd95f0376bbba8ec12f88a75cc6443dc53c9db5eb6e",
       "ppq": 384,
+      "format": "midi",
+      "level": 2,
       "upper": {
         "attacks": 186,
         "distinct": 140,
@@ -9023,6 +9061,8 @@
       "id": "burgmuller-op100-14",
       "sha256": "99052280f7e0895f4850f7691540ad8931b3f0fec3961ee6ad538faace0190fc",
       "ppq": 384,
+      "format": "midi",
+      "level": 3,
       "upper": {
         "attacks": 167,
         "distinct": 118,
@@ -9406,6 +9446,8 @@
       "id": "burgmuller-op100-15",
       "sha256": "cfba2544b8049f72bfda038620ff0543e9e1845b6e4d7431e4798f50ce06f716",
       "ppq": 384,
+      "format": "midi",
+      "level": 3,
       "upper": {
         "attacks": 221,
         "distinct": 75,
@@ -9783,6 +9825,8 @@
       "id": "burgmuller-op100-16",
       "sha256": "c2ae841112f76ee00732264d501f9c66df048d7626f61f95883292a8867ece8c",
       "ppq": 384,
+      "format": "midi",
+      "level": 2,
       "upper": {
         "attacks": 114,
         "distinct": 83,
@@ -9938,6 +9982,8 @@
       "id": "burgmuller-op100-17",
       "sha256": "5893fa14e84e9c5e19080a365b76db400f861e4197dcf5ee402d9fea79f68e8c",
       "ppq": 384,
+      "format": "midi",
+      "level": 3,
       "upper": {
         "attacks": 127,
         "distinct": 84,
@@ -10207,6 +10253,8 @@
       "id": "burgmuller-op100-18",
       "sha256": "355c12bf2789ad7d95b2afab18b08556c9d1e31602256026ce5fa71c1f9244fe",
       "ppq": 384,
+      "format": "midi",
+      "level": 3,
       "upper": {
         "attacks": 173,
         "distinct": 86,
@@ -10566,6 +10614,8 @@
       "id": "schumann-op68-1",
       "sha256": "f05a2e1f1fa397f4617d13d6b7bf679550ad9ae8032ed8c6b0f8446d519f5419",
       "ppq": 384,
+      "format": "midi",
+      "level": 1,
       "upper": {
         "attacks": 108,
         "distinct": 40,
@@ -11105,6 +11155,8 @@
       "id": "schumann-op68-2",
       "sha256": "7af6c1c20db09d34963adf9e18d99266e51b6b26c361f0ba8d0d09d001a46bb7",
       "ppq": 384,
+      "format": "midi",
+      "level": 1,
       "upper": {
         "attacks": 106,
         "distinct": 42,
@@ -11506,6 +11558,8 @@
       "id": "schumann-op68-3",
       "sha256": "9d8872ff88f556e4426b1c304947e8eb396807d06d593bc3e9a5e29c364c1462",
       "ppq": 384,
+      "format": "midi",
+      "level": 1,
       "upper": {
         "attacks": 118,
         "distinct": 61,
@@ -11865,6 +11919,8 @@
       "id": "schumann-op68-5",
       "sha256": "85e286ab96e4929d6d2c1fd340f57ce9452f21cedfed84504e9ad01d05577193",
       "ppq": 384,
+      "format": "midi",
+      "level": 1,
       "upper": {
         "attacks": 90,
         "distinct": 32,
@@ -12266,6 +12322,8 @@
       "id": "schumann-op68-6",
       "sha256": "e69b6b3a8bd76079bd3550e233b31c1bf49018e34352dfe9245e2903b9a3a509",
       "ppq": 384,
+      "format": "midi",
+      "level": 1,
       "upper": {
         "attacks": 128,
         "distinct": 36,
@@ -12697,6 +12755,8 @@
       "id": "schumann-op68-7",
       "sha256": "18e7ae891edeafdc39d46f61864a88d3a52d2604cd213c2bae8cb3d32e523a46",
       "ppq": 384,
+      "format": "midi",
+      "level": 2,
       "upper": {
         "attacks": 234,
         "distinct": 60,
@@ -13404,6 +13464,8 @@
       "id": "schumann-op68-8",
       "sha256": "197f870dea372a09c7905b9b02c6ed3b4c6b10b18a3b79c421ca01947dc45991",
       "ppq": 384,
+      "format": "midi",
+      "level": 2,
       "upper": {
         "attacks": 161,
         "distinct": 49,
@@ -13769,6 +13831,8 @@
       "id": "schumann-op68-9",
       "sha256": "97d723d1349f461d83a5744dec1151efd9f53b9d1e9fbe5ba4d4de7facf78908",
       "ppq": 384,
+      "format": "midi",
+      "level": 1,
       "upper": {
         "attacks": 127,
         "distinct": 65,
@@ -14104,6 +14168,8 @@
       "id": "schumann-op68-10",
       "sha256": "2cdada01ea988df090bfd0ab4bc377b28d97c7dee390a862822e541a47d921de",
       "ppq": 384,
+      "format": "midi",
+      "level": 2,
       "upper": {
         "attacks": 114,
         "distinct": 61,
@@ -14583,6 +14649,8 @@
       "id": "schumann-op68-11",
       "sha256": "faa91b513ff620d2f6a07d75b36240f67787dbdf5492fae4b1895a5e716c0ee2",
       "ppq": 384,
+      "format": "midi",
+      "level": 3,
       "upper": {
         "attacks": 354,
         "distinct": 72,
@@ -15272,6 +15340,8 @@
       "id": "schumann-op68-12",
       "sha256": "e0734d0730a10dd2e048beb9f3b09ab5b6c68f245930497cf05c59a9417b3e16",
       "ppq": 384,
+      "format": "midi",
+      "level": 3,
       "upper": {
         "attacks": 660,
         "distinct": 139,
@@ -16651,6 +16721,8 @@
       "id": "schumann-op68-14",
       "sha256": "96fe02faefd0103097e5ff5892beb4cb9e4a7a4eaff11c1d80813d1a71fc62aa",
       "ppq": 384,
+      "format": "midi",
+      "level": 2,
       "upper": {
         "attacks": 342,
         "distinct": 124,
@@ -17820,6 +17892,8 @@
       "id": "schumann-op68-16",
       "sha256": "55156715e3a34eeebb8cc6e8066b6c77c703ecd6f2a76de2d98928efdc619a9c",
       "ppq": 384,
+      "format": "midi",
+      "level": 2,
       "upper": {
         "attacks": 142,
         "distinct": 53,
@@ -18329,6 +18403,8 @@
       "id": "schumann-op68-36",
       "sha256": "b822b59b40fd076dc963687da1b5ff9cfe37b8c86cf7958f88b5b392385d5999",
       "ppq": 384,
+      "format": "midi",
+      "level": 2,
       "upper": {
         "attacks": 309,
         "distinct": 72,
@@ -18892,6 +18968,8 @@
       "id": "tchaikovsky-op39-1",
       "sha256": "7ec37d25e8ea12d0b2053a5916140f7d03b4cdf1357c01171fd8a3c1d8c6e50f",
       "ppq": 384,
+      "format": "midi",
+      "level": 1,
       "upper": {
         "attacks": 72,
         "distinct": 59,
@@ -18969,6 +19047,8 @@
       "id": "tchaikovsky-op39-5",
       "sha256": "a9717d793785c3c702d85e20f99a81de60faedd29fc4e7dcb240fbc99a9b0d2b",
       "ppq": 384,
+      "format": "midi",
+      "level": 2,
       "upper": {
         "attacks": 126,
         "distinct": 43,
@@ -19256,6 +19336,8 @@
       "id": "tchaikovsky-op39-16",
       "sha256": "112c3b61dab55f58bc44d9f3522ef21b3479ffa1953097783ff8c4f10e40175d",
       "ppq": 384,
+      "format": "midi",
+      "level": 1,
       "upper": {
         "attacks": 96,
         "distinct": 46,
@@ -19447,6 +19529,8 @@
       "id": "petzold-anh115",
       "sha256": "6584a133df31cc3635af7c616b14e8c67f8d99df96a91371c54daf3745d4f444",
       "ppq": 384,
+      "format": "midi",
+      "level": 2,
       "upper": {
         "attacks": 114,
         "distinct": 72,
@@ -19582,6 +19666,6560 @@
             "gaps": [12, 12, 12],
             "count": 2,
             "firstTick": 16512
+          }
+        ]
+      }
+    },
+    {
+      "id": "notebook-anh131",
+      "sha256": "9b6b5c0d106734dc1784b81b30f9dd6b70c21c55c76bf5a88333a2bfe023b0fe",
+      "ppq": 384,
+      "format": "midi",
+      "level": 1,
+      "upper": {
+        "attacks": 57,
+        "distinct": 41,
+        "repeated": [
+          {
+            "intervals": [-2, 2, -2],
+            "gaps": [3, 3, 3],
+            "count": 3,
+            "firstTick": 22272
+          }
+        ]
+      },
+      "lower": {
+        "attacks": 40,
+        "distinct": 28,
+        "repeated": [
+          {
+            "intervals": [2, -12, 5],
+            "gaps": [12, 24, 24],
+            "count": 2,
+            "firstTick": 8832
+          }
+        ]
+      }
+    },
+    {
+      "id": "notebook-anh113",
+      "sha256": "aef4b7f879bec1feb9970df6ac8b8f69314a3ba0ad69512be8d0834acd54c499",
+      "ppq": 384,
+      "format": "midi",
+      "level": 1,
+      "upper": {
+        "attacks": 159,
+        "distinct": 117,
+        "repeated": [
+          {
+            "intervals": [-5, 5, -3],
+            "gaps": [6, 6, 6],
+            "count": 5,
+            "firstTick": 5184
+          },
+          {
+            "intervals": [5, -3, 3],
+            "gaps": [6, 6, 6],
+            "count": 4,
+            "firstTick": 5376
+          },
+          {
+            "intervals": [-2, -1, -2],
+            "gaps": [6, 6, 6],
+            "count": 4,
+            "firstTick": 10176
+          },
+          {
+            "intervals": [1, 2, -3],
+            "gaps": [6, 6, 6],
+            "count": 3,
+            "firstTick": 18432
+          },
+          {
+            "intervals": [2, -3, 1],
+            "gaps": [6, 6, 6],
+            "count": 3,
+            "firstTick": 18624
+          },
+          {
+            "intervals": [-3, 1, 2],
+            "gaps": [6, 6, 6],
+            "count": 3,
+            "firstTick": 18816
+          },
+          {
+            "intervals": [-2, 2, -2],
+            "gaps": [4, 4, 4],
+            "count": 2,
+            "firstTick": 2560
+          },
+          {
+            "intervals": [3, -7, 7],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 4608
+          },
+          {
+            "intervals": [-7, 7, -5],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 4800
+          },
+          {
+            "intervals": [7, -5, 5],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 4992
+          },
+          {
+            "intervals": [-3, 3, -2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 5568
+          },
+          {
+            "intervals": [3, -2, 2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 5760
+          },
+          {
+            "intervals": [-2, 2, -5],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 5952
+          },
+          {
+            "intervals": [2, -5, 5],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 6144
+          },
+          {
+            "intervals": [-3, 3, -7],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 6720
+          },
+          {
+            "intervals": [-1, -2, -2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 10368
+          },
+          {
+            "intervals": [1, 2, -7],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 19008
+          },
+          {
+            "intervals": [5, -1, 1],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 27648
+          },
+          {
+            "intervals": [-1, 1, -2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 27840
+          },
+          {
+            "intervals": [1, -2, 2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 28032
+          }
+        ]
+      },
+      "lower": {
+        "attacks": 100,
+        "distinct": 80,
+        "repeated": [
+          {
+            "intervals": [2, -4, 5],
+            "gaps": [6, 6, 6],
+            "count": 3,
+            "firstTick": 1728
+          },
+          {
+            "intervals": [2, 2, -4],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 1536
+          },
+          {
+            "intervals": [2, -12, 5],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 2304
+          },
+          {
+            "intervals": [-2, -2, 2],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 4992
+          },
+          {
+            "intervals": [-2, 2, -3],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 5376
+          },
+          {
+            "intervals": [2, -3, 1],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 5760
+          },
+          {
+            "intervals": [1, 2, -3],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 19584
+          },
+          {
+            "intervals": [2, -3, 1],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 19776
+          },
+          {
+            "intervals": [-3, 1, 2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 19968
+          }
+        ]
+      }
+    },
+    {
+      "id": "notebook-anh116",
+      "sha256": "d304586f42030116f2996a140022dc4b93eee63f12226a337c6f29117441dc7c",
+      "ppq": 384,
+      "format": "midi",
+      "level": 2,
+      "upper": {
+        "attacks": 166,
+        "distinct": 89,
+        "repeated": [
+          {
+            "intervals": [4, 3, 5],
+            "gaps": [6, 6, 6],
+            "count": 6,
+            "firstTick": 0
+          },
+          {
+            "intervals": [3, 5, -10],
+            "gaps": [6, 6, 6],
+            "count": 6,
+            "firstTick": 192
+          },
+          {
+            "intervals": [5, -10, 9],
+            "gaps": [6, 6, 6],
+            "count": 6,
+            "firstTick": 384
+          },
+          {
+            "intervals": [-10, 9, 1],
+            "gaps": [6, 6, 6],
+            "count": 6,
+            "firstTick": 576
+          },
+          {
+            "intervals": [9, 1, -12],
+            "gaps": [6, 6, 12],
+            "count": 6,
+            "firstTick": 768
+          },
+          {
+            "intervals": [1, -12, 0],
+            "gaps": [6, 12, 12],
+            "count": 6,
+            "firstTick": 960
+          },
+          {
+            "intervals": [-2, -1, 1],
+            "gaps": [6, 6, 6],
+            "count": 4,
+            "firstTick": 7296
+          },
+          {
+            "intervals": [-1, -2, -2],
+            "gaps": [6, 6, 6],
+            "count": 4,
+            "firstTick": 15360
+          },
+          {
+            "intervals": [-12, 0, 0],
+            "gaps": [12, 12, 12],
+            "count": 3,
+            "firstTick": 1152
+          },
+          {
+            "intervals": [0, 0, 4],
+            "gaps": [12, 12, 6],
+            "count": 3,
+            "firstTick": 1536
+          },
+          {
+            "intervals": [0, 4, 3],
+            "gaps": [12, 6, 6],
+            "count": 3,
+            "firstTick": 1920
+          },
+          {
+            "intervals": [-12, 0, 9],
+            "gaps": [12, 12, 12],
+            "count": 3,
+            "firstTick": 3456
+          },
+          {
+            "intervals": [-2, -2, 2],
+            "gaps": [6, 6, 6],
+            "count": 3,
+            "firstTick": 15552
+          },
+          {
+            "intervals": [-2, -2, -1],
+            "gaps": [6, 6, 6],
+            "count": 3,
+            "firstTick": 18816
+          },
+          {
+            "intervals": [2, -2, -1],
+            "gaps": [12, 6, 6],
+            "count": 2,
+            "firstTick": 6912
+          },
+          {
+            "intervals": [-1, 1, -3],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 7488
+          },
+          {
+            "intervals": [0, 9, -2],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 13056
+          },
+          {
+            "intervals": [9, -2, -2],
+            "gaps": [12, 12, 6],
+            "count": 2,
+            "firstTick": 13440
+          },
+          {
+            "intervals": [-2, -2, -1],
+            "gaps": [12, 6, 6],
+            "count": 2,
+            "firstTick": 13824
+          },
+          {
+            "intervals": [-2, -1, -2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 14208
+          },
+          {
+            "intervals": [-1, -2, 5],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 14400
+          },
+          {
+            "intervals": [-2, 5, -2],
+            "gaps": [6, 6, 12],
+            "count": 2,
+            "firstTick": 14592
+          },
+          {
+            "intervals": [5, -2, -1],
+            "gaps": [6, 12, 6],
+            "count": 2,
+            "firstTick": 14784
+          },
+          {
+            "intervals": [-2, -1, -2],
+            "gaps": [12, 6, 6],
+            "count": 2,
+            "firstTick": 14976
+          },
+          {
+            "intervals": [-10, 4, 1],
+            "gaps": [4, 12, 12],
+            "count": 2,
+            "firstTick": 16384
+          },
+          {
+            "intervals": [-1, -2, 3],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 20736
+          },
+          {
+            "intervals": [-2, 3, -1],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 20928
+          },
+          {
+            "intervals": [3, -1, -2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 21120
+          },
+          {
+            "intervals": [-1, -2, 2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 21312
+          },
+          {
+            "intervals": [-2, 2, -7],
+            "gaps": [6, 6, 12],
+            "count": 2,
+            "firstTick": 21504
+          },
+          {
+            "intervals": [0, -1, -2],
+            "gaps": [12, 6, 6],
+            "count": 2,
+            "firstTick": 27648
+          }
+        ]
+      },
+      "lower": {
+        "attacks": 144,
+        "distinct": 81,
+        "repeated": [
+          {
+            "intervals": [4, 3, 5],
+            "gaps": [6, 6, 6],
+            "count": 7,
+            "firstTick": 1152
+          },
+          {
+            "intervals": [3, 5, -5],
+            "gaps": [6, 6, 6],
+            "count": 7,
+            "firstTick": 1344
+          },
+          {
+            "intervals": [5, -5, -3],
+            "gaps": [6, 6, 6],
+            "count": 7,
+            "firstTick": 1536
+          },
+          {
+            "intervals": [-7, 4, 3],
+            "gaps": [12, 6, 6],
+            "count": 6,
+            "firstTick": 768
+          },
+          {
+            "intervals": [-5, -3, 1],
+            "gaps": [6, 6, 6],
+            "count": 4,
+            "firstTick": 4032
+          },
+          {
+            "intervals": [-5, -7, 4],
+            "gaps": [24, 12, 6],
+            "count": 3,
+            "firstTick": 0
+          },
+          {
+            "intervals": [-5, -3, -4],
+            "gaps": [6, 6, 6],
+            "count": 3,
+            "firstTick": 1728
+          },
+          {
+            "intervals": [-3, -4, 7],
+            "gaps": [6, 6, 24],
+            "count": 3,
+            "firstTick": 1920
+          },
+          {
+            "intervals": [-4, 7, -7],
+            "gaps": [6, 24, 12],
+            "count": 3,
+            "firstTick": 2112
+          },
+          {
+            "intervals": [7, -7, 4],
+            "gaps": [24, 12, 6],
+            "count": 3,
+            "firstTick": 2304
+          },
+          {
+            "intervals": [3, 5, -7],
+            "gaps": [12, 12, 12],
+            "count": 3,
+            "firstTick": 14976
+          },
+          {
+            "intervals": [5, -5, -7],
+            "gaps": [12, 12, 12],
+            "count": 3,
+            "firstTick": 16896
+          },
+          {
+            "intervals": [-5, 2, 2],
+            "gaps": [12, 6, 6],
+            "count": 2,
+            "firstTick": 7680
+          },
+          {
+            "intervals": [2, 2, -4],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 8064
+          },
+          {
+            "intervals": [2, -4, 2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 8256
+          },
+          {
+            "intervals": [-4, 2, 2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 8448
+          },
+          {
+            "intervals": [2, 2, 1],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 8640
+          },
+          {
+            "intervals": [2, 1, -5],
+            "gaps": [6, 6, 24],
+            "count": 2,
+            "firstTick": 8832
+          },
+          {
+            "intervals": [1, -5, -7],
+            "gaps": [6, 24, 12],
+            "count": 2,
+            "firstTick": 9024
+          },
+          {
+            "intervals": [-3, 1, 4],
+            "gaps": [6, 6, 12],
+            "count": 2,
+            "firstTick": 13440
+          },
+          {
+            "intervals": [1, 4, 3],
+            "gaps": [6, 12, 12],
+            "count": 2,
+            "firstTick": 13632
+          },
+          {
+            "intervals": [4, 3, -8],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 13824
+          },
+          {
+            "intervals": [3, -8, 3],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 14208
+          },
+          {
+            "intervals": [-8, 3, 5],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 14592
+          },
+          {
+            "intervals": [-4, 5, -5],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 18816
+          },
+          {
+            "intervals": [3, 4, -12],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 20736
+          },
+          {
+            "intervals": [-4, 4, -4],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 32256
+          },
+          {
+            "intervals": [5, -5, 5],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 33216
+          },
+          {
+            "intervals": [-5, 5, -5],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 33408
+          }
+        ]
+      }
+    },
+    {
+      "id": "notebook-anh126",
+      "sha256": "3b03c3939b767a0d46b77eba058d6decc0f191bfb1aa81a1a3bafc9c49098275",
+      "ppq": 384,
+      "format": "midi",
+      "level": 2,
+      "upper": {
+        "attacks": 91,
+        "distinct": 62,
+        "repeated": [
+          {
+            "intervals": [-1, -2, -2],
+            "gaps": [3, 3, 3],
+            "count": 5,
+            "firstTick": 384
+          },
+          {
+            "intervals": [-2, -1, -2],
+            "gaps": [12, 3, 3],
+            "count": 4,
+            "firstTick": 0
+          },
+          {
+            "intervals": [-2, -2, 7],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 480
+          },
+          {
+            "intervals": [-2, 7, -2],
+            "gaps": [3, 3, 12],
+            "count": 2,
+            "firstTick": 576
+          },
+          {
+            "intervals": [7, -2, -1],
+            "gaps": [3, 12, 3],
+            "count": 2,
+            "firstTick": 672
+          },
+          {
+            "intervals": [-2, -2, -8],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 1248
+          },
+          {
+            "intervals": [-2, -8, 1],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 1344
+          },
+          {
+            "intervals": [-8, 1, 2],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 1440
+          },
+          {
+            "intervals": [1, 2, -2],
+            "gaps": [3, 3, 6],
+            "count": 2,
+            "firstTick": 1536
+          },
+          {
+            "intervals": [2, -2, -1],
+            "gaps": [3, 6, 6],
+            "count": 2,
+            "firstTick": 1632
+          },
+          {
+            "intervals": [-2, -1, -2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 1728
+          },
+          {
+            "intervals": [-1, -2, 5],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 1920
+          },
+          {
+            "intervals": [-1, -11, 10],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 9216
+          },
+          {
+            "intervals": [-11, 10, -1],
+            "gaps": [6, 6, 12],
+            "count": 2,
+            "firstTick": 9408
+          },
+          {
+            "intervals": [10, -1, 8],
+            "gaps": [6, 12, 6],
+            "count": 2,
+            "firstTick": 9600
+          },
+          {
+            "intervals": [-1, 8, -1],
+            "gaps": [12, 6, 6],
+            "count": 2,
+            "firstTick": 9792
+          },
+          {
+            "intervals": [8, -1, -4],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 10176
+          },
+          {
+            "intervals": [-1, -2, 2],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 12288
+          },
+          {
+            "intervals": [-2, 2, 1],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 12384
+          },
+          {
+            "intervals": [-1, 1, 2],
+            "gaps": [6, 3, 3],
+            "count": 2,
+            "firstTick": 13632
+          },
+          {
+            "intervals": [1, 2, -7],
+            "gaps": [3, 3, 6],
+            "count": 2,
+            "firstTick": 13824
+          }
+        ]
+      },
+      "lower": {
+        "attacks": 80,
+        "distinct": 30,
+        "repeated": [
+          {
+            "intervals": [12, -12, 12],
+            "gaps": [6, 6, 6],
+            "count": 22,
+            "firstTick": 0
+          },
+          {
+            "intervals": [-12, 12, -12],
+            "gaps": [6, 6, 6],
+            "count": 20,
+            "firstTick": 192
+          },
+          {
+            "intervals": [-12, 12, 4],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 960
+          },
+          {
+            "intervals": [12, 4, 1],
+            "gaps": [6, 6, 3],
+            "count": 2,
+            "firstTick": 1152
+          },
+          {
+            "intervals": [4, 1, 2],
+            "gaps": [6, 3, 3],
+            "count": 2,
+            "firstTick": 1344
+          },
+          {
+            "intervals": [1, 2, -2],
+            "gaps": [3, 3, 6],
+            "count": 2,
+            "firstTick": 1536
+          },
+          {
+            "intervals": [2, -2, -1],
+            "gaps": [3, 6, 6],
+            "count": 2,
+            "firstTick": 1632
+          },
+          {
+            "intervals": [-2, -1, -2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 1728
+          },
+          {
+            "intervals": [-1, -2, 5],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 1920
+          }
+        ]
+      }
+    },
+    {
+      "id": "notebook-anh117b",
+      "sha256": "7c47bc93443615b4532e11e7e9fc5532728589e445ede480bfe5b8c95df664aa",
+      "ppq": 384,
+      "format": "midi",
+      "level": 3,
+      "upper": {
+        "attacks": 126,
+        "distinct": 88,
+        "repeated": [
+          {
+            "intervals": [2, -2, -2],
+            "gaps": [3, 2, 1],
+            "count": 4,
+            "firstTick": 1344
+          },
+          {
+            "intervals": [-2, -2, -1],
+            "gaps": [2, 1, 6],
+            "count": 3,
+            "firstTick": 1440
+          },
+          {
+            "intervals": [-2, -1, -2],
+            "gaps": [1, 6, 3],
+            "count": 3,
+            "firstTick": 1514
+          },
+          {
+            "intervals": [-1, -2, 2],
+            "gaps": [6, 3, 3],
+            "count": 3,
+            "firstTick": 1536
+          },
+          {
+            "intervals": [-2, 2, -4],
+            "gaps": [3, 3, 6],
+            "count": 3,
+            "firstTick": 1728
+          },
+          {
+            "intervals": [-2, -2, -1],
+            "gaps": [6, 6, 6],
+            "count": 3,
+            "firstTick": 7296
+          },
+          {
+            "intervals": [2, 0, 2],
+            "gaps": [3, 2, 1],
+            "count": 2,
+            "firstTick": 192
+          },
+          {
+            "intervals": [-2, 2, 1],
+            "gaps": [6, 3, 3],
+            "count": 2,
+            "firstTick": 384
+          },
+          {
+            "intervals": [2, 1, -1],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 576
+          },
+          {
+            "intervals": [1, -1, -2],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 672
+          },
+          {
+            "intervals": [-1, -2, -2],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 768
+          },
+          {
+            "intervals": [-2, -2, 2],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 864
+          },
+          {
+            "intervals": [-2, 2, 0],
+            "gaps": [3, 3, 6],
+            "count": 2,
+            "firstTick": 960
+          },
+          {
+            "intervals": [2, 0, 2],
+            "gaps": [3, 6, 3],
+            "count": 2,
+            "firstTick": 1056
+          },
+          {
+            "intervals": [0, 2, -2],
+            "gaps": [6, 3, 2],
+            "count": 2,
+            "firstTick": 1152
+          },
+          {
+            "intervals": [2, 2, -2],
+            "gaps": [6, 3, 2],
+            "count": 2,
+            "firstTick": 3456
+          },
+          {
+            "intervals": [0, -1, -2],
+            "gaps": [6, 3, 3],
+            "count": 2,
+            "firstTick": 6912
+          },
+          {
+            "intervals": [-1, -2, -2],
+            "gaps": [3, 3, 6],
+            "count": 2,
+            "firstTick": 7104
+          },
+          {
+            "intervals": [-2, -2, -2],
+            "gaps": [3, 6, 6],
+            "count": 2,
+            "firstTick": 7200
+          },
+          {
+            "intervals": [-2, -1, -2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 7488
+          },
+          {
+            "intervals": [-1, -2, 3],
+            "gaps": [6, 6, 3],
+            "count": 2,
+            "firstTick": 7680
+          },
+          {
+            "intervals": [-2, 3, -1],
+            "gaps": [6, 3, 3],
+            "count": 2,
+            "firstTick": 7872
+          },
+          {
+            "intervals": [3, -1, -2],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 8064
+          },
+          {
+            "intervals": [-1, -2, 0],
+            "gaps": [3, 3, 2],
+            "count": 2,
+            "firstTick": 8160
+          },
+          {
+            "intervals": [-2, 0, -2],
+            "gaps": [3, 2, 1],
+            "count": 2,
+            "firstTick": 8256
+          },
+          {
+            "intervals": [0, -2, 2],
+            "gaps": [6, 3, 3],
+            "count": 2,
+            "firstTick": 9216
+          },
+          {
+            "intervals": [-2, 2, -2],
+            "gaps": [3, 3, 6],
+            "count": 2,
+            "firstTick": 9408
+          },
+          {
+            "intervals": [2, -2, 2],
+            "gaps": [3, 6, 3],
+            "count": 2,
+            "firstTick": 9504
+          }
+        ]
+      },
+      "lower": {
+        "attacks": 115,
+        "distinct": 91,
+        "repeated": [
+          {
+            "intervals": [3, -3, -4],
+            "gaps": [6, 6, 6],
+            "count": 3,
+            "firstTick": 192
+          },
+          {
+            "intervals": [-2, -1, -2],
+            "gaps": [3, 3, 3],
+            "count": 3,
+            "firstTick": 1920
+          },
+          {
+            "intervals": [-1, -2, -2],
+            "gaps": [3, 3, 3],
+            "count": 3,
+            "firstTick": 2016
+          },
+          {
+            "intervals": [4, 3, -3],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 0
+          },
+          {
+            "intervals": [-3, -4, 7],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 384
+          },
+          {
+            "intervals": [-4, 7, -8],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 576
+          },
+          {
+            "intervals": [-2, -2, -1],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 2112
+          },
+          {
+            "intervals": [-2, -2, -2],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 2400
+          },
+          {
+            "intervals": [2, 2, 1],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 4320
+          },
+          {
+            "intervals": [5, 2, 2],
+            "gaps": [6, 3, 3],
+            "count": 2,
+            "firstTick": 6336
+          },
+          {
+            "intervals": [-7, 2, 2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 7104
+          },
+          {
+            "intervals": [2, 2, -4],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 7296
+          },
+          {
+            "intervals": [2, -4, 2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 7488
+          },
+          {
+            "intervals": [-4, 2, -12],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 7680
+          },
+          {
+            "intervals": [2, -12, 5],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 7872
+          },
+          {
+            "intervals": [-12, 5, 4],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 8064
+          },
+          {
+            "intervals": [5, 4, 3],
+            "gaps": [6, 6, 3],
+            "count": 2,
+            "firstTick": 8256
+          },
+          {
+            "intervals": [4, 3, 5],
+            "gaps": [6, 3, 3],
+            "count": 2,
+            "firstTick": 8448
+          }
+        ]
+      }
+    },
+    {
+      "id": "notebook-anh118",
+      "sha256": "6b4c28b80a5a4ce6119468a75a020ad94ea4de227f62d175bd626b4e32307f07",
+      "ppq": 384,
+      "format": "midi",
+      "level": 2,
+      "upper": {
+        "attacks": 102,
+        "distinct": 80,
+        "repeated": [
+          {
+            "intervals": [-2, -2, -1],
+            "gaps": [6, 6, 6],
+            "count": 3,
+            "firstTick": 5760
+          },
+          {
+            "intervals": [-2, 2, -4],
+            "gaps": [6, 6, 6],
+            "count": 3,
+            "firstTick": 13056
+          },
+          {
+            "intervals": [-2, -1, 1],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 5952
+          },
+          {
+            "intervals": [-2, -1, -2],
+            "gaps": [12, 6, 6],
+            "count": 2,
+            "firstTick": 11520
+          },
+          {
+            "intervals": [-1, -2, -2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 11904
+          },
+          {
+            "intervals": [-2, -1, -2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 13824
+          },
+          {
+            "intervals": [-1, -2, 2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 14016
+          },
+          {
+            "intervals": [2, 2, 1],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 14976
+          },
+          {
+            "intervals": [-1, -2, -2],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 24576
+          }
+        ]
+      },
+      "lower": {
+        "attacks": 123,
+        "distinct": 89,
+        "repeated": [
+          {
+            "intervals": [-2, -1, -2],
+            "gaps": [6, 6, 6],
+            "count": 6,
+            "firstTick": 2688
+          },
+          {
+            "intervals": [-2, -2, -1],
+            "gaps": [6, 6, 6],
+            "count": 4,
+            "firstTick": 2496
+          },
+          {
+            "intervals": [-1, -2, -2],
+            "gaps": [6, 6, 6],
+            "count": 4,
+            "firstTick": 3840
+          },
+          {
+            "intervals": [2, 2, 1],
+            "gaps": [6, 6, 6],
+            "count": 4,
+            "firstTick": 11712
+          },
+          {
+            "intervals": [2, -2, 2],
+            "gaps": [6, 6, 6],
+            "count": 3,
+            "firstTick": 192
+          },
+          {
+            "intervals": [-2, 2, -4],
+            "gaps": [6, 6, 6],
+            "count": 3,
+            "firstTick": 384
+          },
+          {
+            "intervals": [3, -2, -1],
+            "gaps": [6, 6, 6],
+            "count": 3,
+            "firstTick": 4608
+          },
+          {
+            "intervals": [1, 2, 2],
+            "gaps": [6, 6, 6],
+            "count": 3,
+            "firstTick": 12096
+          },
+          {
+            "intervals": [2, -4, 2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 576
+          },
+          {
+            "intervals": [-2, -1, 3],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 4224
+          },
+          {
+            "intervals": [-1, 3, -2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 4416
+          },
+          {
+            "intervals": [-2, -2, 5],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 5184
+          },
+          {
+            "intervals": [2, 1, -5],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 6912
+          },
+          {
+            "intervals": [2, 2, 2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 8256
+          },
+          {
+            "intervals": [-1, -2, 2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 10560
+          },
+          {
+            "intervals": [2, 1, 2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 11904
+          },
+          {
+            "intervals": [1, -3, 2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 19008
+          }
+        ]
+      }
+    },
+    {
+      "id": "notebook-anh119",
+      "sha256": "69cfdd1d65d2062aa3326601e1aa5101c62c3932841af4d6de81a513dd8209c9",
+      "ppq": 384,
+      "format": "midi",
+      "level": 2,
+      "upper": {
+        "attacks": 93,
+        "distinct": 76,
+        "repeated": [
+          {
+            "intervals": [0, 1, 2],
+            "gaps": [6, 3, 3],
+            "count": 3,
+            "firstTick": 1152
+          },
+          {
+            "intervals": [-9, -1, 1],
+            "gaps": [6, 6, 3],
+            "count": 2,
+            "firstTick": 3264
+          },
+          {
+            "intervals": [-1, 1, -3],
+            "gaps": [6, 3, 3],
+            "count": 2,
+            "firstTick": 3456
+          },
+          {
+            "intervals": [-2, -1, 1],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 5952
+          },
+          {
+            "intervals": [1, 2, -3],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 6144
+          },
+          {
+            "intervals": [1, -8, -1],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 11520
+          },
+          {
+            "intervals": [-8, -1, 0],
+            "gaps": [12, 12, 6],
+            "count": 2,
+            "firstTick": 11904
+          },
+          {
+            "intervals": [-1, 0, 1],
+            "gaps": [12, 6, 3],
+            "count": 2,
+            "firstTick": 12288
+          },
+          {
+            "intervals": [1, 2, -7],
+            "gaps": [3, 3, 6],
+            "count": 2,
+            "firstTick": 12864
+          },
+          {
+            "intervals": [2, -7, 4],
+            "gaps": [3, 6, 6],
+            "count": 2,
+            "firstTick": 12960
+          },
+          {
+            "intervals": [-7, 4, 3],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 13056
+          },
+          {
+            "intervals": [4, 3, 5],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 13248
+          },
+          {
+            "intervals": [0, 1, -1],
+            "gaps": [6, 3, 3],
+            "count": 2,
+            "firstTick": 16128
+          }
+        ]
+      },
+      "lower": {
+        "attacks": 55,
+        "distinct": 51,
+        "repeated": [
+          {
+            "intervals": [2, 3, -1],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 11520
+          }
+        ]
+      }
+    },
+    {
+      "id": "notebook-anh120",
+      "sha256": "0946fa8ab89a3340e53edacb213bbc3e21e45522057b062614ccdfc8e99ffc66",
+      "ppq": 384,
+      "format": "midi",
+      "level": 1,
+      "upper": {
+        "attacks": 84,
+        "distinct": 64,
+        "repeated": [
+          {
+            "intervals": [-1, 1, -5],
+            "gaps": [12, 12, 12],
+            "count": 4,
+            "firstTick": 5376
+          },
+          {
+            "intervals": [1, -5, 5],
+            "gaps": [12, 12, 12],
+            "count": 3,
+            "firstTick": 5760
+          },
+          {
+            "intervals": [-2, -1, 1],
+            "gaps": [24, 12, 12],
+            "count": 3,
+            "firstTick": 6912
+          },
+          {
+            "intervals": [7, 0, -2],
+            "gaps": [12, 24, 6],
+            "count": 2,
+            "firstTick": 1920
+          },
+          {
+            "intervals": [-5, 5, -2],
+            "gaps": [12, 12, 24],
+            "count": 2,
+            "firstTick": 6144
+          },
+          {
+            "intervals": [5, -2, -1],
+            "gaps": [12, 24, 12],
+            "count": 2,
+            "firstTick": 6528
+          },
+          {
+            "intervals": [1, 1, -2],
+            "gaps": [12, 12, 18],
+            "count": 2,
+            "firstTick": 23424
+          },
+          {
+            "intervals": [1, -2, 2],
+            "gaps": [12, 18, 3],
+            "count": 2,
+            "firstTick": 23808
+          },
+          {
+            "intervals": [-2, 2, 1],
+            "gaps": [18, 3, 3],
+            "count": 2,
+            "firstTick": 24192
+          },
+          {
+            "intervals": [2, 1, -5],
+            "gaps": [3, 3, 12],
+            "count": 2,
+            "firstTick": 24768
+          }
+        ]
+      },
+      "lower": {
+        "attacks": 81,
+        "distinct": 54,
+        "repeated": [
+          {
+            "intervals": [0, 0, -1],
+            "gaps": [12, 12, 12],
+            "count": 6,
+            "firstTick": 4992
+          },
+          {
+            "intervals": [0, -1, 0],
+            "gaps": [12, 12, 12],
+            "count": 5,
+            "firstTick": 5376
+          },
+          {
+            "intervals": [-1, 0, 0],
+            "gaps": [12, 12, 12],
+            "count": 5,
+            "firstTick": 5760
+          },
+          {
+            "intervals": [7, 0, -2],
+            "gaps": [12, 24, 6],
+            "count": 2,
+            "firstTick": 3072
+          },
+          {
+            "intervals": [-2, -1, -2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 4416
+          },
+          {
+            "intervals": [-2, 0, 0],
+            "gaps": [6, 12, 12],
+            "count": 2,
+            "firstTick": 4800
+          },
+          {
+            "intervals": [1, 1, -2],
+            "gaps": [12, 12, 9],
+            "count": 2,
+            "firstTick": 24576
+          },
+          {
+            "intervals": [1, -2, 2],
+            "gaps": [12, 9, 2],
+            "count": 2,
+            "firstTick": 24960
+          }
+        ]
+      }
+    },
+    {
+      "id": "notebook-anh121",
+      "sha256": "197d23ad4db1d3d6bb1963d3898e1cb0a4419d8078fbd34f9e9a1210357f1485",
+      "ppq": 384,
+      "format": "midi",
+      "level": 3,
+      "upper": {
+        "attacks": 80,
+        "distinct": 65,
+        "repeated": [
+          {
+            "intervals": [1, 1, 1],
+            "gaps": [12, 12, 12],
+            "count": 7,
+            "firstTick": 18432
+          },
+          {
+            "intervals": [0, 2, 1],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 0
+          },
+          {
+            "intervals": [-2, -1, 1],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 10368
+          },
+          {
+            "intervals": [-10, 4, 3],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 11136
+          }
+        ]
+      },
+      "lower": {
+        "attacks": 69,
+        "distinct": 58,
+        "repeated": [
+          {
+            "intervals": [-2, -1, -1],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 3456
+          },
+          {
+            "intervals": [-2, -2, -1],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 8448
+          },
+          {
+            "intervals": [-2, -1, -2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 8640
+          },
+          {
+            "intervals": [-4, 4, 1],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 11520
+          },
+          {
+            "intervals": [4, 1, 2],
+            "gaps": [12, 12, 18],
+            "count": 2,
+            "firstTick": 11904
+          },
+          {
+            "intervals": [1, 2, -2],
+            "gaps": [12, 18, 6],
+            "count": 2,
+            "firstTick": 12288
+          },
+          {
+            "intervals": [1, -2, -1],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 21504
+          }
+        ]
+      }
+    },
+    {
+      "id": "notebook-anh127",
+      "sha256": "2654b0732ab680381bd936a21542db0c7ed57b1ea9de18ea6a275934846c6418",
+      "ppq": 384,
+      "format": "midi",
+      "level": 3,
+      "upper": {
+        "attacks": 190,
+        "distinct": 137,
+        "repeated": [
+          {
+            "intervals": [0, 0, 0],
+            "gaps": [4, 6, 6],
+            "count": 6,
+            "firstTick": 6784
+          },
+          {
+            "intervals": [0, 0, 0],
+            "gaps": [6, 6, 6],
+            "count": 4,
+            "firstTick": 9984
+          },
+          {
+            "intervals": [0, 9, -9],
+            "gaps": [6, 6, 6],
+            "count": 4,
+            "firstTick": 11904
+          },
+          {
+            "intervals": [-1, -2, -2],
+            "gaps": [4, 4, 4],
+            "count": 4,
+            "firstTick": 12800
+          },
+          {
+            "intervals": [1, 2, 0],
+            "gaps": [4, 4, 4],
+            "count": 3,
+            "firstTick": 9600
+          },
+          {
+            "intervals": [2, 0, 0],
+            "gaps": [4, 4, 6],
+            "count": 3,
+            "firstTick": 9728
+          },
+          {
+            "intervals": [-2, 2, 1],
+            "gaps": [6, 4, 4],
+            "count": 3,
+            "firstTick": 10944
+          },
+          {
+            "intervals": [2, 1, 0],
+            "gaps": [4, 4, 4],
+            "count": 3,
+            "firstTick": 11136
+          },
+          {
+            "intervals": [1, 0, 0],
+            "gaps": [4, 4, 6],
+            "count": 3,
+            "firstTick": 11264
+          },
+          {
+            "intervals": [9, -9, -1],
+            "gaps": [6, 6, 6],
+            "count": 3,
+            "firstTick": 12096
+          },
+          {
+            "intervals": [1, -5, 9],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 960
+          },
+          {
+            "intervals": [-2, -1, 1],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 2112
+          },
+          {
+            "intervals": [-2, -2, 0],
+            "gaps": [4, 4, 4],
+            "count": 2,
+            "firstTick": 4992
+          },
+          {
+            "intervals": [-2, -1, 0],
+            "gaps": [4, 4, 4],
+            "count": 2,
+            "firstTick": 6528
+          },
+          {
+            "intervals": [0, 0, 3],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 6912
+          },
+          {
+            "intervals": [-1, -2, 2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 9024
+          },
+          {
+            "intervals": [0, 0, 5],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 10176
+          },
+          {
+            "intervals": [0, 5, -8],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 10368
+          },
+          {
+            "intervals": [5, -8, -2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 10560
+          },
+          {
+            "intervals": [-8, -2, 2],
+            "gaps": [6, 6, 4],
+            "count": 2,
+            "firstTick": 10752
+          },
+          {
+            "intervals": [0, 0, 9],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 11712
+          },
+          {
+            "intervals": [8, -1, -2],
+            "gaps": [4, 4, 4],
+            "count": 2,
+            "firstTick": 12672
+          },
+          {
+            "intervals": [-2, -2, -2],
+            "gaps": [4, 4, 4],
+            "count": 2,
+            "firstTick": 12928
+          },
+          {
+            "intervals": [-2, -2, -1],
+            "gaps": [4, 4, 4],
+            "count": 2,
+            "firstTick": 13056
+          },
+          {
+            "intervals": [-2, -1, -2],
+            "gaps": [4, 4, 4],
+            "count": 2,
+            "firstTick": 13184
+          },
+          {
+            "intervals": [-2, -2, 2],
+            "gaps": [4, 4, 4],
+            "count": 2,
+            "firstTick": 13440
+          },
+          {
+            "intervals": [-2, 2, -2],
+            "gaps": [4, 4, 12],
+            "count": 2,
+            "firstTick": 13568
+          },
+          {
+            "intervals": [0, 0, 9],
+            "gaps": [4, 6, 6],
+            "count": 2,
+            "firstTick": 37888
+          }
+        ]
+      },
+      "lower": {
+        "attacks": 121,
+        "distinct": 86,
+        "repeated": [
+          {
+            "intervals": [0, 0, 0],
+            "gaps": [12, 12, 12],
+            "count": 21,
+            "firstTick": 8448
+          },
+          {
+            "intervals": [0, 0, 5],
+            "gaps": [12, 12, 12],
+            "count": 3,
+            "firstTick": 11520
+          },
+          {
+            "intervals": [12, -1, 1],
+            "gaps": [12, 6, 6],
+            "count": 3,
+            "firstTick": 17664
+          },
+          {
+            "intervals": [-2, 2, -4],
+            "gaps": [6, 6, 12],
+            "count": 2,
+            "firstTick": 5376
+          },
+          {
+            "intervals": [2, -12, 5],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 13056
+          },
+          {
+            "intervals": [-12, 5, -5],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 13440
+          },
+          {
+            "intervals": [5, -5, -7],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 13824
+          },
+          {
+            "intervals": [-4, -7, 12],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 16896
+          },
+          {
+            "intervals": [-7, 12, -1],
+            "gaps": [12, 12, 6],
+            "count": 2,
+            "firstTick": 17280
+          },
+          {
+            "intervals": [-2, -1, -2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 18624
+          },
+          {
+            "intervals": [2, 2, -4],
+            "gaps": [6, 6, 12],
+            "count": 2,
+            "firstTick": 28800
+          }
+        ]
+      }
+    },
+    {
+      "id": "notebook-anh128",
+      "sha256": "0304fd1e65e1e27d613a0b6286a8dcabf99043389c0967addd6703b35d826da9",
+      "ppq": 384,
+      "format": "midi",
+      "level": 2,
+      "upper": {
+        "attacks": 114,
+        "distinct": 99,
+        "repeated": [
+          {
+            "intervals": [0, -1, 1],
+            "gaps": [6, 3, 3],
+            "count": 3,
+            "firstTick": 0
+          },
+          {
+            "intervals": [0, -2, 2],
+            "gaps": [6, 3, 3],
+            "count": 3,
+            "firstTick": 2304
+          },
+          {
+            "intervals": [-2, 2, 0],
+            "gaps": [3, 3, 12],
+            "count": 2,
+            "firstTick": 2496
+          },
+          {
+            "intervals": [2, 0, 1],
+            "gaps": [3, 12, 2],
+            "count": 2,
+            "firstTick": 2592
+          },
+          {
+            "intervals": [0, 1, 2],
+            "gaps": [12, 2, 2],
+            "count": 2,
+            "firstTick": 2688
+          },
+          {
+            "intervals": [5, 4, -4],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 13824
+          },
+          {
+            "intervals": [4, -4, -5],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 13920
+          },
+          {
+            "intervals": [-4, -5, 5],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 14016
+          },
+          {
+            "intervals": [-5, 5, 4],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 14112
+          },
+          {
+            "intervals": [-1, 1, -3],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 16128
+          }
+        ]
+      },
+      "lower": {
+        "attacks": 51,
+        "distinct": 43,
+        "repeated": [
+          {
+            "intervals": [1, -5, -7],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 3072
+          },
+          {
+            "intervals": [0, 0, 0],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 13440
+          }
+        ]
+      }
+    },
+    {
+      "id": "czerny-op821-1",
+      "sha256": "4592e80dbc7e4bb76c9f8009e488774ccd751f08bf9f09cb3da83665471d345d",
+      "ppq": 384,
+      "format": "midi",
+      "level": 3,
+      "upper": {
+        "attacks": 121,
+        "distinct": 52,
+        "repeated": [
+          {
+            "intervals": [-1, 3, -2],
+            "gaps": [3, 3, 3],
+            "count": 7,
+            "firstTick": 6240
+          },
+          {
+            "intervals": [2, -4, 2],
+            "gaps": [3, 3, 3],
+            "count": 6,
+            "firstTick": 1152
+          },
+          {
+            "intervals": [2, -3, 1],
+            "gaps": [3, 3, 3],
+            "count": 5,
+            "firstTick": 192
+          },
+          {
+            "intervals": [-3, 1, -3],
+            "gaps": [3, 3, 3],
+            "count": 5,
+            "firstTick": 288
+          },
+          {
+            "intervals": [1, -3, 2],
+            "gaps": [3, 3, 3],
+            "count": 5,
+            "firstTick": 384
+          },
+          {
+            "intervals": [-3, 2, -4],
+            "gaps": [3, 3, 3],
+            "count": 5,
+            "firstTick": 480
+          },
+          {
+            "intervals": [3, -2, 2],
+            "gaps": [3, 3, 3],
+            "count": 4,
+            "firstTick": 0
+          },
+          {
+            "intervals": [-4, 2, -3],
+            "gaps": [3, 3, 3],
+            "count": 4,
+            "firstTick": 1824
+          },
+          {
+            "intervals": [-2, -2, -1],
+            "gaps": [3, 3, 3],
+            "count": 4,
+            "firstTick": 9216
+          },
+          {
+            "intervals": [-2, -1, -2],
+            "gaps": [3, 3, 3],
+            "count": 4,
+            "firstTick": 9312
+          },
+          {
+            "intervals": [-2, 2, -3],
+            "gaps": [3, 3, 3],
+            "count": 3,
+            "firstTick": 96
+          },
+          {
+            "intervals": [2, -4, 4],
+            "gaps": [3, 3, 3],
+            "count": 3,
+            "firstTick": 1344
+          },
+          {
+            "intervals": [-4, 4, -2],
+            "gaps": [3, 3, 3],
+            "count": 3,
+            "firstTick": 1440
+          },
+          {
+            "intervals": [4, -2, 2],
+            "gaps": [3, 3, 3],
+            "count": 3,
+            "firstTick": 1536
+          },
+          {
+            "intervals": [-2, 2, -4],
+            "gaps": [3, 3, 3],
+            "count": 3,
+            "firstTick": 1632
+          },
+          {
+            "intervals": [5, -1, 3],
+            "gaps": [3, 3, 3],
+            "count": 3,
+            "firstTick": 6144
+          },
+          {
+            "intervals": [-1, -2, -2],
+            "gaps": [3, 3, 3],
+            "count": 3,
+            "firstTick": 9408
+          },
+          {
+            "intervals": [-1, 1, -3],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 864
+          },
+          {
+            "intervals": [-4, 2, -4],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 1248
+          },
+          {
+            "intervals": [2, -3, 3],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 2880
+          },
+          {
+            "intervals": [-3, 3, -2],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 2976
+          },
+          {
+            "intervals": [3, -2, 3],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 6336
+          },
+          {
+            "intervals": [-2, 3, -1],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 6432
+          },
+          {
+            "intervals": [3, -1, 3],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 6528
+          },
+          {
+            "intervals": [3, -2, 4],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 6720
+          },
+          {
+            "intervals": [-2, 4, -1],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 6816
+          },
+          {
+            "intervals": [4, -1, 3],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 6912
+          },
+          {
+            "intervals": [3, -2, 5],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 7104
+          },
+          {
+            "intervals": [-2, 5, -1],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 7200
+          },
+          {
+            "intervals": [-2, 2, 1],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 8736
+          }
+        ]
+      },
+      "lower": {
+        "attacks": 13,
+        "distinct": 6,
+        "repeated": []
+      }
+    },
+    {
+      "id": "czerny-op821-3",
+      "sha256": "2ef71cfa4c27166c3fe77126d4e7e22e1c0f1b34928d1f69493c064aba1dbc35",
+      "ppq": 384,
+      "format": "midi",
+      "level": 3,
+      "upper": {
+        "attacks": 89,
+        "distinct": 67,
+        "repeated": [
+          {
+            "intervals": [-1, 0, 1],
+            "gaps": [3, 6, 3],
+            "count": 4,
+            "firstTick": 192
+          },
+          {
+            "intervals": [1, -1, 0],
+            "gaps": [3, 3, 6],
+            "count": 3,
+            "firstTick": 96
+          },
+          {
+            "intervals": [0, 1, -1],
+            "gaps": [6, 3, 3],
+            "count": 3,
+            "firstTick": 288
+          },
+          {
+            "intervals": [-2, 0, 2],
+            "gaps": [3, 6, 3],
+            "count": 3,
+            "firstTick": 3264
+          },
+          {
+            "intervals": [-2, 2, -2],
+            "gaps": [6, 3, 3],
+            "count": 2,
+            "firstTick": 1440
+          },
+          {
+            "intervals": [2, -2, 0],
+            "gaps": [3, 3, 6],
+            "count": 2,
+            "firstTick": 3168
+          },
+          {
+            "intervals": [0, 2, -2],
+            "gaps": [6, 3, 3],
+            "count": 2,
+            "firstTick": 3360
+          },
+          {
+            "intervals": [1, 2, 0],
+            "gaps": [3, 3, 6],
+            "count": 2,
+            "firstTick": 6240
+          },
+          {
+            "intervals": [2, 0, -2],
+            "gaps": [3, 6, 3],
+            "count": 2,
+            "firstTick": 6336
+          },
+          {
+            "intervals": [0, -2, -1],
+            "gaps": [6, 3, 3],
+            "count": 2,
+            "firstTick": 6432
+          },
+          {
+            "intervals": [2, 1, 0],
+            "gaps": [3, 3, 6],
+            "count": 2,
+            "firstTick": 7776
+          },
+          {
+            "intervals": [1, 0, -1],
+            "gaps": [3, 6, 3],
+            "count": 2,
+            "firstTick": 7872
+          },
+          {
+            "intervals": [0, -1, -2],
+            "gaps": [6, 3, 3],
+            "count": 2,
+            "firstTick": 7968
+          },
+          {
+            "intervals": [2, -2, -3],
+            "gaps": [3, 3, 6],
+            "count": 2,
+            "firstTick": 9312
+          }
+        ]
+      },
+      "lower": {
+        "attacks": 26,
+        "distinct": 18,
+        "repeated": [
+          {
+            "intervals": [0, 0, 0],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 0
+          },
+          {
+            "intervals": [12, -12, 12],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 6144
+          }
+        ]
+      }
+    },
+    {
+      "id": "czerny-op821-4",
+      "sha256": "23676e4d016c013c34d1e1fb1ccd10b13b9b38524945d688e08f770a6cd835ad",
+      "ppq": 384,
+      "format": "midi",
+      "level": 3,
+      "upper": {
+        "attacks": 43,
+        "distinct": 31,
+        "repeated": [
+          {
+            "intervals": [1, 2, 2],
+            "gaps": [6, 6, 5],
+            "count": 2,
+            "firstTick": 0
+          },
+          {
+            "intervals": [2, 2, -2],
+            "gaps": [6, 5, 1],
+            "count": 2,
+            "firstTick": 192
+          },
+          {
+            "intervals": [2, -2, -2],
+            "gaps": [5, 1, 6],
+            "count": 2,
+            "firstTick": 384
+          },
+          {
+            "intervals": [-2, -2, -1],
+            "gaps": [1, 6, 6],
+            "count": 2,
+            "firstTick": 532
+          },
+          {
+            "intervals": [-1, -2, 2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 768
+          },
+          {
+            "intervals": [2, 1, 2],
+            "gaps": [6, 6, 5],
+            "count": 2,
+            "firstTick": 1152
+          },
+          {
+            "intervals": [1, 2, -2],
+            "gaps": [6, 5, 1],
+            "count": 2,
+            "firstTick": 1344
+          },
+          {
+            "intervals": [2, -2, -1],
+            "gaps": [5, 1, 6],
+            "count": 2,
+            "firstTick": 1536
+          },
+          {
+            "intervals": [-2, -1, -2],
+            "gaps": [1, 6, 6],
+            "count": 2,
+            "firstTick": 1684
+          }
+        ]
+      },
+      "lower": {
+        "attacks": 91,
+        "distinct": 45,
+        "repeated": [
+          {
+            "intervals": [-3, 3, -3],
+            "gaps": [3, 3, 3],
+            "count": 6,
+            "firstTick": 288
+          },
+          {
+            "intervals": [3, -3, 3],
+            "gaps": [3, 3, 3],
+            "count": 6,
+            "firstTick": 384
+          },
+          {
+            "intervals": [7, -5, 5],
+            "gaps": [3, 3, 3],
+            "count": 5,
+            "firstTick": 0
+          },
+          {
+            "intervals": [-3, 3, -5],
+            "gaps": [3, 3, 3],
+            "count": 5,
+            "firstTick": 480
+          },
+          {
+            "intervals": [-5, 5, -7],
+            "gaps": [3, 3, 3],
+            "count": 5,
+            "firstTick": 672
+          },
+          {
+            "intervals": [5, -7, 7],
+            "gaps": [3, 3, 3],
+            "count": 5,
+            "firstTick": 768
+          },
+          {
+            "intervals": [-5, 5, -3],
+            "gaps": [3, 3, 3],
+            "count": 4,
+            "firstTick": 96
+          },
+          {
+            "intervals": [5, -3, 3],
+            "gaps": [3, 3, 3],
+            "count": 4,
+            "firstTick": 192
+          },
+          {
+            "intervals": [3, -5, 5],
+            "gaps": [3, 3, 3],
+            "count": 4,
+            "firstTick": 576
+          },
+          {
+            "intervals": [-7, 7, -5],
+            "gaps": [3, 3, 3],
+            "count": 3,
+            "firstTick": 1248
+          },
+          {
+            "intervals": [-7, 7, -8],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 864
+          },
+          {
+            "intervals": [7, -8, 8],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 960
+          },
+          {
+            "intervals": [-8, 8, -7],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 1056
+          },
+          {
+            "intervals": [8, -7, 7],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 1152
+          },
+          {
+            "intervals": [-1, 1, -1],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 3552
+          },
+          {
+            "intervals": [1, -1, 1],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 3648
+          }
+        ]
+      }
+    },
+    {
+      "id": "czerny-op821-5",
+      "sha256": "2c3a935fa76c4d860df16af79695ba470d42de2c601400953cec5bd1071574cc",
+      "ppq": 384,
+      "format": "midi",
+      "level": 3,
+      "upper": {
+        "attacks": 97,
+        "distinct": 34,
+        "repeated": [
+          {
+            "intervals": [2, -2, 2],
+            "gaps": [2, 2, 2],
+            "count": 27,
+            "firstTick": 0
+          },
+          {
+            "intervals": [-2, 2, -2],
+            "gaps": [2, 2, 2],
+            "count": 27,
+            "firstTick": 64
+          },
+          {
+            "intervals": [-2, 2, -2],
+            "gaps": [5, 1, 1],
+            "count": 3,
+            "firstTick": 5952
+          },
+          {
+            "intervals": [2, -2, -1],
+            "gaps": [2, 2, 2],
+            "count": 2,
+            "firstTick": 912
+          },
+          {
+            "intervals": [-2, -1, 1],
+            "gaps": [2, 2, 2],
+            "count": 2,
+            "firstTick": 960
+          },
+          {
+            "intervals": [0, 7, 2],
+            "gaps": [12, 12, 2],
+            "count": 2,
+            "firstTick": 1536
+          },
+          {
+            "intervals": [7, 2, -2],
+            "gaps": [12, 2, 2],
+            "count": 2,
+            "firstTick": 1920
+          },
+          {
+            "intervals": [-2, -2, 2],
+            "gaps": [6, 5, 1],
+            "count": 2,
+            "firstTick": 5760
+          },
+          {
+            "intervals": [2, -2, -2],
+            "gaps": [1, 1, 6],
+            "count": 2,
+            "firstTick": 6100
+          }
+        ]
+      },
+      "lower": {
+        "attacks": 47,
+        "distinct": 34,
+        "repeated": [
+          {
+            "intervals": [7, -3, 3],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 0
+          },
+          {
+            "intervals": [-3, 3, -3],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 192
+          },
+          {
+            "intervals": [3, -3, 3],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 384
+          },
+          {
+            "intervals": [-8, 8, -2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 960
+          },
+          {
+            "intervals": [8, -2, 2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 1152
+          },
+          {
+            "intervals": [-2, 2, -2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 1344
+          },
+          {
+            "intervals": [2, -2, 2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 1536
+          },
+          {
+            "intervals": [-5, 5, -5],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 4800
+          },
+          {
+            "intervals": [5, -5, 5],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 4992
+          },
+          {
+            "intervals": [-5, 5, -7],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 5184
+          }
+        ]
+      }
+    },
+    {
+      "id": "czerny-op821-6",
+      "sha256": "febeae7dff845c37091870b3a6738554346e02d90b0fb60a7c1897236aa560d1",
+      "ppq": 384,
+      "format": "midi",
+      "level": 3,
+      "upper": {
+        "attacks": 68,
+        "distinct": 40,
+        "repeated": [
+          {
+            "intervals": [-2, 2, -2],
+            "gaps": [6, 6, 6],
+            "count": 5,
+            "firstTick": 960
+          },
+          {
+            "intervals": [2, -2, 2],
+            "gaps": [6, 6, 6],
+            "count": 5,
+            "firstTick": 1152
+          },
+          {
+            "intervals": [3, -3, 3],
+            "gaps": [6, 6, 6],
+            "count": 4,
+            "firstTick": 0
+          },
+          {
+            "intervals": [-1, -2, -2],
+            "gaps": [2, 2, 2],
+            "count": 4,
+            "firstTick": 6720
+          },
+          {
+            "intervals": [-3, 3, -3],
+            "gaps": [6, 6, 6],
+            "count": 3,
+            "firstTick": 192
+          },
+          {
+            "intervals": [-2, -1, 1],
+            "gaps": [2, 2, 2],
+            "count": 3,
+            "firstTick": 5824
+          },
+          {
+            "intervals": [-2, -1, -2],
+            "gaps": [2, 2, 2],
+            "count": 3,
+            "firstTick": 6656
+          },
+          {
+            "intervals": [-2, -2, -1],
+            "gaps": [2, 2, 2],
+            "count": 3,
+            "firstTick": 7168
+          },
+          {
+            "intervals": [5, -5, 5],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 4608
+          },
+          {
+            "intervals": [2, -2, -1],
+            "gaps": [2, 2, 2],
+            "count": 2,
+            "firstTick": 5760
+          },
+          {
+            "intervals": [-1, 1, 2],
+            "gaps": [2, 2, 2],
+            "count": 2,
+            "firstTick": 5888
+          }
+        ]
+      },
+      "lower": {
+        "attacks": 91,
+        "distinct": 34,
+        "repeated": [
+          {
+            "intervals": [2, -2, 2],
+            "gaps": [2, 2, 2],
+            "count": 27,
+            "firstTick": 0
+          },
+          {
+            "intervals": [-2, 2, -2],
+            "gaps": [2, 2, 2],
+            "count": 27,
+            "firstTick": 64
+          },
+          {
+            "intervals": [2, -2, -1],
+            "gaps": [2, 2, 2],
+            "count": 2,
+            "firstTick": 912
+          },
+          {
+            "intervals": [-2, -1, 1],
+            "gaps": [2, 2, 2],
+            "count": 2,
+            "firstTick": 960
+          }
+        ]
+      }
+    },
+    {
+      "id": "czerny-op821-8",
+      "sha256": "33fe0d0c29fd4f1f76e813e1777e198ee32f0a3179d335a15e8cc00bf5073a85",
+      "ppq": 384,
+      "format": "midi",
+      "level": 3,
+      "upper": {
+        "attacks": 43,
+        "distinct": 21,
+        "repeated": [
+          {
+            "intervals": [2, 2, 1],
+            "gaps": [3, 3, 3],
+            "count": 3,
+            "firstTick": 1728
+          },
+          {
+            "intervals": [2, 1, 2],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 1824
+          },
+          {
+            "intervals": [1, 2, 2],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 1920
+          },
+          {
+            "intervals": [2, 1, -1],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 2496
+          },
+          {
+            "intervals": [1, -1, -2],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 2592
+          },
+          {
+            "intervals": [-1, -2, -2],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 4992
+          },
+          {
+            "intervals": [-2, -2, -1],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 5088
+          },
+          {
+            "intervals": [-2, -1, -2],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 5184
+          }
+        ]
+      },
+      "lower": {
+        "attacks": 85,
+        "distinct": 24,
+        "repeated": [
+          {
+            "intervals": [1, 1, 1],
+            "gaps": [3, 3, 3],
+            "count": 31,
+            "firstTick": 0
+          },
+          {
+            "intervals": [-1, -1, -1],
+            "gaps": [3, 3, 3],
+            "count": 11,
+            "firstTick": 3072
+          },
+          {
+            "intervals": [1, -1, 1],
+            "gaps": [3, 3, 3],
+            "count": 6,
+            "firstTick": 1056
+          },
+          {
+            "intervals": [-1, 1, -1],
+            "gaps": [3, 3, 3],
+            "count": 4,
+            "firstTick": 1152
+          },
+          {
+            "intervals": [1, 1, -1],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 960
+          },
+          {
+            "intervals": [2, 2, 1],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 9216
+          },
+          {
+            "intervals": [-1, 1, -5],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 10176
+          },
+          {
+            "intervals": [1, -5, -3],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 10272
+          }
+        ]
+      }
+    },
+    {
+      "id": "czerny-op821-12",
+      "sha256": "6d0295f540e2c605971c0dd7394c2b30bad0c661c56141c490b37dc957424276",
+      "ppq": 384,
+      "format": "midi",
+      "level": 3,
+      "upper": {
+        "attacks": 115,
+        "distinct": 46,
+        "repeated": [
+          {
+            "intervals": [-1, 3, -2],
+            "gaps": [3, 3, 3],
+            "count": 8,
+            "firstTick": 288
+          },
+          {
+            "intervals": [-2, 3, -1],
+            "gaps": [3, 3, 3],
+            "count": 7,
+            "firstTick": 96
+          },
+          {
+            "intervals": [-2, -1, -2],
+            "gaps": [3, 3, 3],
+            "count": 7,
+            "firstTick": 6528
+          },
+          {
+            "intervals": [4, -2, 3],
+            "gaps": [3, 3, 3],
+            "count": 6,
+            "firstTick": 0
+          },
+          {
+            "intervals": [-1, -2, -2],
+            "gaps": [3, 3, 3],
+            "count": 6,
+            "firstTick": 6624
+          },
+          {
+            "intervals": [-2, -2, -1],
+            "gaps": [3, 3, 3],
+            "count": 6,
+            "firstTick": 6720
+          },
+          {
+            "intervals": [-2, 4, -2],
+            "gaps": [3, 3, 3],
+            "count": 5,
+            "firstTick": 672
+          },
+          {
+            "intervals": [2, 2, 1],
+            "gaps": [3, 3, 3],
+            "count": 5,
+            "firstTick": 2304
+          },
+          {
+            "intervals": [3, -1, 3],
+            "gaps": [3, 3, 3],
+            "count": 4,
+            "firstTick": 192
+          },
+          {
+            "intervals": [2, 1, 2],
+            "gaps": [3, 3, 3],
+            "count": 4,
+            "firstTick": 2400
+          },
+          {
+            "intervals": [1, 2, 2],
+            "gaps": [3, 3, 3],
+            "count": 4,
+            "firstTick": 2496
+          },
+          {
+            "intervals": [3, -2, 4],
+            "gaps": [3, 3, 3],
+            "count": 4,
+            "firstTick": 3072
+          },
+          {
+            "intervals": [3, -2, -3],
+            "gaps": [3, 3, 3],
+            "count": 3,
+            "firstTick": 384
+          },
+          {
+            "intervals": [-2, -3, -2],
+            "gaps": [3, 3, 3],
+            "count": 3,
+            "firstTick": 480
+          },
+          {
+            "intervals": [3, -1, -4],
+            "gaps": [3, 3, 3],
+            "count": 3,
+            "firstTick": 3456
+          },
+          {
+            "intervals": [-1, -4, -1],
+            "gaps": [3, 3, 3],
+            "count": 3,
+            "firstTick": 3552
+          },
+          {
+            "intervals": [-3, -2, 4],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 576
+          },
+          {
+            "intervals": [2, 2, 2],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 2592
+          },
+          {
+            "intervals": [-4, -1, 3],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 3648
+          },
+          {
+            "intervals": [-2, -2, -2],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 7008
+          }
+        ]
+      },
+      "lower": {
+        "attacks": 28,
+        "distinct": 21,
+        "repeated": [
+          {
+            "intervals": [5, -5, 5],
+            "gaps": [6, 18, 6],
+            "count": 2,
+            "firstTick": 576
+          },
+          {
+            "intervals": [5, -5, 5],
+            "gaps": [18, 6, 18],
+            "count": 2,
+            "firstTick": 3072
+          },
+          {
+            "intervals": [-5, 5, -5],
+            "gaps": [6, 18, 6],
+            "count": 2,
+            "firstTick": 3648
+          },
+          {
+            "intervals": [5, -5, -2],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 6528
+          }
+        ]
+      }
+    },
+    {
+      "id": "czerny-op821-17",
+      "sha256": "d6be8a38eacbecc54aeb37c58d45e553e5d549f979b9d371ba47edbbad4e8aac",
+      "ppq": 384,
+      "format": "midi",
+      "level": 3,
+      "upper": {
+        "attacks": 89,
+        "distinct": 67,
+        "repeated": [
+          {
+            "intervals": [0, 0, 0],
+            "gaps": [3, 3, 3],
+            "count": 10,
+            "firstTick": 0
+          },
+          {
+            "intervals": [0, 0, 9],
+            "gaps": [3, 3, 3],
+            "count": 3,
+            "firstTick": 96
+          },
+          {
+            "intervals": [4, 0, 0],
+            "gaps": [3, 3, 3],
+            "count": 3,
+            "firstTick": 6816
+          },
+          {
+            "intervals": [3, 0, 0],
+            "gaps": [3, 3, 3],
+            "count": 3,
+            "firstTick": 7200
+          },
+          {
+            "intervals": [-10, 0, 0],
+            "gaps": [12, 3, 3],
+            "count": 2,
+            "firstTick": 1152
+          },
+          {
+            "intervals": [-1, 1, 2],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 7776
+          },
+          {
+            "intervals": [1, 2, -2],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 7872
+          },
+          {
+            "intervals": [-2, -1, 1],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 8256
+          }
+        ]
+      },
+      "lower": {
+        "attacks": 31,
+        "distinct": 26,
+        "repeated": [
+          {
+            "intervals": [-5, 3, -2],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 384
+          },
+          {
+            "intervals": [3, -2, 4],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 768
+          }
+        ]
+      }
+    },
+    {
+      "id": "canon-in-d",
+      "sha256": "de018427df8cbe3bc8000bb08db058bf7ab6464fee4976ad691b0fd088433183",
+      "ppq": 12,
+      "format": "mxl",
+      "level": 2,
+      "upper": {
+        "attacks": 265,
+        "distinct": 190,
+        "repeated": [
+          {
+            "intervals": [2, 2, 1],
+            "gaps": [3, 3, 3],
+            "count": 7,
+            "firstTick": 1755
+          },
+          {
+            "intervals": [-1, -2, -2],
+            "gaps": [6, 6, 6],
+            "count": 6,
+            "firstTick": 1074
+          },
+          {
+            "intervals": [1, 2, 2],
+            "gaps": [3, 3, 3],
+            "count": 6,
+            "firstTick": 1761
+          },
+          {
+            "intervals": [-2, -2, -1],
+            "gaps": [6, 6, 6],
+            "count": 5,
+            "firstTick": 1080
+          },
+          {
+            "intervals": [2, 1, 2],
+            "gaps": [3, 3, 3],
+            "count": 5,
+            "firstTick": 1758
+          },
+          {
+            "intervals": [-2, -1, -2],
+            "gaps": [6, 6, 6],
+            "count": 4,
+            "firstTick": 1086
+          },
+          {
+            "intervals": [-2, 2, 2],
+            "gaps": [24, 24, 24],
+            "count": 3,
+            "firstTick": 288
+          },
+          {
+            "intervals": [2, -2, -2],
+            "gaps": [3, 3, 3],
+            "count": 3,
+            "firstTick": 1800
+          },
+          {
+            "intervals": [-2, -1, 1],
+            "gaps": [3, 3, 3],
+            "count": 3,
+            "firstTick": 1959
+          },
+          {
+            "intervals": [-2, -2, -1],
+            "gaps": [24, 24, 24],
+            "count": 2,
+            "firstTick": 192
+          },
+          {
+            "intervals": [-2, -1, -2],
+            "gaps": [24, 24, 24],
+            "count": 2,
+            "firstTick": 216
+          },
+          {
+            "intervals": [-1, -2, -2],
+            "gaps": [24, 24, 24],
+            "count": 2,
+            "firstTick": 240
+          },
+          {
+            "intervals": [-2, -2, 2],
+            "gaps": [24, 24, 24],
+            "count": 2,
+            "firstTick": 264
+          },
+          {
+            "intervals": [-2, -1, -4],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 600
+          },
+          {
+            "intervals": [4, -2, -2],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 636
+          },
+          {
+            "intervals": [-1, -2, 3],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 1056
+          },
+          {
+            "intervals": [-2, 3, -1],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 1062
+          },
+          {
+            "intervals": [3, -1, -2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 1068
+          },
+          {
+            "intervals": [-2, -2, -2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 1098
+          },
+          {
+            "intervals": [-2, -2, 2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 1140
+          },
+          {
+            "intervals": [-2, 2, -2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 1212
+          },
+          {
+            "intervals": [1, -1, -2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 1266
+          },
+          {
+            "intervals": [2, -2, -2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 1320
+          },
+          {
+            "intervals": [-3, 1, 2],
+            "gaps": [6, 3, 3],
+            "count": 2,
+            "firstTick": 1728
+          },
+          {
+            "intervals": [2, 1, -1],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 1767
+          },
+          {
+            "intervals": [-4, 2, 2],
+            "gaps": [6, 3, 3],
+            "count": 2,
+            "firstTick": 1776
+          },
+          {
+            "intervals": [2, 2, -2],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 1797
+          },
+          {
+            "intervals": [-2, -2, 2],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 1803
+          },
+          {
+            "intervals": [-2, 2, -3],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 1806
+          },
+          {
+            "intervals": [2, -3, 1],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 1809
+          },
+          {
+            "intervals": [-3, 1, 2],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 1812
+          },
+          {
+            "intervals": [1, 2, -2],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 1815
+          },
+          {
+            "intervals": [-1, -2, 2],
+            "gaps": [6, 3, 3],
+            "count": 2,
+            "firstTick": 1836
+          },
+          {
+            "intervals": [-2, 2, -2],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 1842
+          },
+          {
+            "intervals": [-2, -2, 2],
+            "gaps": [6, 3, 3],
+            "count": 2,
+            "firstTick": 1932
+          },
+          {
+            "intervals": [-1, 1, -3],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 2007
+          },
+          {
+            "intervals": [1, -3, 3],
+            "gaps": [3, 3, 6],
+            "count": 2,
+            "firstTick": 2010
+          },
+          {
+            "intervals": [-3, 3, -1],
+            "gaps": [3, 6, 3],
+            "count": 2,
+            "firstTick": 2013
+          },
+          {
+            "intervals": [2, -2, -1],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 2037
+          }
+        ]
+      },
+      "lower": {
+        "attacks": 169,
+        "distinct": 29,
+        "repeated": [
+          {
+            "intervals": [4, 3, 5],
+            "gaps": [6, 6, 6],
+            "count": 18,
+            "firstTick": 0
+          },
+          {
+            "intervals": [-5, 2, -5],
+            "gaps": [24, 24, 24],
+            "count": 9,
+            "firstTick": 576
+          },
+          {
+            "intervals": [2, -5, 1],
+            "gaps": [24, 24, 24],
+            "count": 9,
+            "firstTick": 600
+          },
+          {
+            "intervals": [-5, 1, -5],
+            "gaps": [24, 24, 24],
+            "count": 9,
+            "firstTick": 624
+          },
+          {
+            "intervals": [1, -5, 5],
+            "gaps": [24, 24, 24],
+            "count": 9,
+            "firstTick": 648
+          },
+          {
+            "intervals": [-5, 5, 2],
+            "gaps": [24, 24, 24],
+            "count": 9,
+            "firstTick": 672
+          },
+          {
+            "intervals": [5, 2, 5],
+            "gaps": [24, 24, 24],
+            "count": 9,
+            "firstTick": 696
+          },
+          {
+            "intervals": [2, 5, -5],
+            "gaps": [24, 24, 24],
+            "count": 8,
+            "firstTick": 720
+          },
+          {
+            "intervals": [5, -5, 2],
+            "gaps": [24, 24, 24],
+            "count": 8,
+            "firstTick": 744
+          },
+          {
+            "intervals": [3, 5, -17],
+            "gaps": [6, 6, 6],
+            "count": 6,
+            "firstTick": 6
+          },
+          {
+            "intervals": [5, -17, 4],
+            "gaps": [6, 6, 6],
+            "count": 6,
+            "firstTick": 12
+          },
+          {
+            "intervals": [-17, 4, 3],
+            "gaps": [6, 6, 6],
+            "count": 6,
+            "firstTick": 18
+          },
+          {
+            "intervals": [3, 5, -10],
+            "gaps": [6, 6, 6],
+            "count": 6,
+            "firstTick": 30
+          },
+          {
+            "intervals": [3, 4, 5],
+            "gaps": [6, 6, 6],
+            "count": 6,
+            "firstTick": 48
+          },
+          {
+            "intervals": [3, 5, -7],
+            "gaps": [6, 6, 6],
+            "count": 6,
+            "firstTick": 126
+          },
+          {
+            "intervals": [5, -7, 4],
+            "gaps": [6, 6, 6],
+            "count": 5,
+            "firstTick": 132
+          },
+          {
+            "intervals": [-7, 4, 3],
+            "gaps": [6, 6, 6],
+            "count": 5,
+            "firstTick": 138
+          },
+          {
+            "intervals": [5, -10, 3],
+            "gaps": [6, 6, 6],
+            "count": 3,
+            "firstTick": 36
+          },
+          {
+            "intervals": [-10, 3, 4],
+            "gaps": [6, 6, 6],
+            "count": 3,
+            "firstTick": 42
+          },
+          {
+            "intervals": [4, 5, -17],
+            "gaps": [6, 6, 6],
+            "count": 3,
+            "firstTick": 54
+          },
+          {
+            "intervals": [5, -17, 3],
+            "gaps": [6, 6, 6],
+            "count": 3,
+            "firstTick": 60
+          },
+          {
+            "intervals": [-17, 3, 4],
+            "gaps": [6, 6, 6],
+            "count": 3,
+            "firstTick": 66
+          },
+          {
+            "intervals": [4, 5, -11],
+            "gaps": [6, 6, 6],
+            "count": 3,
+            "firstTick": 78
+          },
+          {
+            "intervals": [5, -11, 4],
+            "gaps": [6, 6, 6],
+            "count": 3,
+            "firstTick": 84
+          },
+          {
+            "intervals": [-11, 4, 3],
+            "gaps": [6, 6, 6],
+            "count": 3,
+            "firstTick": 90
+          },
+          {
+            "intervals": [5, -10, 4],
+            "gaps": [6, 6, 6],
+            "count": 3,
+            "firstTick": 156
+          },
+          {
+            "intervals": [-10, 4, 3],
+            "gaps": [6, 6, 6],
+            "count": 3,
+            "firstTick": 162
+          }
+        ]
+      }
+    },
+    {
+      "id": "carol-bells",
+      "sha256": "77d17e0d394740ea8daa34961c493bba3bbe8cb33619ed4c9428b9e9ead57b00",
+      "ppq": 12,
+      "format": "mxl",
+      "level": 1,
+      "upper": {
+        "attacks": 155,
+        "distinct": 42,
+        "repeated": [
+          {
+            "intervals": [-1, 1, -3],
+            "gaps": [12, 6, 6],
+            "count": 25,
+            "firstTick": 0
+          },
+          {
+            "intervals": [1, -3, 3],
+            "gaps": [6, 6, 12],
+            "count": 22,
+            "firstTick": 12
+          },
+          {
+            "intervals": [-3, 3, -1],
+            "gaps": [6, 12, 12],
+            "count": 22,
+            "firstTick": 18
+          },
+          {
+            "intervals": [3, -1, 1],
+            "gaps": [12, 12, 6],
+            "count": 22,
+            "firstTick": 24
+          },
+          {
+            "intervals": [-2, 2, -4],
+            "gaps": [12, 6, 6],
+            "count": 4,
+            "firstTick": 576
+          },
+          {
+            "intervals": [2, 1, 2],
+            "gaps": [6, 6, 6],
+            "count": 4,
+            "firstTick": 870
+          },
+          {
+            "intervals": [2, -4, 4],
+            "gaps": [6, 6, 12],
+            "count": 3,
+            "firstTick": 588
+          },
+          {
+            "intervals": [-4, 4, -2],
+            "gaps": [6, 12, 12],
+            "count": 3,
+            "firstTick": 594
+          },
+          {
+            "intervals": [4, -2, 2],
+            "gaps": [12, 12, 6],
+            "count": 3,
+            "firstTick": 600
+          },
+          {
+            "intervals": [0, 0, -2],
+            "gaps": [12, 6, 6],
+            "count": 2,
+            "firstTick": 720
+          },
+          {
+            "intervals": [0, -2, -2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 732
+          },
+          {
+            "intervals": [2, 2, 1],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 864
+          },
+          {
+            "intervals": [1, 2, 1],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 876
+          },
+          {
+            "intervals": [1, 2, 2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 888
+          },
+          {
+            "intervals": [2, 2, -2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 894
+          },
+          {
+            "intervals": [2, -2, -2],
+            "gaps": [6, 6, 12],
+            "count": 2,
+            "firstTick": 900
+          }
+        ]
+      },
+      "lower": {
+        "attacks": 28,
+        "distinct": 0,
+        "repeated": []
+      }
+    },
+    {
+      "id": "beethoven-woo59",
+      "sha256": "21787ffe3196193718ecfdca7c8b631d63d7fe66b532635f4c5e9cab039c524f",
+      "ppq": 24,
+      "format": "mxl",
+      "level": 3,
+      "upper": {
+        "attacks": 463,
+        "distinct": 163,
+        "repeated": [
+          {
+            "intervals": [-1, -1, -1],
+            "gaps": [2, 2, 2],
+            "count": 18,
+            "firstTick": 2908
+          },
+          {
+            "intervals": [1, -1, 1],
+            "gaps": [3, 3, 3],
+            "count": 17,
+            "firstTick": 6
+          },
+          {
+            "intervals": [-1, 1, -1],
+            "gaps": [3, 3, 3],
+            "count": 14,
+            "firstTick": 0
+          },
+          {
+            "intervals": [-1, 1, -5],
+            "gaps": [3, 3, 3],
+            "count": 12,
+            "firstTick": 12
+          },
+          {
+            "intervals": [1, -5, 3],
+            "gaps": [3, 3, 3],
+            "count": 12,
+            "firstTick": 18
+          },
+          {
+            "intervals": [-5, 3, -2],
+            "gaps": [3, 3, 3],
+            "count": 12,
+            "firstTick": 24
+          },
+          {
+            "intervals": [3, -2, -3],
+            "gaps": [3, 3, 3],
+            "count": 12,
+            "firstTick": 30
+          },
+          {
+            "intervals": [-2, -3, -9],
+            "gaps": [3, 3, 9],
+            "count": 12,
+            "firstTick": 36
+          },
+          {
+            "intervals": [-3, -9, 4],
+            "gaps": [3, 9, 3],
+            "count": 12,
+            "firstTick": 42
+          },
+          {
+            "intervals": [-9, 4, 5],
+            "gaps": [9, 3, 3],
+            "count": 12,
+            "firstTick": 48
+          },
+          {
+            "intervals": [4, 5, 2],
+            "gaps": [3, 3, 3],
+            "count": 12,
+            "firstTick": 66
+          },
+          {
+            "intervals": [2, -9, 10],
+            "gaps": [3, 9, 3],
+            "count": 9,
+            "firstTick": 222
+          },
+          {
+            "intervals": [-9, 10, -1],
+            "gaps": [9, 3, 3],
+            "count": 9,
+            "firstTick": 228
+          },
+          {
+            "intervals": [10, -1, -2],
+            "gaps": [3, 3, 3],
+            "count": 9,
+            "firstTick": 246
+          },
+          {
+            "intervals": [5, 2, -7],
+            "gaps": [3, 3, 9],
+            "count": 6,
+            "firstTick": 72
+          },
+          {
+            "intervals": [2, -7, 4],
+            "gaps": [3, 9, 3],
+            "count": 6,
+            "firstTick": 78
+          },
+          {
+            "intervals": [-7, 4, 3],
+            "gaps": [9, 3, 3],
+            "count": 6,
+            "firstTick": 84
+          },
+          {
+            "intervals": [4, 3, 1],
+            "gaps": [3, 3, 3],
+            "count": 6,
+            "firstTick": 102
+          },
+          {
+            "intervals": [3, 1, -8],
+            "gaps": [3, 3, 9],
+            "count": 6,
+            "firstTick": 108
+          },
+          {
+            "intervals": [1, -8, 12],
+            "gaps": [3, 9, 3],
+            "count": 6,
+            "firstTick": 114
+          },
+          {
+            "intervals": [-8, 12, -1],
+            "gaps": [9, 3, 3],
+            "count": 6,
+            "firstTick": 120
+          },
+          {
+            "intervals": [12, -1, 1],
+            "gaps": [3, 3, 3],
+            "count": 6,
+            "firstTick": 138
+          },
+          {
+            "intervals": [5, 2, -9],
+            "gaps": [3, 3, 9],
+            "count": 6,
+            "firstTick": 216
+          },
+          {
+            "intervals": [-2, -2, -1],
+            "gaps": [2, 2, 2],
+            "count": 5,
+            "firstTick": 1164
+          },
+          {
+            "intervals": [2, 1, 2],
+            "gaps": [9, 3, 3],
+            "count": 4,
+            "firstTick": 288
+          },
+          {
+            "intervals": [-2, -1, -2],
+            "gaps": [2, 2, 2],
+            "count": 4,
+            "firstTick": 1167
+          },
+          {
+            "intervals": [1, 2, 2],
+            "gaps": [3, 3, 3],
+            "count": 3,
+            "firstTick": 306
+          },
+          {
+            "intervals": [2, 2, -9],
+            "gaps": [3, 3, 9],
+            "count": 3,
+            "firstTick": 312
+          },
+          {
+            "intervals": [-1, -2, -9],
+            "gaps": [3, 3, 9],
+            "count": 3,
+            "firstTick": 348
+          },
+          {
+            "intervals": [-2, -9, 11],
+            "gaps": [3, 9, 3],
+            "count": 3,
+            "firstTick": 354
+          },
+          {
+            "intervals": [-9, 11, -2],
+            "gaps": [9, 3, 3],
+            "count": 3,
+            "firstTick": 360
+          },
+          {
+            "intervals": [11, -2, -2],
+            "gaps": [3, 3, 3],
+            "count": 3,
+            "firstTick": 378
+          },
+          {
+            "intervals": [-2, -2, -8],
+            "gaps": [3, 3, 9],
+            "count": 3,
+            "firstTick": 384
+          },
+          {
+            "intervals": [-2, -8, 10],
+            "gaps": [3, 9, 3],
+            "count": 3,
+            "firstTick": 390
+          },
+          {
+            "intervals": [-8, 10, -2],
+            "gaps": [9, 3, 3],
+            "count": 3,
+            "firstTick": 396
+          },
+          {
+            "intervals": [10, -2, -1],
+            "gaps": [3, 3, 3],
+            "count": 3,
+            "firstTick": 414
+          },
+          {
+            "intervals": [-2, -1, -7],
+            "gaps": [3, 3, 9],
+            "count": 3,
+            "firstTick": 420
+          },
+          {
+            "intervals": [-1, -7, 12],
+            "gaps": [3, 9, 3],
+            "count": 3,
+            "firstTick": 426
+          },
+          {
+            "intervals": [-7, 12, 0],
+            "gaps": [9, 3, 9],
+            "count": 3,
+            "firstTick": 432
+          },
+          {
+            "intervals": [12, 0, 12],
+            "gaps": [3, 9, 3],
+            "count": 3,
+            "firstTick": 450
+          },
+          {
+            "intervals": [0, 12, -13],
+            "gaps": [9, 3, 9],
+            "count": 3,
+            "firstTick": 456
+          },
+          {
+            "intervals": [12, -13, 1],
+            "gaps": [3, 9, 3],
+            "count": 3,
+            "firstTick": 474
+          },
+          {
+            "intervals": [-13, 1, -1],
+            "gaps": [9, 3, 9],
+            "count": 3,
+            "firstTick": 480
+          },
+          {
+            "intervals": [1, -1, 1],
+            "gaps": [3, 9, 3],
+            "count": 3,
+            "firstTick": 498
+          },
+          {
+            "intervals": [-1, 1, -1],
+            "gaps": [9, 3, 3],
+            "count": 3,
+            "firstTick": 504
+          },
+          {
+            "intervals": [-1, -2, 2],
+            "gaps": [3, 3, 9],
+            "count": 3,
+            "firstTick": 780
+          },
+          {
+            "intervals": [-2, 2, 1],
+            "gaps": [3, 9, 3],
+            "count": 3,
+            "firstTick": 786
+          },
+          {
+            "intervals": [3, 4, 5],
+            "gaps": [2, 2, 2],
+            "count": 3,
+            "firstTick": 2808
+          },
+          {
+            "intervals": [4, 5, 3],
+            "gaps": [2, 2, 2],
+            "count": 3,
+            "firstTick": 2812
+          },
+          {
+            "intervals": [5, 3, 4],
+            "gaps": [2, 2, 2],
+            "count": 3,
+            "firstTick": 2816
+          },
+          {
+            "intervals": [3, 4, -2],
+            "gaps": [2, 2, 2],
+            "count": 3,
+            "firstTick": 2820
+          },
+          {
+            "intervals": [4, -2, -2],
+            "gaps": [2, 2, 2],
+            "count": 3,
+            "firstTick": 2824
+          },
+          {
+            "intervals": [-1, -2, 0],
+            "gaps": [3, 3, 12],
+            "count": 2,
+            "firstTick": 252
+          },
+          {
+            "intervals": [7, -12, 12],
+            "gaps": [2, 2, 2],
+            "count": 2,
+            "firstTick": 1116
+          },
+          {
+            "intervals": [-12, 12, -10],
+            "gaps": [2, 2, 2],
+            "count": 2,
+            "firstTick": 1119
+          },
+          {
+            "intervals": [12, -10, 10],
+            "gaps": [2, 2, 2],
+            "count": 2,
+            "firstTick": 1122
+          },
+          {
+            "intervals": [-10, 10, -8],
+            "gaps": [2, 2, 2],
+            "count": 2,
+            "firstTick": 1125
+          },
+          {
+            "intervals": [10, -8, 8],
+            "gaps": [2, 2, 2],
+            "count": 2,
+            "firstTick": 1128
+          },
+          {
+            "intervals": [-8, 8, -7],
+            "gaps": [2, 2, 2],
+            "count": 2,
+            "firstTick": 1131
+          },
+          {
+            "intervals": [8, -7, 7],
+            "gaps": [2, 2, 2],
+            "count": 2,
+            "firstTick": 1134
+          },
+          {
+            "intervals": [-7, 7, -5],
+            "gaps": [2, 2, 2],
+            "count": 2,
+            "firstTick": 1137
+          },
+          {
+            "intervals": [7, -5, 5],
+            "gaps": [2, 2, 2],
+            "count": 2,
+            "firstTick": 1140
+          },
+          {
+            "intervals": [-5, 5, -3],
+            "gaps": [2, 2, 2],
+            "count": 2,
+            "firstTick": 1143
+          },
+          {
+            "intervals": [5, -3, 3],
+            "gaps": [2, 2, 2],
+            "count": 2,
+            "firstTick": 1146
+          },
+          {
+            "intervals": [-3, 3, 5],
+            "gaps": [2, 2, 2],
+            "count": 2,
+            "firstTick": 1149
+          },
+          {
+            "intervals": [3, 5, -1],
+            "gaps": [2, 2, 2],
+            "count": 2,
+            "firstTick": 1152
+          },
+          {
+            "intervals": [5, -1, -2],
+            "gaps": [2, 2, 2],
+            "count": 2,
+            "firstTick": 1155
+          },
+          {
+            "intervals": [-1, -2, -2],
+            "gaps": [2, 2, 2],
+            "count": 2,
+            "firstTick": 1158
+          },
+          {
+            "intervals": [-2, -2, -2],
+            "gaps": [2, 2, 2],
+            "count": 2,
+            "firstTick": 1161
+          },
+          {
+            "intervals": [-1, -2, 5],
+            "gaps": [2, 2, 2],
+            "count": 2,
+            "firstTick": 1170
+          },
+          {
+            "intervals": [-2, 5, -2],
+            "gaps": [2, 2, 2],
+            "count": 2,
+            "firstTick": 1173
+          },
+          {
+            "intervals": [5, -2, -3],
+            "gaps": [2, 2, 2],
+            "count": 2,
+            "firstTick": 1176
+          },
+          {
+            "intervals": [-1, 1, -5],
+            "gaps": [2, 2, 2],
+            "count": 2,
+            "firstTick": 1266
+          },
+          {
+            "intervals": [1, -5, 5],
+            "gaps": [2, 2, 2],
+            "count": 2,
+            "firstTick": 1269
+          },
+          {
+            "intervals": [-5, 5, -1],
+            "gaps": [2, 2, 2],
+            "count": 2,
+            "firstTick": 1272
+          },
+          {
+            "intervals": [5, -1, 1],
+            "gaps": [2, 2, 2],
+            "count": 2,
+            "firstTick": 1275
+          },
+          {
+            "intervals": [-5, 5, -1],
+            "gaps": [9, 3, 3],
+            "count": 2,
+            "firstTick": 1296
+          },
+          {
+            "intervals": [5, -1, 1],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 1314
+          },
+          {
+            "intervals": [4, 1, 2],
+            "gaps": [18, 18, 12],
+            "count": 2,
+            "firstTick": 2160
+          },
+          {
+            "intervals": [1, 2, 1],
+            "gaps": [18, 12, 3],
+            "count": 2,
+            "firstTick": 2196
+          },
+          {
+            "intervals": [2, 1, 0],
+            "gaps": [12, 3, 3],
+            "count": 2,
+            "firstTick": 2232
+          },
+          {
+            "intervals": [1, 0, 0],
+            "gaps": [3, 3, 12],
+            "count": 2,
+            "firstTick": 2256
+          },
+          {
+            "intervals": [-1, -2, 3],
+            "gaps": [2, 2, 2],
+            "count": 2,
+            "firstTick": 2836
+          },
+          {
+            "intervals": [-2, 3, 4],
+            "gaps": [2, 2, 2],
+            "count": 2,
+            "firstTick": 2840
+          }
+        ]
+      },
+      "lower": {
+        "attacks": 328,
+        "distinct": 91,
+        "repeated": [
+          {
+            "intervals": [0, 0, 0],
+            "gaps": [3, 3, 3],
+            "count": 74,
+            "firstTick": 2160
+          },
+          {
+            "intervals": [7, 5, -17],
+            "gaps": [3, 3, 12],
+            "count": 18,
+            "firstTick": 48
+          },
+          {
+            "intervals": [5, -17, 12],
+            "gaps": [3, 12, 3],
+            "count": 18,
+            "firstTick": 54
+          },
+          {
+            "intervals": [-17, 12, 4],
+            "gaps": [12, 3, 3],
+            "count": 15,
+            "firstTick": 60
+          },
+          {
+            "intervals": [12, 4, -11],
+            "gaps": [3, 3, 12],
+            "count": 11,
+            "firstTick": 84
+          },
+          {
+            "intervals": [4, -11, 7],
+            "gaps": [3, 12, 3],
+            "count": 10,
+            "firstTick": 90
+          },
+          {
+            "intervals": [-11, 7, 5],
+            "gaps": [12, 3, 3],
+            "count": 10,
+            "firstTick": 96
+          },
+          {
+            "intervals": [0, 0, 1],
+            "gaps": [3, 3, 3],
+            "count": 5,
+            "firstTick": 2358
+          },
+          {
+            "intervals": [0, 1, 0],
+            "gaps": [3, 3, 3],
+            "count": 4,
+            "firstTick": 2364
+          },
+          {
+            "intervals": [1, 0, 0],
+            "gaps": [3, 3, 3],
+            "count": 4,
+            "firstTick": 2370
+          },
+          {
+            "intervals": [7, 5, -9],
+            "gaps": [3, 3, 12],
+            "count": 3,
+            "firstTick": 288
+          },
+          {
+            "intervals": [5, -9, 7],
+            "gaps": [3, 12, 3],
+            "count": 3,
+            "firstTick": 294
+          },
+          {
+            "intervals": [-9, 7, 5],
+            "gaps": [12, 3, 3],
+            "count": 3,
+            "firstTick": 300
+          },
+          {
+            "intervals": [12, 4, -14],
+            "gaps": [3, 3, 12],
+            "count": 3,
+            "firstTick": 360
+          },
+          {
+            "intervals": [4, -14, 7],
+            "gaps": [3, 12, 3],
+            "count": 3,
+            "firstTick": 366
+          },
+          {
+            "intervals": [-14, 7, 5],
+            "gaps": [12, 3, 3],
+            "count": 3,
+            "firstTick": 372
+          },
+          {
+            "intervals": [-17, 12, 12],
+            "gaps": [12, 3, 3],
+            "count": 3,
+            "firstTick": 408
+          },
+          {
+            "intervals": [12, 12, 0],
+            "gaps": [3, 3, 9],
+            "count": 3,
+            "firstTick": 432
+          },
+          {
+            "intervals": [12, 0, 12],
+            "gaps": [3, 9, 3],
+            "count": 3,
+            "firstTick": 438
+          },
+          {
+            "intervals": [0, 12, -1],
+            "gaps": [9, 3, 9],
+            "count": 3,
+            "firstTick": 444
+          },
+          {
+            "intervals": [12, -1, 1],
+            "gaps": [3, 9, 3],
+            "count": 3,
+            "firstTick": 462
+          },
+          {
+            "intervals": [-1, 1, -1],
+            "gaps": [9, 3, 9],
+            "count": 3,
+            "firstTick": 468
+          },
+          {
+            "intervals": [1, -1, 1],
+            "gaps": [3, 9, 3],
+            "count": 3,
+            "firstTick": 486
+          },
+          {
+            "intervals": [-1, -2, -2],
+            "gaps": [3, 3, 3],
+            "count": 3,
+            "firstTick": 846
+          },
+          {
+            "intervals": [4, 3, -3],
+            "gaps": [3, 3, 3],
+            "count": 3,
+            "firstTick": 864
+          },
+          {
+            "intervals": [3, -3, 3],
+            "gaps": [3, 3, 3],
+            "count": 3,
+            "firstTick": 870
+          },
+          {
+            "intervals": [-3, 3, -3],
+            "gaps": [3, 3, 3],
+            "count": 3,
+            "firstTick": 876
+          },
+          {
+            "intervals": [3, -3, -4],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 882
+          },
+          {
+            "intervals": [11, -11, 11],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 936
+          },
+          {
+            "intervals": [-11, 11, -11],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 942
+          },
+          {
+            "intervals": [5, -1, -2],
+            "gaps": [9, 3, 3],
+            "count": 2,
+            "firstTick": 1116
+          },
+          {
+            "intervals": [-2, -2, -7],
+            "gaps": [3, 3, 6],
+            "count": 2,
+            "firstTick": 1140
+          },
+          {
+            "intervals": [-2, -7, 2],
+            "gaps": [3, 6, 6],
+            "count": 2,
+            "firstTick": 1146
+          },
+          {
+            "intervals": [0, 0, -7],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 2322
+          },
+          {
+            "intervals": [0, 0, 0],
+            "gaps": [6, 12, 6],
+            "count": 2,
+            "firstTick": 2832
+          }
+        ]
+      }
+    },
+    {
+      "id": "greensleeves",
+      "sha256": "0ad671a423701077141599cfc76dbbe3830150fabc5b32314b3428d1d159c940",
+      "ppq": 12,
+      "format": "mxl",
+      "level": 1,
+      "upper": {
+        "attacks": 72,
+        "distinct": 35,
+        "repeated": [
+          {
+            "intervals": [-2, -3, -4],
+            "gaps": [12, 24, 12],
+            "count": 3,
+            "firstTick": 72
+          },
+          {
+            "intervals": [3, 2, 2],
+            "gaps": [12, 24, 12],
+            "count": 2,
+            "firstTick": 0
+          },
+          {
+            "intervals": [2, 2, 1],
+            "gaps": [24, 12, 18],
+            "count": 2,
+            "firstTick": 12
+          },
+          {
+            "intervals": [-3, -4, 2],
+            "gaps": [24, 12, 18],
+            "count": 2,
+            "firstTick": 84
+          },
+          {
+            "intervals": [-4, 2, 2],
+            "gaps": [12, 18, 6],
+            "count": 2,
+            "firstTick": 108
+          },
+          {
+            "intervals": [2, 2, 1],
+            "gaps": [18, 6, 12],
+            "count": 2,
+            "firstTick": 120
+          },
+          {
+            "intervals": [2, 1, -3],
+            "gaps": [6, 12, 24],
+            "count": 2,
+            "firstTick": 138
+          },
+          {
+            "intervals": [1, -3, 0],
+            "gaps": [12, 24, 12],
+            "count": 2,
+            "firstTick": 144
+          },
+          {
+            "intervals": [-3, 0, -1],
+            "gaps": [24, 12, 18],
+            "count": 2,
+            "firstTick": 156
+          },
+          {
+            "intervals": [0, -1, 1],
+            "gaps": [12, 18, 6],
+            "count": 2,
+            "firstTick": 180
+          },
+          {
+            "intervals": [-1, 1, 2],
+            "gaps": [18, 6, 12],
+            "count": 2,
+            "firstTick": 192
+          },
+          {
+            "intervals": [1, 2, -3],
+            "gaps": [6, 12, 24],
+            "count": 2,
+            "firstTick": 210
+          },
+          {
+            "intervals": [2, -3, -4],
+            "gaps": [12, 24, 12],
+            "count": 2,
+            "firstTick": 216
+          },
+          {
+            "intervals": [-3, -4, 0],
+            "gaps": [24, 12, 24],
+            "count": 2,
+            "firstTick": 372
+          },
+          {
+            "intervals": [-4, 0, 2],
+            "gaps": [12, 24, 4],
+            "count": 2,
+            "firstTick": 396
+          },
+          {
+            "intervals": [0, 2, 2],
+            "gaps": [24, 4, 4],
+            "count": 2,
+            "firstTick": 408
+          },
+          {
+            "intervals": [2, 2, 1],
+            "gaps": [4, 4, 4],
+            "count": 2,
+            "firstTick": 432
+          },
+          {
+            "intervals": [2, 1, -1],
+            "gaps": [4, 4, 18],
+            "count": 2,
+            "firstTick": 436
+          },
+          {
+            "intervals": [1, -1, -2],
+            "gaps": [4, 18, 6],
+            "count": 2,
+            "firstTick": 440
+          },
+          {
+            "intervals": [-1, -2, -1],
+            "gaps": [18, 6, 12],
+            "count": 2,
+            "firstTick": 444
+          },
+          {
+            "intervals": [-2, -1, -2],
+            "gaps": [6, 12, 18],
+            "count": 2,
+            "firstTick": 462
+          },
+          {
+            "intervals": [-1, -2, 2],
+            "gaps": [12, 18, 6],
+            "count": 2,
+            "firstTick": 468
+          },
+          {
+            "intervals": [-2, 2, 1],
+            "gaps": [18, 6, 12],
+            "count": 2,
+            "firstTick": 480
+          },
+          {
+            "intervals": [-1, -2, -2],
+            "gaps": [18, 6, 12],
+            "count": 2,
+            "firstTick": 624
+          },
+          {
+            "intervals": [-2, -2, -3],
+            "gaps": [6, 12, 24],
+            "count": 2,
+            "firstTick": 642
+          }
+        ]
+      },
+      "lower": {
+        "attacks": 92,
+        "distinct": 35,
+        "repeated": [
+          {
+            "intervals": [4, 3, -7],
+            "gaps": [12, 12, 12],
+            "count": 9,
+            "firstTick": 84
+          },
+          {
+            "intervals": [3, -7, 4],
+            "gaps": [12, 12, 12],
+            "count": 9,
+            "firstTick": 96
+          },
+          {
+            "intervals": [-7, 4, 3],
+            "gaps": [12, 12, 12],
+            "count": 9,
+            "firstTick": 108
+          },
+          {
+            "intervals": [-9, 4, 3],
+            "gaps": [12, 12, 12],
+            "count": 5,
+            "firstTick": 72
+          },
+          {
+            "intervals": [4, 3, -9],
+            "gaps": [12, 12, 12],
+            "count": 4,
+            "firstTick": 120
+          },
+          {
+            "intervals": [3, -9, 4],
+            "gaps": [12, 12, 12],
+            "count": 4,
+            "firstTick": 132
+          },
+          {
+            "intervals": [4, 3, -8],
+            "gaps": [12, 12, 12],
+            "count": 4,
+            "firstTick": 192
+          },
+          {
+            "intervals": [3, -8, 4],
+            "gaps": [12, 12, 12],
+            "count": 4,
+            "firstTick": 204
+          },
+          {
+            "intervals": [-8, 4, 3],
+            "gaps": [12, 12, 12],
+            "count": 4,
+            "firstTick": 216
+          },
+          {
+            "intervals": [3, 4, -7],
+            "gaps": [12, 12, 12],
+            "count": 3,
+            "firstTick": 12
+          },
+          {
+            "intervals": [4, 3, -2],
+            "gaps": [12, 12, 12],
+            "count": 3,
+            "firstTick": 264
+          },
+          {
+            "intervals": [3, -2, 3],
+            "gaps": [12, 12, 12],
+            "count": 3,
+            "firstTick": 276
+          },
+          {
+            "intervals": [-2, 3, 4],
+            "gaps": [12, 12, 12],
+            "count": 3,
+            "firstTick": 288
+          }
+        ]
+      }
+    },
+    {
+      "id": "satie-gymnopedie-1",
+      "sha256": "caa620432bb90503e62f5978e60935bc881e633e594f2d83eb655152968e424b",
+      "ppq": 12,
+      "format": "mxl",
+      "level": 3,
+      "upper": {
+        "attacks": 120,
+        "distinct": 38,
+        "repeated": [
+          {
+            "intervals": [3, -2, -1],
+            "gaps": [12, 12, 12],
+            "count": 6,
+            "firstTick": 156
+          },
+          {
+            "intervals": [-2, -1, -5],
+            "gaps": [12, 12, 12],
+            "count": 4,
+            "firstTick": 168
+          },
+          {
+            "intervals": [-1, -5, -2],
+            "gaps": [12, 12, 12],
+            "count": 4,
+            "firstTick": 180
+          },
+          {
+            "intervals": [-5, -2, 2],
+            "gaps": [12, 12, 12],
+            "count": 4,
+            "firstTick": 192
+          },
+          {
+            "intervals": [-2, 2, 1],
+            "gaps": [12, 12, 12],
+            "count": 4,
+            "firstTick": 204
+          },
+          {
+            "intervals": [2, 1, -5],
+            "gaps": [12, 12, 12],
+            "count": 4,
+            "firstTick": 216
+          },
+          {
+            "intervals": [-2, -3, 3],
+            "gaps": [12, 12, 12],
+            "count": 4,
+            "firstTick": 792
+          },
+          {
+            "intervals": [2, 1, 2],
+            "gaps": [12, 12, 12],
+            "count": 3,
+            "firstTick": 924
+          },
+          {
+            "intervals": [2, 1, 4],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 756
+          },
+          {
+            "intervals": [1, 4, -2],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 768
+          },
+          {
+            "intervals": [4, -2, -3],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 780
+          },
+          {
+            "intervals": [-3, 3, -2],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 804
+          },
+          {
+            "intervals": [-2, -1, 3],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 828
+          },
+          {
+            "intervals": [1, 2, 2],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 936
+          },
+          {
+            "intervals": [2, 2, -9],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 948
+          },
+          {
+            "intervals": [2, -9, 2],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 960
+          },
+          {
+            "intervals": [-9, 2, 2],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 972
+          },
+          {
+            "intervals": [2, 2, -2],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 984
+          },
+          {
+            "intervals": [2, -2, -3],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 996
+          }
+        ]
+      },
+      "lower": {
+        "attacks": 154,
+        "distinct": 51,
+        "repeated": [
+          {
+            "intervals": [16, -21, 19],
+            "gaps": [12, 24, 12],
+            "count": 16,
+            "firstTick": 0
+          },
+          {
+            "intervals": [-21, 19, -14],
+            "gaps": [24, 12, 24],
+            "count": 14,
+            "firstTick": 12
+          },
+          {
+            "intervals": [19, -14, 16],
+            "gaps": [12, 24, 12],
+            "count": 14,
+            "firstTick": 36
+          },
+          {
+            "intervals": [-14, 16, -21],
+            "gaps": [24, 12, 24],
+            "count": 14,
+            "firstTick": 48
+          },
+          {
+            "intervals": [12, -12, 10],
+            "gaps": [12, 24, 12],
+            "count": 4,
+            "firstTick": 828
+          },
+          {
+            "intervals": [-12, 10, -10],
+            "gaps": [24, 12, 24],
+            "count": 4,
+            "firstTick": 840
+          },
+          {
+            "intervals": [10, -10, 10],
+            "gaps": [12, 24, 12],
+            "count": 4,
+            "firstTick": 864
+          },
+          {
+            "intervals": [15, -22, 24],
+            "gaps": [12, 24, 12],
+            "count": 3,
+            "firstTick": 576
+          },
+          {
+            "intervals": [-22, 24, -19],
+            "gaps": [24, 12, 24],
+            "count": 3,
+            "firstTick": 588
+          },
+          {
+            "intervals": [-19, 17, -17],
+            "gaps": [24, 12, 24],
+            "count": 3,
+            "firstTick": 768
+          },
+          {
+            "intervals": [-21, 19, -15],
+            "gaps": [24, 12, 24],
+            "count": 2,
+            "firstTick": 516
+          },
+          {
+            "intervals": [19, -15, 15],
+            "gaps": [12, 24, 12],
+            "count": 2,
+            "firstTick": 540
+          },
+          {
+            "intervals": [-15, 15, -22],
+            "gaps": [24, 12, 24],
+            "count": 2,
+            "firstTick": 552
+          },
+          {
+            "intervals": [24, -19, 15],
+            "gaps": [12, 24, 12],
+            "count": 2,
+            "firstTick": 612
+          },
+          {
+            "intervals": [-19, 15, -15],
+            "gaps": [24, 12, 24],
+            "count": 2,
+            "firstTick": 624
+          },
+          {
+            "intervals": [15, -15, 19],
+            "gaps": [12, 24, 12],
+            "count": 2,
+            "firstTick": 648
+          },
+          {
+            "intervals": [-15, 19, -21],
+            "gaps": [24, 12, 24],
+            "count": 2,
+            "firstTick": 660
+          },
+          {
+            "intervals": [19, -21, 15],
+            "gaps": [12, 24, 12],
+            "count": 2,
+            "firstTick": 684
+          },
+          {
+            "intervals": [-21, 15, -20],
+            "gaps": [24, 12, 24],
+            "count": 2,
+            "firstTick": 696
+          },
+          {
+            "intervals": [15, -20, 24],
+            "gaps": [12, 24, 12],
+            "count": 2,
+            "firstTick": 720
+          },
+          {
+            "intervals": [-20, 24, -19],
+            "gaps": [24, 12, 24],
+            "count": 2,
+            "firstTick": 732
+          },
+          {
+            "intervals": [24, -19, 17],
+            "gaps": [12, 24, 12],
+            "count": 2,
+            "firstTick": 756
+          },
+          {
+            "intervals": [17, -17, 12],
+            "gaps": [12, 24, 12],
+            "count": 2,
+            "firstTick": 792
+          },
+          {
+            "intervals": [-17, 12, -12],
+            "gaps": [24, 12, 24],
+            "count": 2,
+            "firstTick": 804
+          },
+          {
+            "intervals": [-10, 10, -10],
+            "gaps": [24, 12, 24],
+            "count": 2,
+            "firstTick": 876
+          },
+          {
+            "intervals": [10, -10, 19],
+            "gaps": [12, 24, 12],
+            "count": 2,
+            "firstTick": 900
+          },
+          {
+            "intervals": [-10, 19, -19],
+            "gaps": [24, 12, 24],
+            "count": 2,
+            "firstTick": 912
+          },
+          {
+            "intervals": [19, -19, 19],
+            "gaps": [12, 24, 12],
+            "count": 2,
+            "firstTick": 936
+          },
+          {
+            "intervals": [-19, 19, -19],
+            "gaps": [24, 12, 24],
+            "count": 2,
+            "firstTick": 948
+          },
+          {
+            "intervals": [19, -19, 12],
+            "gaps": [12, 24, 12],
+            "count": 2,
+            "firstTick": 972
+          },
+          {
+            "intervals": [-19, 12, -12],
+            "gaps": [24, 12, 24],
+            "count": 2,
+            "firstTick": 984
+          },
+          {
+            "intervals": [-10, 10, -8],
+            "gaps": [24, 12, 24],
+            "count": 2,
+            "firstTick": 1056
+          },
+          {
+            "intervals": [10, -8, 19],
+            "gaps": [12, 24, 12],
+            "count": 2,
+            "firstTick": 1080
+          },
+          {
+            "intervals": [17, -17, 7],
+            "gaps": [12, 24, 12],
+            "count": 2,
+            "firstTick": 1260
+          },
+          {
+            "intervals": [-17, 7, 5],
+            "gaps": [24, 12, 12],
+            "count": 2,
+            "firstTick": 1272
+          },
+          {
+            "intervals": [7, 5, -7],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 1296
+          }
+        ]
+      }
+    },
+    {
+      "id": "happy-birthday",
+      "sha256": "32cd97167d5c3dcef483c9d3e81a9e94b81e58f504416710c38524cd48b7eacf",
+      "ppq": 12,
+      "format": "mxl",
+      "level": 1,
+      "upper": {
+        "attacks": 25,
+        "distinct": 21,
+        "repeated": [
+          {
+            "intervals": [0, 2, -2],
+            "gaps": [6, 6, 12],
+            "count": 2,
+            "firstTick": 0
+          }
+        ]
+      },
+      "lower": {
+        "attacks": 9,
+        "distinct": 0,
+        "repeated": []
+      }
+    },
+    {
+      "id": "ode-to-joy",
+      "sha256": "96e7b89cd7509749e554f8e7aaa4e566a33fdc9b7968115ed44b96da8c2f12b1",
+      "ppq": 12,
+      "format": "mxl",
+      "level": 1,
+      "upper": {
+        "attacks": 62,
+        "distinct": 33,
+        "repeated": [
+          {
+            "intervals": [0, 1, 2],
+            "gaps": [12, 12, 12],
+            "count": 3,
+            "firstTick": 0
+          },
+          {
+            "intervals": [1, 2, 0],
+            "gaps": [12, 12, 12],
+            "count": 3,
+            "firstTick": 12
+          },
+          {
+            "intervals": [2, 0, -2],
+            "gaps": [12, 12, 12],
+            "count": 3,
+            "firstTick": 24
+          },
+          {
+            "intervals": [0, -2, -1],
+            "gaps": [12, 12, 12],
+            "count": 3,
+            "firstTick": 36
+          },
+          {
+            "intervals": [-2, -1, -2],
+            "gaps": [12, 12, 12],
+            "count": 3,
+            "firstTick": 48
+          },
+          {
+            "intervals": [-1, -2, -2],
+            "gaps": [12, 12, 12],
+            "count": 3,
+            "firstTick": 60
+          },
+          {
+            "intervals": [-2, -2, 0],
+            "gaps": [12, 12, 12],
+            "count": 3,
+            "firstTick": 72
+          },
+          {
+            "intervals": [-2, 0, 2],
+            "gaps": [12, 12, 12],
+            "count": 3,
+            "firstTick": 84
+          },
+          {
+            "intervals": [0, 2, 2],
+            "gaps": [12, 12, 12],
+            "count": 3,
+            "firstTick": 96
+          },
+          {
+            "intervals": [-2, 0, 2],
+            "gaps": [18, 6, 24],
+            "count": 2,
+            "firstTick": 144
+          },
+          {
+            "intervals": [0, 2, 0],
+            "gaps": [6, 24, 12],
+            "count": 2,
+            "firstTick": 162
+          },
+          {
+            "intervals": [2, 2, -2],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 300
+          },
+          {
+            "intervals": [2, -2, -2],
+            "gaps": [12, 12, 18],
+            "count": 2,
+            "firstTick": 312
+          },
+          {
+            "intervals": [-2, -2, 0],
+            "gaps": [12, 18, 6],
+            "count": 2,
+            "firstTick": 324
+          },
+          {
+            "intervals": [-4, 2, 2],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 408
+          },
+          {
+            "intervals": [2, 2, 1],
+            "gaps": [12, 12, 6],
+            "count": 2,
+            "firstTick": 420
+          },
+          {
+            "intervals": [2, 1, -1],
+            "gaps": [12, 6, 6],
+            "count": 2,
+            "firstTick": 432
+          }
+        ]
+      },
+      "lower": {
+        "attacks": 23,
+        "distinct": 7,
+        "repeated": [
+          {
+            "intervals": [12, -12, 12],
+            "gaps": [24, 24, 24],
+            "count": 2,
+            "firstTick": 384
+          }
+        ]
+      }
+    },
+    {
+      "id": "bach-bwv846",
+      "sha256": "286535dfb99cf841bfa9848e4cd71ddb2339c476a123971cb326b3d85e410018",
+      "ppq": 12,
+      "format": "mxl",
+      "level": 2,
+      "upper": {
+        "attacks": 401,
+        "distinct": 150,
+        "repeated": [
+          {
+            "intervals": [5, 4, -9],
+            "gaps": [3, 3, 3],
+            "count": 10,
+            "firstTick": 6
+          },
+          {
+            "intervals": [4, -9, 5],
+            "gaps": [3, 3, 3],
+            "count": 10,
+            "firstTick": 9
+          },
+          {
+            "intervals": [-9, 5, 4],
+            "gaps": [3, 3, 3],
+            "count": 10,
+            "firstTick": 12
+          },
+          {
+            "intervals": [3, 5, -8],
+            "gaps": [3, 3, 3],
+            "count": 10,
+            "firstTick": 246
+          },
+          {
+            "intervals": [5, -8, 3],
+            "gaps": [3, 3, 3],
+            "count": 10,
+            "firstTick": 249
+          },
+          {
+            "intervals": [-8, 3, 5],
+            "gaps": [3, 3, 3],
+            "count": 10,
+            "firstTick": 252
+          },
+          {
+            "intervals": [7, 5, -12],
+            "gaps": [3, 3, 3],
+            "count": 8,
+            "firstTick": 198
+          },
+          {
+            "intervals": [5, -12, 7],
+            "gaps": [3, 3, 3],
+            "count": 8,
+            "firstTick": 201
+          },
+          {
+            "intervals": [-12, 7, 5],
+            "gaps": [3, 3, 3],
+            "count": 8,
+            "firstTick": 204
+          },
+          {
+            "intervals": [4, 6, -10],
+            "gaps": [3, 3, 3],
+            "count": 8,
+            "firstTick": 438
+          },
+          {
+            "intervals": [6, -10, 4],
+            "gaps": [3, 3, 3],
+            "count": 8,
+            "firstTick": 441
+          },
+          {
+            "intervals": [-10, 4, 6],
+            "gaps": [3, 3, 3],
+            "count": 8,
+            "firstTick": 444
+          },
+          {
+            "intervals": [3, 6, -9],
+            "gaps": [3, 3, 3],
+            "count": 8,
+            "firstTick": 534
+          },
+          {
+            "intervals": [6, -9, 3],
+            "gaps": [3, 3, 3],
+            "count": 8,
+            "firstTick": 537
+          },
+          {
+            "intervals": [-9, 3, 6],
+            "gaps": [3, 3, 3],
+            "count": 8,
+            "firstTick": 540
+          },
+          {
+            "intervals": [3, 5, -8],
+            "gaps": [3, 3, 9],
+            "count": 7,
+            "firstTick": 255
+          },
+          {
+            "intervals": [5, -8, 3],
+            "gaps": [3, 9, 3],
+            "count": 7,
+            "firstTick": 258
+          },
+          {
+            "intervals": [-8, 3, 5],
+            "gaps": [9, 3, 3],
+            "count": 7,
+            "firstTick": 261
+          },
+          {
+            "intervals": [-10, 4, 6],
+            "gaps": [9, 3, 3],
+            "count": 7,
+            "firstTick": 429
+          },
+          {
+            "intervals": [4, 6, -10],
+            "gaps": [3, 3, 9],
+            "count": 7,
+            "firstTick": 447
+          },
+          {
+            "intervals": [5, 4, -9],
+            "gaps": [3, 3, 9],
+            "count": 6,
+            "firstTick": 15
+          },
+          {
+            "intervals": [4, -9, 5],
+            "gaps": [3, 9, 3],
+            "count": 5,
+            "firstTick": 18
+          },
+          {
+            "intervals": [-9, 5, 4],
+            "gaps": [9, 3, 3],
+            "count": 5,
+            "firstTick": 21
+          },
+          {
+            "intervals": [7, 5, -12],
+            "gaps": [3, 3, 9],
+            "count": 5,
+            "firstTick": 207
+          },
+          {
+            "intervals": [5, -12, 7],
+            "gaps": [3, 9, 3],
+            "count": 4,
+            "firstTick": 210
+          },
+          {
+            "intervals": [-12, 7, 5],
+            "gaps": [9, 3, 3],
+            "count": 4,
+            "firstTick": 213
+          },
+          {
+            "intervals": [6, -10, 4],
+            "gaps": [3, 9, 3],
+            "count": 4,
+            "firstTick": 450
+          },
+          {
+            "intervals": [4, -7, 3],
+            "gaps": [3, 9, 3],
+            "count": 4,
+            "firstTick": 522
+          },
+          {
+            "intervals": [3, 6, -9],
+            "gaps": [3, 3, 9],
+            "count": 4,
+            "firstTick": 543
+          },
+          {
+            "intervals": [6, -9, 3],
+            "gaps": [3, 9, 3],
+            "count": 4,
+            "firstTick": 546
+          },
+          {
+            "intervals": [-9, 3, 6],
+            "gaps": [9, 3, 3],
+            "count": 4,
+            "firstTick": 549
+          },
+          {
+            "intervals": [3, 6, -11],
+            "gaps": [3, 3, 9],
+            "count": 4,
+            "firstTick": 567
+          },
+          {
+            "intervals": [5, 4, -7],
+            "gaps": [3, 3, 9],
+            "count": 3,
+            "firstTick": 39
+          },
+          {
+            "intervals": [-10, 5, 4],
+            "gaps": [9, 3, 3],
+            "count": 3,
+            "firstTick": 141
+          },
+          {
+            "intervals": [7, 5, -15],
+            "gaps": [3, 3, 9],
+            "count": 3,
+            "firstTick": 231
+          },
+          {
+            "intervals": [5, -15, 3],
+            "gaps": [3, 9, 3],
+            "count": 3,
+            "firstTick": 234
+          },
+          {
+            "intervals": [-15, 3, 5],
+            "gaps": [9, 3, 3],
+            "count": 3,
+            "firstTick": 237
+          },
+          {
+            "intervals": [5, -10, 4],
+            "gaps": [3, 9, 3],
+            "count": 3,
+            "firstTick": 426
+          },
+          {
+            "intervals": [-3, 3, -3],
+            "gaps": [3, 3, 3],
+            "count": 3,
+            "firstTick": 1506
+          },
+          {
+            "intervals": [5, 3, -8],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 54
+          },
+          {
+            "intervals": [3, -8, 5],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 57
+          },
+          {
+            "intervals": [-8, 5, 3],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 60
+          },
+          {
+            "intervals": [3, -10, 7],
+            "gaps": [3, 9, 3],
+            "count": 2,
+            "firstTick": 90
+          },
+          {
+            "intervals": [-10, 7, 3],
+            "gaps": [9, 3, 3],
+            "count": 2,
+            "firstTick": 93
+          },
+          {
+            "intervals": [7, 3, -10],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 102
+          },
+          {
+            "intervals": [3, -10, 7],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 105
+          },
+          {
+            "intervals": [-10, 7, 3],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 108
+          },
+          {
+            "intervals": [7, 3, -10],
+            "gaps": [3, 3, 9],
+            "count": 2,
+            "firstTick": 111
+          },
+          {
+            "intervals": [-7, 7, 5],
+            "gaps": [9, 3, 3],
+            "count": 2,
+            "firstTick": 189
+          },
+          {
+            "intervals": [3, 5, -10],
+            "gaps": [3, 3, 9],
+            "count": 2,
+            "firstTick": 423
+          },
+          {
+            "intervals": [6, -10, 5],
+            "gaps": [3, 9, 3],
+            "count": 2,
+            "firstTick": 474
+          },
+          {
+            "intervals": [6, -11, 7],
+            "gaps": [3, 9, 3],
+            "count": 2,
+            "firstTick": 570
+          },
+          {
+            "intervals": [-11, 7, 5],
+            "gaps": [9, 3, 3],
+            "count": 2,
+            "firstTick": 573
+          },
+          {
+            "intervals": [4, -6, 2],
+            "gaps": [3, 9, 3],
+            "count": 2,
+            "firstTick": 906
+          },
+          {
+            "intervals": [-6, 2, 4],
+            "gaps": [9, 3, 3],
+            "count": 2,
+            "firstTick": 909
+          },
+          {
+            "intervals": [2, 4, -6],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 918
+          },
+          {
+            "intervals": [4, -6, 2],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 921
+          },
+          {
+            "intervals": [-6, 2, 4],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 924
+          },
+          {
+            "intervals": [-7, 3, 4],
+            "gaps": [9, 3, 3],
+            "count": 2,
+            "firstTick": 957
+          },
+          {
+            "intervals": [3, 4, -7],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 966
+          },
+          {
+            "intervals": [4, -7, 3],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 969
+          },
+          {
+            "intervals": [-7, 3, 4],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 972
+          },
+          {
+            "intervals": [3, 4, -7],
+            "gaps": [3, 3, 9],
+            "count": 2,
+            "firstTick": 975
+          },
+          {
+            "intervals": [3, 3, -6],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 1014
+          },
+          {
+            "intervals": [3, -6, 3],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 1017
+          },
+          {
+            "intervals": [-6, 3, 3],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 1020
+          },
+          {
+            "intervals": [1, 2, -3],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 1062
+          },
+          {
+            "intervals": [2, -3, 1],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 1065
+          },
+          {
+            "intervals": [-3, 1, 2],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 1068
+          },
+          {
+            "intervals": [-7, 4, 3],
+            "gaps": [9, 3, 3],
+            "count": 2,
+            "firstTick": 1101
+          },
+          {
+            "intervals": [4, 3, -7],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 1110
+          },
+          {
+            "intervals": [3, -7, 4],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 1113
+          },
+          {
+            "intervals": [-7, 4, 3],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 1116
+          },
+          {
+            "intervals": [4, 3, -7],
+            "gaps": [3, 3, 9],
+            "count": 2,
+            "firstTick": 1119
+          },
+          {
+            "intervals": [5, 7, -12],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 1302
+          },
+          {
+            "intervals": [7, -12, 5],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 1305
+          },
+          {
+            "intervals": [-12, 5, 7],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 1308
+          },
+          {
+            "intervals": [5, 7, -12],
+            "gaps": [3, 3, 9],
+            "count": 2,
+            "firstTick": 1311
+          },
+          {
+            "intervals": [7, -12, 5],
+            "gaps": [3, 9, 3],
+            "count": 2,
+            "firstTick": 1314
+          },
+          {
+            "intervals": [5, 5, -10],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 1350
+          },
+          {
+            "intervals": [5, -10, 5],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 1353
+          },
+          {
+            "intervals": [-10, 5, 5],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 1356
+          },
+          {
+            "intervals": [5, 5, -10],
+            "gaps": [3, 3, 9],
+            "count": 2,
+            "firstTick": 1359
+          },
+          {
+            "intervals": [3, -3, -4],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 1509
+          },
+          {
+            "intervals": [-3, -4, 4],
+            "gaps": [3, 3, 3],
+            "count": 2,
+            "firstTick": 1512
+          }
+        ]
+      },
+      "lower": {
+        "attacks": 129,
+        "distinct": 61,
+        "repeated": [
+          {
+            "intervals": [4, -4, 4],
+            "gaps": [3, 21, 3],
+            "count": 7,
+            "firstTick": 0
+          },
+          {
+            "intervals": [-4, 4, -4],
+            "gaps": [21, 3, 21],
+            "count": 7,
+            "firstTick": 3
+          },
+          {
+            "intervals": [3, -3, 3],
+            "gaps": [3, 21, 3],
+            "count": 7,
+            "firstTick": 96
+          },
+          {
+            "intervals": [7, -7, 7],
+            "gaps": [3, 21, 3],
+            "count": 7,
+            "firstTick": 432
+          },
+          {
+            "intervals": [-3, 3, -3],
+            "gaps": [21, 3, 21],
+            "count": 6,
+            "firstTick": 75
+          },
+          {
+            "intervals": [-2, 4, -4],
+            "gaps": [21, 3, 21],
+            "count": 3,
+            "firstTick": 123
+          },
+          {
+            "intervals": [-4, 3, -3],
+            "gaps": [21, 3, 21],
+            "count": 3,
+            "firstTick": 507
+          },
+          {
+            "intervals": [12, -12, 12],
+            "gaps": [3, 21, 3],
+            "count": 3,
+            "firstTick": 960
+          },
+          {
+            "intervals": [9, -9, 9],
+            "gaps": [3, 21, 3],
+            "count": 3,
+            "firstTick": 1056
+          },
+          {
+            "intervals": [-7, 7, -7],
+            "gaps": [21, 3, 21],
+            "count": 3,
+            "firstTick": 1203
+          },
+          {
+            "intervals": [4, -4, 2],
+            "gaps": [3, 21, 3],
+            "count": 2,
+            "firstTick": 24
+          },
+          {
+            "intervals": [-4, 2, -2],
+            "gaps": [21, 3, 21],
+            "count": 2,
+            "firstTick": 27
+          },
+          {
+            "intervals": [2, -2, 2],
+            "gaps": [3, 21, 3],
+            "count": 2,
+            "firstTick": 48
+          },
+          {
+            "intervals": [-2, 2, -3],
+            "gaps": [21, 3, 21],
+            "count": 2,
+            "firstTick": 51
+          },
+          {
+            "intervals": [2, -3, 3],
+            "gaps": [3, 21, 3],
+            "count": 2,
+            "firstTick": 72
+          },
+          {
+            "intervals": [3, -3, 1],
+            "gaps": [3, 21, 3],
+            "count": 2,
+            "firstTick": 312
+          },
+          {
+            "intervals": [-3, 1, -1],
+            "gaps": [21, 3, 21],
+            "count": 2,
+            "firstTick": 315
+          },
+          {
+            "intervals": [1, -1, 1],
+            "gaps": [3, 21, 3],
+            "count": 2,
+            "firstTick": 336
+          },
+          {
+            "intervals": [-1, 1, -3],
+            "gaps": [21, 3, 21],
+            "count": 2,
+            "firstTick": 339
+          },
+          {
+            "intervals": [1, -3, 3],
+            "gaps": [3, 21, 3],
+            "count": 2,
+            "firstTick": 360
+          },
+          {
+            "intervals": [-3, 3, -10],
+            "gaps": [21, 3, 21],
+            "count": 2,
+            "firstTick": 387
+          },
+          {
+            "intervals": [3, -10, 7],
+            "gaps": [3, 21, 3],
+            "count": 2,
+            "firstTick": 408
+          },
+          {
+            "intervals": [-10, 7, -7],
+            "gaps": [21, 3, 21],
+            "count": 2,
+            "firstTick": 411
+          },
+          {
+            "intervals": [-7, 7, -2],
+            "gaps": [21, 3, 21],
+            "count": 2,
+            "firstTick": 435
+          },
+          {
+            "intervals": [7, -2, 4],
+            "gaps": [3, 21, 3],
+            "count": 2,
+            "firstTick": 456
+          },
+          {
+            "intervals": [4, -4, 3],
+            "gaps": [3, 21, 3],
+            "count": 2,
+            "firstTick": 504
+          },
+          {
+            "intervals": [-7, 7, -14],
+            "gaps": [21, 3, 21],
+            "count": 2,
+            "firstTick": 915
+          },
+          {
+            "intervals": [7, -14, 12],
+            "gaps": [3, 21, 3],
+            "count": 2,
+            "firstTick": 936
+          },
+          {
+            "intervals": [-14, 12, -12],
+            "gaps": [21, 3, 21],
+            "count": 2,
+            "firstTick": 939
+          },
+          {
+            "intervals": [-10, 10, -10],
+            "gaps": [21, 3, 21],
+            "count": 2,
+            "firstTick": 1083
+          },
+          {
+            "intervals": [-9, 9, -9],
+            "gaps": [21, 3, 21],
+            "count": 2,
+            "firstTick": 1155
+          },
+          {
+            "intervals": [9, -9, 7],
+            "gaps": [3, 21, 3],
+            "count": 2,
+            "firstTick": 1176
+          },
+          {
+            "intervals": [-9, 7, -7],
+            "gaps": [21, 3, 21],
+            "count": 2,
+            "firstTick": 1179
+          }
+        ]
+      }
+    },
+    {
+      "id": "swan-lake",
+      "sha256": "5118e682a0b09e2b6e5107b3138edae211f6f63752fdd5ce7bd1ade55c7258b1",
+      "ppq": 12,
+      "format": "mxl",
+      "level": 2,
+      "upper": {
+        "attacks": 116,
+        "distinct": 49,
+        "repeated": [
+          {
+            "intervals": [-7, 2, 1],
+            "gaps": [24, 6, 6],
+            "count": 4,
+            "firstTick": 96
+          },
+          {
+            "intervals": [2, 1, 2],
+            "gaps": [6, 6, 6],
+            "count": 4,
+            "firstTick": 120
+          },
+          {
+            "intervals": [1, 2, 2],
+            "gaps": [6, 6, 6],
+            "count": 4,
+            "firstTick": 126
+          },
+          {
+            "intervals": [2, 2, -4],
+            "gaps": [6, 6, 18],
+            "count": 4,
+            "firstTick": 132
+          },
+          {
+            "intervals": [2, -4, 4],
+            "gaps": [6, 18, 6],
+            "count": 4,
+            "firstTick": 138
+          },
+          {
+            "intervals": [-4, 4, -4],
+            "gaps": [18, 6, 18],
+            "count": 4,
+            "firstTick": 144
+          },
+          {
+            "intervals": [4, -4, 4],
+            "gaps": [6, 18, 6],
+            "count": 4,
+            "firstTick": 162
+          },
+          {
+            "intervals": [-4, 4, -7],
+            "gaps": [18, 6, 18],
+            "count": 4,
+            "firstTick": 168
+          },
+          {
+            "intervals": [4, -7, 3],
+            "gaps": [6, 18, 6],
+            "count": 4,
+            "firstTick": 186
+          },
+          {
+            "intervals": [-7, 3, -3],
+            "gaps": [18, 6, 6],
+            "count": 4,
+            "firstTick": 192
+          },
+          {
+            "intervals": [3, -3, -5],
+            "gaps": [6, 6, 6],
+            "count": 4,
+            "firstTick": 210
+          },
+          {
+            "intervals": [-3, -5, 8],
+            "gaps": [6, 6, 6],
+            "count": 4,
+            "firstTick": 216
+          },
+          {
+            "intervals": [-5, 8, -3],
+            "gaps": [6, 6, 6],
+            "count": 4,
+            "firstTick": 222
+          },
+          {
+            "intervals": [2, 2, -2],
+            "gaps": [6, 6, 18],
+            "count": 3,
+            "firstTick": 564
+          },
+          {
+            "intervals": [-2, -1, 5],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 270
+          },
+          {
+            "intervals": [-1, 5, -7],
+            "gaps": [6, 6, 24],
+            "count": 2,
+            "firstTick": 276
+          },
+          {
+            "intervals": [5, -7, 2],
+            "gaps": [6, 24, 6],
+            "count": 2,
+            "firstTick": 282
+          },
+          {
+            "intervals": [1, 2, 2],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 480
+          },
+          {
+            "intervals": [2, 2, 1],
+            "gaps": [12, 12, 6],
+            "count": 2,
+            "firstTick": 492
+          },
+          {
+            "intervals": [2, 1, 2],
+            "gaps": [12, 6, 6],
+            "count": 2,
+            "firstTick": 504
+          },
+          {
+            "intervals": [1, 2, -2],
+            "gaps": [6, 6, 18],
+            "count": 2,
+            "firstTick": 516
+          },
+          {
+            "intervals": [2, -2, -1],
+            "gaps": [6, 18, 6],
+            "count": 2,
+            "firstTick": 522
+          },
+          {
+            "intervals": [-2, -1, 1],
+            "gaps": [18, 6, 12],
+            "count": 2,
+            "firstTick": 528
+          },
+          {
+            "intervals": [-1, 1, 2],
+            "gaps": [6, 12, 6],
+            "count": 2,
+            "firstTick": 546
+          },
+          {
+            "intervals": [1, 2, 2],
+            "gaps": [12, 6, 6],
+            "count": 2,
+            "firstTick": 552
+          },
+          {
+            "intervals": [2, -2, -2],
+            "gaps": [6, 18, 6],
+            "count": 2,
+            "firstTick": 570
+          },
+          {
+            "intervals": [-2, -2, 2],
+            "gaps": [18, 6, 12],
+            "count": 2,
+            "firstTick": 576
+          },
+          {
+            "intervals": [-2, 2, 2],
+            "gaps": [6, 12, 6],
+            "count": 2,
+            "firstTick": 594
+          }
+        ]
+      },
+      "lower": {
+        "attacks": 210,
+        "distinct": 47,
+        "repeated": [
+          {
+            "intervals": [3, 4, -4],
+            "gaps": [6, 6, 6],
+            "count": 32,
+            "firstTick": 0
+          },
+          {
+            "intervals": [4, -4, -3],
+            "gaps": [6, 6, 6],
+            "count": 24,
+            "firstTick": 6
+          },
+          {
+            "intervals": [-4, -3, 3],
+            "gaps": [6, 6, 6],
+            "count": 16,
+            "firstTick": 12
+          },
+          {
+            "intervals": [-3, 3, 4],
+            "gaps": [6, 6, 6],
+            "count": 16,
+            "firstTick": 18
+          },
+          {
+            "intervals": [-5, 3, 4],
+            "gaps": [6, 6, 6],
+            "count": 8,
+            "firstTick": 138
+          },
+          {
+            "intervals": [4, 3, -3],
+            "gaps": [6, 6, 6],
+            "count": 8,
+            "firstTick": 480
+          },
+          {
+            "intervals": [-4, -3, 5],
+            "gaps": [6, 6, 6],
+            "count": 6,
+            "firstTick": 108
+          },
+          {
+            "intervals": [-3, 5, 3],
+            "gaps": [6, 6, 6],
+            "count": 6,
+            "firstTick": 114
+          },
+          {
+            "intervals": [5, 3, -3],
+            "gaps": [6, 6, 6],
+            "count": 6,
+            "firstTick": 120
+          },
+          {
+            "intervals": [3, -3, -5],
+            "gaps": [6, 6, 6],
+            "count": 6,
+            "firstTick": 126
+          },
+          {
+            "intervals": [-3, -5, 3],
+            "gaps": [6, 6, 6],
+            "count": 6,
+            "firstTick": 132
+          },
+          {
+            "intervals": [4, -4, -7],
+            "gaps": [6, 6, 6],
+            "count": 5,
+            "firstTick": 198
+          },
+          {
+            "intervals": [-4, -7, 4],
+            "gaps": [6, 6, 6],
+            "count": 5,
+            "firstTick": 204
+          },
+          {
+            "intervals": [1, 3, 4],
+            "gaps": [6, 6, 6],
+            "count": 5,
+            "firstTick": 234
+          },
+          {
+            "intervals": [-7, 4, -5],
+            "gaps": [6, 6, 6],
+            "count": 4,
+            "firstTick": 210
+          },
+          {
+            "intervals": [4, -5, 4],
+            "gaps": [6, 6, 6],
+            "count": 4,
+            "firstTick": 216
+          },
+          {
+            "intervals": [-5, 4, 1],
+            "gaps": [6, 6, 6],
+            "count": 4,
+            "firstTick": 222
+          },
+          {
+            "intervals": [4, 1, 3],
+            "gaps": [6, 6, 6],
+            "count": 4,
+            "firstTick": 228
+          },
+          {
+            "intervals": [3, -3, 1],
+            "gaps": [6, 6, 6],
+            "count": 3,
+            "firstTick": 630
+          },
+          {
+            "intervals": [3, -3, -6],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 486
+          },
+          {
+            "intervals": [-3, -6, 6],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 492
+          },
+          {
+            "intervals": [-6, 6, 3],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 498
+          },
+          {
+            "intervals": [6, 3, -3],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 504
+          },
+          {
+            "intervals": [3, -3, -7],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 510
+          },
+          {
+            "intervals": [-3, -7, 3],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 516
+          },
+          {
+            "intervals": [-7, 3, 4],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 522
+          },
+          {
+            "intervals": [4, -4, -5],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 558
+          },
+          {
+            "intervals": [-4, -5, 3],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 564
+          },
+          {
+            "intervals": [-3, 1, 4],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 636
+          },
+          {
+            "intervals": [1, 4, 3],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 642
+          }
+        ]
+      }
+    },
+    {
+      "id": "chopin-waltz-am",
+      "sha256": "07c809a6d0f4bab8c6a3f11a10694087c8ecc8bd421e9ee0977cd17339a06613",
+      "ppq": 60,
+      "format": "mxl",
+      "level": 3,
+      "upper": {
+        "attacks": 236,
+        "distinct": 115,
+        "repeated": [
+          {
+            "intervals": [2, 1, 0],
+            "gaps": [6, 6, 12],
+            "count": 7,
+            "firstTick": 60
+          },
+          {
+            "intervals": [1, 0, 2],
+            "gaps": [6, 12, 12],
+            "count": 7,
+            "firstTick": 90
+          },
+          {
+            "intervals": [0, 2, 2],
+            "gaps": [12, 12, 6],
+            "count": 7,
+            "firstTick": 120
+          },
+          {
+            "intervals": [2, 2, 1],
+            "gaps": [12, 6, 6],
+            "count": 7,
+            "firstTick": 180
+          },
+          {
+            "intervals": [-6, 1, 2],
+            "gaps": [24, 6, 6],
+            "count": 7,
+            "firstTick": 300
+          },
+          {
+            "intervals": [-2, -2, -1],
+            "gaps": [6, 6, 6],
+            "count": 7,
+            "firstTick": 510
+          },
+          {
+            "intervals": [2, 1, -6],
+            "gaps": [6, 6, 24],
+            "count": 6,
+            "firstTick": 240
+          },
+          {
+            "intervals": [1, -6, 1],
+            "gaps": [6, 24, 6],
+            "count": 6,
+            "firstTick": 270
+          },
+          {
+            "intervals": [1, 2, 7],
+            "gaps": [6, 6, 6],
+            "count": 6,
+            "firstTick": 420
+          },
+          {
+            "intervals": [2, 7, -2],
+            "gaps": [6, 6, 6],
+            "count": 6,
+            "firstTick": 450
+          },
+          {
+            "intervals": [5, 2, 1],
+            "gaps": [12, 6, 6],
+            "count": 4,
+            "firstTick": 0
+          },
+          {
+            "intervals": [7, -2, -2],
+            "gaps": [6, 6, 6],
+            "count": 4,
+            "firstTick": 480
+          },
+          {
+            "intervals": [-2, -1, -1],
+            "gaps": [6, 6, 6],
+            "count": 4,
+            "firstTick": 540
+          },
+          {
+            "intervals": [-1, -1, 1],
+            "gaps": [6, 6, 6],
+            "count": 4,
+            "firstTick": 570
+          },
+          {
+            "intervals": [-2, -8, 1],
+            "gaps": [6, 6, 6],
+            "count": 3,
+            "firstTick": 1230
+          },
+          {
+            "intervals": [-2, -1, -2],
+            "gaps": [6, 6, 6],
+            "count": 3,
+            "firstTick": 5940
+          },
+          {
+            "intervals": [-1, 1, -7],
+            "gaps": [6, 6, 24],
+            "count": 2,
+            "firstTick": 600
+          },
+          {
+            "intervals": [1, -7, 2],
+            "gaps": [6, 24, 6],
+            "count": 2,
+            "firstTick": 630
+          },
+          {
+            "intervals": [-7, 2, 1],
+            "gaps": [24, 6, 6],
+            "count": 2,
+            "firstTick": 660
+          },
+          {
+            "intervals": [7, -2, -8],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 1200
+          },
+          {
+            "intervals": [-8, 1, -8],
+            "gaps": [6, 6, 24],
+            "count": 2,
+            "firstTick": 1260
+          },
+          {
+            "intervals": [1, -8, 5],
+            "gaps": [6, 24, 12],
+            "count": 2,
+            "firstTick": 1290
+          },
+          {
+            "intervals": [-8, 5, 2],
+            "gaps": [24, 12, 6],
+            "count": 2,
+            "firstTick": 1320
+          },
+          {
+            "intervals": [-1, 1, -4],
+            "gaps": [6, 6, 24],
+            "count": 2,
+            "firstTick": 2040
+          },
+          {
+            "intervals": [1, -4, 2],
+            "gaps": [6, 24, 6],
+            "count": 2,
+            "firstTick": 2070
+          },
+          {
+            "intervals": [-4, 2, 2],
+            "gaps": [24, 6, 6],
+            "count": 2,
+            "firstTick": 2100
+          },
+          {
+            "intervals": [2, 2, 0],
+            "gaps": [6, 6, 12],
+            "count": 2,
+            "firstTick": 2220
+          },
+          {
+            "intervals": [2, 0, 1],
+            "gaps": [6, 12, 12],
+            "count": 2,
+            "firstTick": 2250
+          },
+          {
+            "intervals": [0, 1, 2],
+            "gaps": [12, 12, 6],
+            "count": 2,
+            "firstTick": 2280
+          },
+          {
+            "intervals": [1, 2, 2],
+            "gaps": [12, 6, 6],
+            "count": 2,
+            "firstTick": 2340
+          },
+          {
+            "intervals": [1, 7, -9],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 2640
+          },
+          {
+            "intervals": [1, 2, 1],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 3000
+          },
+          {
+            "intervals": [2, 1, -1],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 3030
+          },
+          {
+            "intervals": [-2, -5, 7],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 3120
+          },
+          {
+            "intervals": [-5, 7, -2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 3150
+          },
+          {
+            "intervals": [7, -2, 0],
+            "gaps": [6, 6, 12],
+            "count": 2,
+            "firstTick": 3180
+          },
+          {
+            "intervals": [-2, 0, -1],
+            "gaps": [6, 12, 6],
+            "count": 2,
+            "firstTick": 3210
+          },
+          {
+            "intervals": [0, -1, -4],
+            "gaps": [12, 6, 6],
+            "count": 2,
+            "firstTick": 3240
+          },
+          {
+            "intervals": [2, 1, 4],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 5820
+          },
+          {
+            "intervals": [1, 4, -2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 5850
+          },
+          {
+            "intervals": [4, -2, -2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 5880
+          },
+          {
+            "intervals": [-1, -2, 2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 5970
+          },
+          {
+            "intervals": [-2, 2, -5],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 6000
+          },
+          {
+            "intervals": [2, -5, 1],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 6030
+          },
+          {
+            "intervals": [-5, 1, -3],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 6060
+          },
+          {
+            "intervals": [1, -3, -2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 6090
+          },
+          {
+            "intervals": [-3, -2, -2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 6120
+          },
+          {
+            "intervals": [-2, -2, -6],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 6150
+          },
+          {
+            "intervals": [-2, -6, 10],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 6180
+          },
+          {
+            "intervals": [-6, 10, -2],
+            "gaps": [6, 6, 6],
+            "count": 2,
+            "firstTick": 6210
+          }
+        ]
+      },
+      "lower": {
+        "attacks": 161,
+        "distinct": 45,
+        "repeated": [
+          {
+            "intervals": [12, 0, -7],
+            "gaps": [12, 12, 12],
+            "count": 17,
+            "firstTick": 420
+          },
+          {
+            "intervals": [0, -7, 7],
+            "gaps": [12, 12, 12],
+            "count": 17,
+            "firstTick": 480
+          },
+          {
+            "intervals": [-7, 7, 0],
+            "gaps": [12, 12, 12],
+            "count": 13,
+            "firstTick": 540
+          },
+          {
+            "intervals": [0, -19, 19],
+            "gaps": [12, 12, 12],
+            "count": 9,
+            "firstTick": 120
+          },
+          {
+            "intervals": [-19, 19, 0],
+            "gaps": [12, 12, 12],
+            "count": 9,
+            "firstTick": 180
+          },
+          {
+            "intervals": [19, 0, -14],
+            "gaps": [12, 12, 12],
+            "count": 7,
+            "firstTick": 240
+          },
+          {
+            "intervals": [0, -14, 12],
+            "gaps": [12, 12, 12],
+            "count": 7,
+            "firstTick": 300
+          },
+          {
+            "intervals": [-14, 12, 0],
+            "gaps": [12, 12, 12],
+            "count": 7,
+            "firstTick": 360
+          },
+          {
+            "intervals": [7, 0, -12],
+            "gaps": [12, 12, 12],
+            "count": 6,
+            "firstTick": 3120
+          },
+          {
+            "intervals": [0, -12, 12],
+            "gaps": [12, 12, 12],
+            "count": 6,
+            "firstTick": 3180
+          },
+          {
+            "intervals": [-12, 12, 0],
+            "gaps": [12, 12, 12],
+            "count": 6,
+            "firstTick": 3240
+          },
+          {
+            "intervals": [24, 0, -19],
+            "gaps": [12, 12, 12],
+            "count": 5,
+            "firstTick": 60
+          },
+          {
+            "intervals": [7, 0, -10],
+            "gaps": [12, 12, 12],
+            "count": 4,
+            "firstTick": 600
+          },
+          {
+            "intervals": [0, -10, 12],
+            "gaps": [12, 12, 12],
+            "count": 4,
+            "firstTick": 660
+          },
+          {
+            "intervals": [-10, 12, 0],
+            "gaps": [12, 12, 12],
+            "count": 4,
+            "firstTick": 720
+          },
+          {
+            "intervals": [12, 0, -19],
+            "gaps": [12, 12, 12],
+            "count": 4,
+            "firstTick": 780
+          },
+          {
+            "intervals": [-7, 7, -22],
+            "gaps": [12, 12, 24],
+            "count": 2,
+            "firstTick": 1260
+          },
+          {
+            "intervals": [7, -22, 24],
+            "gaps": [12, 24, 12],
+            "count": 2,
+            "firstTick": 1320
+          },
+          {
+            "intervals": [-22, 24, 0],
+            "gaps": [24, 12, 12],
+            "count": 2,
+            "firstTick": 1380
+          },
+          {
+            "intervals": [0, -17, 12],
+            "gaps": [12, 12, 12],
+            "count": 2,
+            "firstTick": 5520
           }
         ]
       }

@@ -5,6 +5,8 @@ import { readFileSync } from 'node:fs';
 import { op68Contours } from '../src/engine/styles/chorale';
 import { choosePlayableTake, playabilityCost } from '../src/engine/playability';
 import { melodyCost } from '../src/engine/melody';
+import { shapeAccompaniment } from '../src/engine/styles/accompaniment';
+import { phraseEcho } from '../src/engine/styles/phrases';
 import { fitScore } from '../src/components/scoreLayout';
 import { makeNote, makeRest, makeChord } from '../src/engine/durationUtils';
 import assert from 'node:assert/strict';
@@ -112,6 +114,57 @@ describe('Keyboard movement', () => {
   const bar = (trebleNotes: NoteData[], bassNotes: NoteData[] = []): MeasureData =>
     ({ trebleNotes, bassNotes, measureNumber: 1 });
 
+  it('prefers staggered hand shifts to two simultaneous leaps of the same size', () => {
+    const high = line(60, 72, 72);
+    const together = bar(high, line(36, 48, 48));
+    const apart = bar(high, line(36, 36, 48));
+    assert.ok(playabilityCost([together], 1, 120) > playabilityCost([apart], 1, 120));
+  });
+
+  it('leaves room for a bass reply and preserves the second harmony', () => {
+    const meter = getStyleRealizer('pop').timeSignature;
+    const { blueprints } = planMusicalForm(16, 'pop', 2);
+    const hm = generateHarmonicProgression('C', blueprints, 'pop', meter, 2)[1];
+    const bass = line(48, 55, 52, 55, 50, 57, 53, 57);
+    const call = bar([...line(72, 74, 76, 77), makeNote(pitch(76), 'half')], bass);
+    const answer = shapeAccompaniment(call, hm, 'pop', meter, 2);
+    assert.deepEqual(answer.bassNotes, [makeNote(pitch(48), 'half'), ...bass.slice(4)]);
+    assert.equal(answer.trebleNotes, call.trebleNotes);
+    assert.equal(bass.length, 8);
+    const tied = bar(call.trebleNotes, [makeNote(pitch(48), 'eighth', { tie: 'start' }),
+      makeNote(pitch(48), 'eighth', { tie: 'stop' }), ...bass.slice(2)]);
+    assert.equal(shapeAccompaniment(tied, hm, 'pop', meter, 2), tied);
+    for (const blueprint of [blueprints[3], { ...hm.blueprint, handRole: 'lh-melody' as const }]) {
+      assert.equal(shapeAccompaniment(call, { ...hm, blueprint }, 'pop', meter, 2), call);
+    }
+  });
+
+  it('keeps a rocking opening and uses a documented 6/8 answer under moving eighths', () => {
+    const meter = getStyleRealizer('barcarolle').timeSignature;
+    const { blueprints } = planMusicalForm(16, 'barcarolle', 1);
+    const harmony = generateHarmonicProgression('C', blueprints, 'barcarolle', meter, 1);
+    const moving = bar(line(72, 74, 76, 77, 76, 74), line(48, 52, 55, 52, 55, 52));
+    assert.equal(shapeAccompaniment(moving, harmony[0], 'barcarolle', meter, 1), moving);
+    const answer = shapeAccompaniment(moving, harmony[1], 'barcarolle', meter, 1);
+    assert.deepEqual(answer.bassNotes.map(n => n.duration), ['quarter', 'eighth', 'dotted-quarter']);
+    assert.equal(sumDivisions(answer.bassNotes), 36);
+    const { works } = JSON.parse(readFileSync('references/structure.json', 'utf8'));
+    const source = works.find(w => w.id === 'schumann-op68-8');
+    assert.ok(source.measures.some(b => b.complete &&
+      isDeepStrictEqual(b.lower.onsets.map(t => t / source.ppq), [0, 1, 1.5])));
+  });
+
+  it('unfolds a waltz chord only when the melody leaves space', () => {
+    const meter = getStyleRealizer('waltz').timeSignature;
+    const { blueprints } = planMusicalForm(16, 'waltz', 2);
+    const hm = generateHarmonicProgression('C', blueprints, 'waltz', meter, 2)[1];
+    const chord = makeChord([pitch(52), pitch(55)], 'quarter');
+    const held = bar([makeNote(pitch(72), 'dotted-half')], [makeNote(pitch(48), 'quarter'), chord, chord]);
+    const split = shapeAccompaniment(held, hm, 'waltz', meter, 2);
+    assert.deepEqual(split.bassNotes.slice(2), line(52, 55));
+    assert.equal(shapeAccompaniment(held, hm, 'waltz', meter, 1), held);
+  });
+
   it('assesses the melodic hand, allows hooks and resets after a breath', () => {
     const rh = [{ phrasePos: 0, handRole: 'rh-melody' }] as const;
     const repeated = [bar(line(60, 60, 60, 60, 60))];
@@ -188,6 +241,19 @@ describe('Keyboard movement', () => {
 });
 
 describe('Two-bar phrase library', () => {
+  it('recalls a motif fragment before the first cadence without cutting a tie', () => {
+    const { blueprints } = planMusicalForm(16, 'alberti', 2);
+    const meter = getStyleRealizer('alberti').timeSignature;
+    const cells = classicalPhrases.find(p => p.id === 'sincerity')!.cells;
+    const echo = phraseEcho({ cells }, blueprints[2], meter)!;
+    assert.deepEqual(echo.slice(0, 4), cells.slice(0, 4));
+    assert.equal(echo[4].duration, 'half');
+    assert.equal(echo[4].motion, 'chordAnchor');
+    assert.equal(phraseEcho({ cells, answer: echo }, blueprints[2], meter), undefined);
+    assert.equal(phraseEcho({ cells }, blueprints[6], meter), undefined);
+    const tied = bluesPhrases.find(p => p.id === 'ragtime-intro')!.cells;
+    assert.equal(phraseEcho({ cells: tied }, blueprints[2], meter), undefined);
+  });
   const libraries = {
     alberti: classicalPhrases, baroque: baroquePhrases, waltz: waltzPhrases,
     pop: popPhrases, blues: bluesPhrases, barcarolle: barcarollePhrases
