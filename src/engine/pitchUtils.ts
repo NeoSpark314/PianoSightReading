@@ -1,5 +1,4 @@
-import { DifficultyLevel, HarmonicEvent, NoteDuration, NotePitch, ResolvedKeyCenter } from './types';
-export type { NotePitch, NoteDuration };
+import { DifficultyLevel, HarmonicEvent, NotePitch, ResolvedKeyCenter } from './types';
 
 export type ScaleMode = 'natural' | 'harmonic' | 'melodic';
 
@@ -8,8 +7,6 @@ export interface KeyInfo {
   name: string;
   fifths: number;
   isMinor: boolean;
-  tonicStep: NotePitch['step'];
-  tonicAlter: number;
   tonicMidi: number;
   scaleSteps: NotePitch['step'][];
   scaleAlters: number[]; // Natural scale alterations (matches key signature)
@@ -38,8 +35,6 @@ function makeKey(
     name,
     fifths,
     isMinor,
-    tonicStep: scaleSteps[0],
-    tonicAlter: scaleAlters[0],
     tonicMidi,
     scaleSteps,
     scaleAlters,
@@ -188,29 +183,6 @@ export function midiToPitch(
   const chosen = (useFlats ? flatMap : sharpMap)[pc];
   const octave = Math.round((midi - STEP_MIDI_OFFSET[chosen.step] - chosen.alter) / 12) - 1;
   return createPitch(chosen.step, chosen.alter, octave);
-}
-
-export function getDurationQuarterValue(duration: NoteDuration): number {
-  switch (duration) {
-    case 'whole':
-      return 4.0;
-    case 'dotted-half':
-      return 3.0;
-    case 'half':
-      return 2.0;
-    case 'dotted-quarter':
-      return 1.5;
-    case 'quarter':
-      return 1.0;
-    case 'dotted-eighth':
-      return 0.75;
-    case 'eighth':
-      return 0.5;
-    case 'eighth-triplet':
-      return 1 / 3;
-    case 'sixteenth':
-      return 0.25;
-  }
 }
 
 export function getDiatonicScalePitches(

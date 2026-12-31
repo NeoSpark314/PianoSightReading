@@ -1037,7 +1037,6 @@ function realizeClassicalMotifRh(
 export const classicalStyle: StyleRealizer = {
   id: 'alberti',
   displayName: 'Classical Sonatina (Alberti & Inversions)',
-  shortLabel: 'Classical Sonatina',
   titlePrefix: 'Classical Sonatina',
   tempoText: 'Allegretto',
   tempoByDifficulty: { 1: 94, 2: 108, 3: 120 },

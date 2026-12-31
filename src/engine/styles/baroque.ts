@@ -1174,7 +1174,6 @@ function realizeBaroqueCadenceBar(
 export const baroqueStyle: StyleRealizer = {
   id: 'baroque',
   displayName: 'Baroque Two-Part Counterpoint',
-  shortLabel: 'Baroque Counterpoint',
   titlePrefix: 'Two-Part Invention',
   tempoText: 'Allegro moderato',
   tempoByDifficulty: { 1: 82, 2: 96, 3: 108 },

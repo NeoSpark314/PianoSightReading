@@ -566,7 +566,6 @@ describe('Harmonics & Enharmonic Spelling (All 18 Keys)', () => {
       minor7: [0, 3, 7, 10],
       halfDim7: [0, 3, 6, 10],
       sus4: [0, 5, 7],
-      augmented: [0, 4, 8],
       add9: [0, 4, 7, 14]
     };
 

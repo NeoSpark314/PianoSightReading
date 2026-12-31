@@ -18,6 +18,6 @@ export function lengthChoices(preset: LengthPreset, style: StyleType): readonly 
 
 export function resolveBarCount(length: LengthOption, style: ResolvedStyleType): ResolvedBarCount {
   if (typeof length === 'number') return length;
-  const choices = lengthChoices(length === 'random' ? 'standard' : length, style);
+  const choices = lengthChoices(length, style);
   return choices[Math.floor(Math.random() * choices.length)];
 }

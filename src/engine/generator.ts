@@ -21,7 +21,6 @@ import {
 } from './pitchUtils';
 import { planMusicalForm } from './formPlanner';
 import { resolveBarCount } from './lengths';
-export { resolveBarCount } from './lengths';
 import { choosePlayableTake } from './playability';
 import { shapePhrases } from './styles/phraseTexture';
 import { developThemes } from './styles/themes';
@@ -202,7 +201,7 @@ function computePageRanges(
 }
 
 export function generateSightReadingPiece(config: GenerationConfig): GeneratedResult {
-  const difficulty: DifficultyLevel = config.difficulty || 2;
+  const { difficulty } = config;
 
   // Resolve style
   const style: ResolvedStyleType =
@@ -241,7 +240,7 @@ export function generateSightReadingPiece(config: GenerationConfig): GeneratedRe
   );
 
   // Stage 3 & 4: Motif & Coupled Style Realization
-  const tempo = config.tempo || styleRealizer.tempoByDifficulty[difficulty];
+  const tempo = styleRealizer.tempoByDifficulty[difficulty];
   const quarterBpm = timeSignature.name === '6/8' ? tempo * 1.5 : tempo;
   const { measures: structuredMeasures, hasPickup } = choosePlayableTake(() => {
     const realized = styleRealizer.realizePiece(harmonicProgression, timeSignature, keyKey, difficulty);
@@ -285,21 +284,17 @@ export function generateSightReadingPiece(config: GenerationConfig): GeneratedRe
   const titlePrefix = styleRealizer.getTitlePrefix
     ? styleRealizer.getTitlePrefix(timeSignature, barCount)
     : styleRealizer.titlePrefix;
-  const title = config.title || `${titlePrefix} in ${keyInfo.name}`;
+  const title = `${titlePrefix} in ${keyInfo.name}`;
 
   const piece: MusicPiece = {
     title,
     composer: `${formName} · Level ${difficulty}`,
-    style,
     difficulty,
-    formName,
     pedagogicalTags: styleRealizer.pedagogicalTags,
     keyName: keyInfo.name,
     keyFifths: keyInfo.fifths,
-    isMinor: keyInfo.isMinor,
     timeSignature,
     tempo,
-    tempoText: styleRealizer.tempoText,
     measures: expressiveMeasures,
     pageRanges,
     hasPickup

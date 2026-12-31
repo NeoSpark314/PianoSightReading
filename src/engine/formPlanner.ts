@@ -30,7 +30,6 @@ function makeBlueprint(
     sectionId,
     phraseIndex,
     phrasePos,
-    phraseLength: 4,
     motivicRole,
     cadenceType,
     handRole,

@@ -29,7 +29,5 @@ export const ALL_STYLES: ResolvedStyleType[] = [
 ];
 
 export function getStyleRealizer(style: ResolvedStyleType): StyleRealizer {
-  return STYLE_REGISTRY[style] || classicalStyle;
+  return STYLE_REGISTRY[style];
 }
-
-export type { StyleRealizer };

@@ -210,10 +210,6 @@ html, body, #root {
   grid-template-columns: repeat(3, 1fr);
 }
 
-.segmented-control--4 {
-  grid-template-columns: repeat(4, 1fr);
-}
-
 .segment-btn {
   display: flex;
   flex-direction: column;

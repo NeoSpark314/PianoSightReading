@@ -934,7 +934,6 @@ function realizeBluesMotifRh(
 export const bluesJazzStyle: StyleRealizer = {
   id: 'blues',
   displayName: 'Blues / Jazz Swing Etude',
-  shortLabel: 'Blues / Jazz',
   titlePrefix: 'Swing Blues Etude',
   tempoText: 'Moderato swing',
   tempoByDifficulty: { 1: 92, 2: 108, 3: 124 },

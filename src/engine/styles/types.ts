@@ -6,15 +6,9 @@ import {
   TimeSignature
 } from '../types';
 
-export interface StyleRealizeOptions {
-  /** If > 0, prepend a pickup measure of this quarter-beat length and shorten the final bar by the same amount. */
-  pickupQuarterBeats?: number;
-}
-
 export interface StyleRealizer {
   id: ResolvedStyleType;
   displayName: string;
-  shortLabel: string;
   titlePrefix: string;
   tempoText: string;
   tempoByDifficulty: Record<DifficultyLevel, number>;
@@ -30,7 +24,6 @@ export interface StyleRealizer {
     harmonicMeasures: HarmonicMeasure[],
     timeSignature: TimeSignature,
     keyKey: string,
-    difficulty: DifficultyLevel,
-    options?: StyleRealizeOptions
+    difficulty: DifficultyLevel
   ): MeasureData[];
 }
