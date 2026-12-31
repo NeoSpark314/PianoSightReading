@@ -429,6 +429,63 @@ html, body, #root {
 }
 
 /* Edge tap zones (leaves center ~72% unobstructed for scrolling & toolbar toggle) */
+.metronome {
+  position: fixed;
+  left: max(10px, env(safe-area-inset-left));
+  bottom: max(7px, env(safe-area-inset-bottom));
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding: 3px;
+  background: var(--surface-bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 30px;
+  box-shadow: var(--card-shadow);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.metronome button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-primary);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.metronome button[aria-pressed=false] { background: var(--surface-subtle); }
+.metronome button[aria-pressed=true] { color: white; background: var(--accent-brass); }
+.metronome .subdivision { background: var(--surface-subtle); font: 600 0.85rem var(--font-body); }
+.metronome button:disabled { opacity: 0.3; cursor: default; }
+.metronome button:enabled:active { transform: scale(0.94); }
+.metronome output { width: 52px; text-align: center; font-size: 0.85rem; font-weight: 600; }
+.pulse-bpm { display: block; font-size: 0.67rem; font-weight: 400; color: var(--ink-secondary); }
+.metronome [role=alert] {
+  position: absolute;
+  bottom: 100%;
+  padding: 6px;
+  background: var(--surface-bg);
+  font-size: 0.8rem;
+}
+
+/* Keep the scrolling score entirely above the controls on narrow desks. */
+@media (max-width: 1450px) {
+  .sheet-music-container {
+    --pulse-space: calc(56px + max(7px, env(safe-area-inset-bottom)));
+    height: calc(100dvh - var(--pulse-space));
+    min-height: 0;
+    padding-bottom: 8px;
+  }
+  .osmd-paper-sheet { min-height: calc(100dvh - var(--pulse-space) - 24px); }
+  .touch-zone-left, .touch-zone-right { max-height: calc(100dvh - var(--pulse-space) - 4.5rem); }
+}
+
 .touch-zone-left, .touch-zone-right {
   position: fixed;
   top: 4.5rem;

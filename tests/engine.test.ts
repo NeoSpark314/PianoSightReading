@@ -11,6 +11,7 @@ import { developThemes } from '../src/engine/styles/themes';
 import profiles from '../src/engine/styles/profiles.json';
 import { phraseEcho } from '../src/engine/styles/phrases';
 import { fitScore } from '../src/components/scoreLayout';
+import { beatBuffer, Pulse, speeds } from '../src/components/metronomeAudio';
 import { makeNote, makeRest, makeChord } from '../src/engine/durationUtils';
 import assert from 'node:assert/strict';
 import { buildKeyChordPalette, generateHarmonicProgression } from '../src/engine/harmonics';
@@ -550,6 +551,58 @@ describe('Harmonics & Enharmonic Spelling (All 18 Keys)', () => {
         );
       }
     }
+  });
+});
+
+describe('Metronome', () => {
+  function audio() {
+    const starts: number[][] = [], stops: number[] = [];
+    const context = {
+      sampleRate: 48000,
+      currentTime: 0,
+      createBuffer(_channels: number, length: number, rate: number) {
+        const samples = new Float32Array(length);
+        return { duration: length / rate, getChannelData: () => samples };
+      },
+      createBufferSource() {
+        return {
+          connect() {},
+          start(time: number, offset: number) { starts.push([time, offset]); },
+          stop() { stops.push(context.currentTime); }
+        };
+      },
+      async close() {}
+    };
+    return { clock: context, context: context as unknown as AudioContext, starts, stops };
+  }
+
+  it('keeps the written beat length and places quieter subdivisions at equal intervals', () => {
+    const { context } = audio();
+    for (const speed of speeds) for (const clicks of [1, 2, 3] as const) {
+      const bpm = 56 * speed / 100;
+      const buffer = beatBuffer(context, bpm, clicks);
+      assert.ok(Math.abs(buffer.duration - 60 / bpm) < 1 / context.sampleRate);
+      const samples = buffer.getChannelData(0);
+      for (let i = 0; i < clicks; i++) {
+        const start = Math.round(samples.length * i / clicks);
+        const peak = Math.max(...samples.slice(start, start + 1000));
+        assert.ok(i === 0 ? peak > 0.2 : peak > 0.08 && peak < 0.2);
+        assert.equal(samples.slice(start + 2200, Math.round(samples.length * (i+1) / clicks)).some(Boolean), false);
+      }
+    }
+  });
+
+  it('preserves beat phase across tempo and subdivision changes and stops the previous loop', () => {
+    const { context, clock, starts, stops } = audio();
+    const pulse = new Pulse(context);
+    pulse.setTempo(60, 1);
+    clock.currentTime = 3.5;
+    pulse.setTempo(120, 3);
+    clock.currentTime = 4;
+    pulse.setTempo(120, 2);
+    pulse.close();
+    assert.deepEqual(starts, [[0, 0], [3.5, 0.25], [4, 0.25]]);
+    assert.deepEqual(stops, [3.5, 4, 4]);
   });
 });
 

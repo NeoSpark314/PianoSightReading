@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { OpenSheetMusicDisplay } from 'opensheetmusicdisplay';
 import { fitScore } from './scoreLayout';
+import { Metronome } from './Metronome';
 import type { PageRange } from '../engine/types';
 import { GeneratedResult } from '../engine/generator';
 import {
@@ -337,6 +338,7 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
   // 8. Keyboard navigation shortcuts
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === ' ' && e.target instanceof HTMLButtonElement) return;
       if (e.key === 'ArrowRight' || e.key === ' ') {
         e.preventDefault();
         triggerRightAction();
@@ -388,6 +390,8 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
   };
 
   return (
+    <>
+    <Metronome piece={currentPieceResult.piece} />
     <div
       ref={scrollContainerRef}
       className="sheet-music-container"
@@ -513,5 +517,6 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
         )}
       </div>
     </div>
+    </>
   );
 };
