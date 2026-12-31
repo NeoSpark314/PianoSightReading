@@ -1,8 +1,18 @@
-import React, { useMemo, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { GenerationConfig, LengthOption } from './engine/types';
 import { generateSightReadingPiece, GeneratedResult } from './engine/generator';
 import { SettingsScreen } from './components/SettingsScreen';
-import { ReadingView } from './components/ReadingView';
+
+// The notation library is most of the app, so the start screen does not wait for it.
+const loadReadingView = () => import('./components/ReadingView');
+const ReadingView = lazy(() => loadReadingView().then(
+  module => ({ default: module.ReadingView }),
+  () => {
+    // The file is gone after a new deployment. Reloading finds the current one.
+    window.location.reload();
+    return new Promise<never>(() => {});
+  }
+));
 
 const STORAGE_KEY = 'piano_sight_reading_config';
 
@@ -41,6 +51,14 @@ export const App: React.FC = () => {
 
   const [history, setHistory] = useState<GeneratedResult[]>([]);
   const [historyIndex, setHistoryIndex] = useState<number>(0);
+
+  // Fetch it once the start screen is up, ready for the first tap.
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      loadReadingView().catch(() => {});
+    }, 200);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const nearbyPieces = useMemo(
     () => [historyIndex + 1, historyIndex - 1].flatMap(index => history[index] ?? []),
@@ -99,14 +117,16 @@ export const App: React.FC = () => {
           onStartReading={handleStartReading}
         />
       ) : (
-        <ReadingView
-          currentPieceResult={history[historyIndex]}
-          nearbyPieces={nearbyPieces}
-          onGenerateNext={handleGenerateNext}
-          onGeneratePrev={handleGeneratePrev}
-          onExit={handleExit}
-          historyIndex={historyIndex}
-        />
+        <Suspense fallback={<div className="sheet-music-container" />}>
+          <ReadingView
+            currentPieceResult={history[historyIndex]}
+            nearbyPieces={nearbyPieces}
+            onGenerateNext={handleGenerateNext}
+            onGeneratePrev={handleGeneratePrev}
+            onExit={handleExit}
+            historyIndex={historyIndex}
+          />
+        </Suspense>
       )}
     </div>
   );
