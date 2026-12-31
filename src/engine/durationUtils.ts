@@ -31,10 +31,6 @@ export function getExpectedMeasureDivisions(timeSignature: TimeSignature): numbe
   return Math.round(getExpectedMeasureQuarterBeats(timeSignature) * DIVISIONS_PER_QUARTER);
 }
 
-export function sumQuarterBeats(notes: NoteData[]): number {
-  return notes.reduce((sum, n) => sum + DURATION_SPECS[n.duration].quarterBeats, 0);
-}
-
 export function sumDivisions(notes: NoteData[]): number {
   return notes.reduce((sum, n) => sum + DURATION_SPECS[n.duration].divisions, 0);
 }
@@ -112,14 +108,10 @@ export function makeChord(
  * with proper MusicXML tuplet start/stop markers.
  */
 export function makeTriplet(
-  pitches: [NotePitch, NotePitch, NotePitch],
-  opts?: { firstArticulation?: ArticulationType[] }
+  pitches: [NotePitch, NotePitch, NotePitch]
 ): NoteData[] {
   return [
-    makeNote(pitches[0], 'eighth-triplet', {
-      tuplet: 'start',
-      articulations: opts?.firstArticulation
-    }),
+    makeNote(pitches[0], 'eighth-triplet', { tuplet: 'start' }),
     makeNote(pitches[1], 'eighth-triplet'),
     makeNote(pitches[2], 'eighth-triplet', { tuplet: 'stop' })
   ];
@@ -163,19 +155,18 @@ export function getDurationForQuarterBeats(qb: number): NoteDuration | null {
  */
 export function makeSustainedDuration(
   pitches: NotePitch[],
-  quarterBeats: number,
-  opts?: { articulations?: ArticulationType[] }
+  quarterBeats: number
 ): NoteData[] {
   const exact = getDurationForQuarterBeats(quarterBeats);
   if (exact) {
-    return [pitches.length > 1 ? makeChord(pitches, exact, opts) : makeNote(pitches[0], exact, opts)];
+    return [pitches.length > 1 ? makeChord(pitches, exact) : makeNote(pitches[0], exact)];
   }
   // Handle 2.5 quarter beats (e.g., 6/8 shortened by 1 eighth pickup -> dotted-quarter tied to quarter)
   if (Math.abs(quarterBeats - 2.5) < 1e-6) {
     const first =
       pitches.length > 1
-        ? makeChord(pitches, 'dotted-quarter', { tie: 'start', articulations: opts?.articulations })
-        : makeNote(pitches[0], 'dotted-quarter', { tie: 'start', articulations: opts?.articulations });
+        ? makeChord(pitches, 'dotted-quarter', { tie: 'start' })
+        : makeNote(pitches[0], 'dotted-quarter', { tie: 'start' });
     const second =
       pitches.length > 1
         ? makeChord(pitches, 'quarter', { tie: 'stop' })
@@ -186,8 +177,8 @@ export function makeSustainedDuration(
   if (Math.abs(quarterBeats - 3.5) < 1e-6) {
     const first =
       pitches.length > 1
-        ? makeChord(pitches, 'half', { tie: 'start', articulations: opts?.articulations })
-        : makeNote(pitches[0], 'half', { tie: 'start', articulations: opts?.articulations });
+        ? makeChord(pitches, 'half', { tie: 'start' })
+        : makeNote(pitches[0], 'half', { tie: 'start' });
     const second =
       pitches.length > 1
         ? makeChord(pitches, 'dotted-quarter', { tie: 'stop' })
@@ -195,5 +186,5 @@ export function makeSustainedDuration(
     return [first, second];
   }
   // Fallback
-  return [pitches.length > 1 ? makeChord(pitches, 'half', opts) : makeNote(pitches[0], 'half', opts)];
+  return [pitches.length > 1 ? makeChord(pitches, 'half') : makeNote(pitches[0], 'half')];
 }

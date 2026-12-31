@@ -1,5 +1,4 @@
 import {
-  ArticulationType,
   DifficultyLevel,
   HarmonicEvent,
   HarmonicMeasure,
@@ -17,21 +16,19 @@ import { getClosestChordTone, stepScaleForEvent } from '../pitchUtils';
 
 function makeRh(
   satb: SATBVoicing,
-  duration: NoteDuration,
-  opts?: { articulations?: ArticulationType[] }
+  duration: NoteDuration
 ): NoteData {
-  return makeChord([satb.alto, satb.soprano], duration, opts);
+  return makeChord([satb.alto, satb.soprano], duration);
 }
 
 function makeLh(
   satb: SATBVoicing,
   duration: NoteDuration,
-  difficulty: DifficultyLevel,
-  opts?: { articulations?: ArticulationType[] }
+  difficulty: DifficultyLevel
 ): NoteData {
   return difficulty === 1
-    ? makeNote(satb.bass, duration, opts)
-    : makeChord([satb.bass, satb.tenor], duration, opts);
+    ? makeNote(satb.bass, duration)
+    : makeChord([satb.bass, satb.tenor], duration);
 }
 
 function safeSopranoStep(
@@ -114,7 +111,6 @@ export const op68Contours = {
 export const choraleStyle: StyleRealizer = {
   id: 'chorale',
   displayName: 'Chorale (4-Part Voice Leading)',
-  shortLabel: 'Chorale Harmony',
   titlePrefix: 'Sacred Chorale',
   tempoText: 'Andante religioso',
   tempoByDifficulty: { 1: 66, 2: 74, 3: 82 },

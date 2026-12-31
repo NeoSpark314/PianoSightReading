@@ -10,6 +10,7 @@ import { shapePhrases } from '../src/engine/styles/phraseTexture';
 import { developThemes } from '../src/engine/styles/themes';
 import profiles from '../src/engine/styles/profiles.json';
 import { phraseEcho } from '../src/engine/styles/phrases';
+import { readSettings } from '../src/savedSettings';
 import { fitScore } from '../src/components/scoreLayout';
 import { beatBuffer, Pulse, speeds } from '../src/components/metronomeAudio';
 import { makeNote, makeRest, makeChord } from '../src/engine/durationUtils';
@@ -72,6 +73,32 @@ function assertNoHandCollision(m: MeasureData, ctx: string): void {
     );
   }
 }
+
+describe('Saved settings', () => {
+  const defaults = { style: 'random', keyCenter: 'random', length: 'standard', difficulty: 2 };
+
+  it('restores a valid choice', () => {
+    const chosen = { style: 'waltz', keyCenter: 'F#m', length: 'short', difficulty: 3 };
+    assert.deepEqual(readSettings(JSON.stringify(chosen)), chosen);
+  });
+
+  it('replaces choices this version does not offer', () => {
+    const outdated = { style: 'tango', keyCenter: 'H', length: 'epic', difficulty: 4, tempo: 90 };
+    assert.deepEqual(readSettings(JSON.stringify(outdated)), defaults);
+    assert.deepEqual(readSettings(JSON.stringify({ style: 'constructor' })), defaults);
+  });
+
+  it('converts lengths saved as a number of bars', () => {
+    const lengths = [8, 16, 32].map(length => readSettings(JSON.stringify({ length })).length);
+    assert.deepEqual(lengths, ['short', 'standard', 'extended']);
+  });
+
+  it('falls back to the defaults when nothing usable is saved', () => {
+    for (const saved of [null, '', 'null', '{broken', '[]', '7']) {
+      assert.deepEqual(readSettings(saved), defaults, String(saved));
+    }
+  });
+});
 
 describe('Responsive score layout', () => {
   it('ends a hairpin on the preceding staff before a new system starts with p or mp', () => {
@@ -534,7 +561,6 @@ describe('Harmonics & Enharmonic Spelling (All 18 Keys)', () => {
       major: [0, 4, 7],
       minor: [0, 3, 7],
       diminished: [0, 3, 6],
-      augmented: [0, 4, 8],
       dominant7: [0, 4, 7, 10],
       major7: [0, 4, 7, 11],
       minor7: [0, 3, 7, 10],

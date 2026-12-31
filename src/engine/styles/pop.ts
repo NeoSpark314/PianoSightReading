@@ -941,7 +941,6 @@ function realizePopMotifRh(
 export const popStyle: StyleRealizer = {
   id: 'pop',
   displayName: 'Modern Pop / Piano Ballad',
-  shortLabel: 'Pop / Ballad',
   titlePrefix: 'Modern Piano Ballad',
   tempoText: 'Moderato con moto',
   tempoByDifficulty: { 1: 84, 2: 94, 3: 106 },

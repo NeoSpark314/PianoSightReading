@@ -1,6 +1,7 @@
 import React, { lazy, Suspense, useEffect, useMemo, useState } from 'react';
-import { GenerationConfig, LengthOption } from './engine/types';
+import { GenerationConfig } from './engine/types';
 import { generateSightReadingPiece, GeneratedResult } from './engine/generator';
+import { readSettings } from './savedSettings';
 import { SettingsScreen } from './components/SettingsScreen';
 
 // The notation library is most of the app, so the start screen does not wait for it.
@@ -16,37 +17,17 @@ const ReadingView = lazy(() => loadReadingView().then(
 
 const STORAGE_KEY = 'piano_sight_reading_config';
 
-const DEFAULT_CONFIG: GenerationConfig = {
-  style: 'random',
-  keyCenter: 'random',
-  length: 'standard',
-  difficulty: 2
-};
-
-function normalizeLength(raw: unknown): LengthOption {
-  if (raw === 'short' || raw === 8) return 'short';
-  if (raw === 'extended' || raw === 24 || raw === 28 || raw === 32 || raw === 36) return 'extended';
-  return 'standard';
-}
-
 export const App: React.FC = () => {
   const [viewMode, setViewMode] = useState<'settings' | 'reading'>('settings');
 
   const [config, setConfig] = useState<GenerationConfig>(() => {
+    let saved: string | null = null;
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        return {
-          ...DEFAULT_CONFIG,
-          ...parsed,
-          length: normalizeLength(parsed.length)
-        };
-      }
+      saved = localStorage.getItem(STORAGE_KEY);
     } catch (err) {
       console.warn('Could not read saved settings from localStorage:', err);
     }
-    return DEFAULT_CONFIG;
+    return readSettings(saved);
   });
 
   const [history, setHistory] = useState<GeneratedResult[]>([]);

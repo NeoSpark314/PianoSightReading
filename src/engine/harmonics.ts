@@ -71,13 +71,6 @@ function buildChord(
         [6, 4]
       ];
       break;
-    case 'augmented':
-      chordStructure = [
-        [0, 0],
-        [4, 2],
-        [8, 4]
-      ];
-      break;
     case 'dominant7':
       chordStructure = [
         [0, 0],
@@ -149,8 +142,7 @@ function buildChord(
     rootAlter,
     quality,
     pitches,
-    bassPitch,
-    inversion
+    bassPitch
   };
 }
 
@@ -178,7 +170,6 @@ export function buildKeyChordPalette(keyKey: string): Record<string, ChordDefini
       ii7: buildChord(`${r(1)}m7`, s[1], a[1], 'minor7', 3),
       'V/V': buildChord(`${r(1)}7`, s[1], a[1], 'dominant7', 3),
       iii: buildChord(`${r(2)}m`, s[2], a[2], 'minor', 3),
-      iii6: buildChord(`${r(2)}m/3`, s[2], a[2], 'minor', 3, 1),
       'V/vi': buildChord(`${r(2)}7`, s[2], a[2], 'dominant7', 3),
       IV: buildChord(`${r(3)}maj`, s[3], a[3], 'major', 3),
       IVmaj7: buildChord(`${r(3)}maj7`, s[3], a[3], 'major7', 3),
@@ -208,7 +199,6 @@ export function buildKeyChordPalette(keyKey: string): Record<string, ChordDefini
     ii7: buildChord(`${r(1)}m7b5`, s[1], a[1], 'halfDim7', 3),
     'V/V': buildChord(`${r(1)}7`, s[1], a[1], 'dominant7', 3),
     III: buildChord(`${r(2)}maj`, s[2], a[2], 'major', 3),
-    III6: buildChord(`${r(2)}maj/3`, s[2], a[2], 'major', 3, 1),
     iv: buildChord(`${r(3)}m`, s[3], a[3], 'minor', 3),
     iv7: buildChord(`${r(3)}m7`, s[3], a[3], 'minor7', 3),
     V: buildChord(`${r(4)}maj`, s[4], a[4], 'major', 3),
@@ -934,16 +924,15 @@ export function generateHarmonicProgression(
     if (parts.length === 2 && measureBeats >= 2.0) {
       // Split measure into two harmonic regions
       const firstHalf = timeSignature.name === '3/4' ? 2.0 : measureBeats / 2;
-      const secondHalf = measureBeats - firstHalf;
       const c1 = palette[parts[0]] || fallbackChord;
       const c2 = palette[parts[1]] || fallbackChord;
       events.push(
-        { chord: c1, functionName: parts[0], beatStart: 0, durationBeats: firstHalf },
-        { chord: c2, functionName: parts[1], beatStart: firstHalf, durationBeats: secondHalf }
+        { chord: c1, functionName: parts[0], beatStart: 0 },
+        { chord: c2, functionName: parts[1], beatStart: firstHalf }
       );
     } else {
       const c = palette[parts[0]] || fallbackChord;
-      events.push({ chord: c, functionName: parts[0], beatStart: 0, durationBeats: measureBeats });
+      events.push({ chord: c, functionName: parts[0], beatStart: 0 });
     }
 
     return {

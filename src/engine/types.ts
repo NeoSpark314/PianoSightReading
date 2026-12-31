@@ -37,7 +37,7 @@ export type ResolvedKeyCenter = Exclude<KeyCenter, 'random'>;
 
 export type LengthPreset = 'short' | 'standard' | 'extended';
 export type ResolvedBarCount = 8 | 12 | 16 | 20 | 24 | 28 | 32 | 36;
-export type LengthOption = LengthPreset | ResolvedBarCount | 'random';
+export type LengthOption = LengthPreset | ResolvedBarCount;
 
 export type TimeSignature = {
   beats: number;
@@ -76,8 +76,6 @@ export interface NoteData {
   slurStart?: boolean;
   slurStop?: boolean;
   articulations?: ArticulationType[];
-  dynamic?: string; // 'pp', 'p', 'mp', 'mf', 'f'
-  fingering?: number;
   beam?: Array<{ number: number; value: 'begin' | 'continue' | 'end' }>;
 }
 
@@ -85,7 +83,6 @@ export type ChordQuality =
   | 'major'
   | 'minor'
   | 'diminished'
-  | 'augmented'
   | 'dominant7'
   | 'major7'
   | 'minor7'
@@ -101,7 +98,6 @@ export interface ChordDefinition {
   quality: ChordQuality;
   pitches: NotePitch[]; // 3-4 chord tones in reference octave
   bassPitch?: NotePitch; // Optional specific bass tone for inversions
-  inversion?: 0 | 1 | 2 | 3;
 }
 
 export type SectionId = 'A' | 'B' | "A'" | "A''";
@@ -114,7 +110,7 @@ export type MotivicRole =
   | 'cadence'
   | 'contrast';
 
-export type CadenceType = 'none' | 'half' | 'deceptive' | 'authentic' | 'plagal';
+export type CadenceType = 'none' | 'half' | 'authentic';
 
 export type HandRole = 'rh-melody' | 'lh-melody' | 'contrapuntal' | 'homophonic';
 
@@ -123,7 +119,6 @@ export interface MeasureBlueprint {
   sectionId: SectionId;
   phraseIndex: number;
   phrasePos: number; // 0..3 within a 4-bar phrase
-  phraseLength: number;
   motivicRole: MotivicRole;
   cadenceType: CadenceType;
   handRole: HandRole;
@@ -135,7 +130,6 @@ export interface HarmonicEvent {
   chord: ChordDefinition;
   functionName: string; // e.g. "I", "ii6", "V7", "V/V", "V/III"
   beatStart: number; // Quarter-beat offset from start of measure
-  durationBeats: number; // Length in quarter beats
 }
 
 export interface HarmonicMeasure {
@@ -158,7 +152,6 @@ export interface MeasureData {
   tempoMarker?: string; // e.g. 'Allegretto', 'Andante'
   expressionText?: string; // e.g. 'rit.', 'cantabile', 'espressivo', 'a tempo'
   pedal?: 'start' | 'stop' | 'change';
-  systemBreak?: boolean;
 }
 
 export interface PageRange {
@@ -170,24 +163,18 @@ export interface GenerationConfig {
   style: StyleType;
   keyCenter: KeyCenter;
   length: LengthOption;
-  difficulty?: DifficultyLevel;
-  tempo?: number;
-  title?: string;
+  difficulty: DifficultyLevel;
 }
 
 export interface MusicPiece {
   title: string;
   composer: string;
-  style: ResolvedStyleType;
   difficulty: DifficultyLevel;
-  formName: string;
   pedagogicalTags: string[];
   keyName: string;
   keyFifths: number; // Number of sharps (+ve) or flats (-ve)
-  isMinor: boolean;
   timeSignature: TimeSignature;
   tempo: number;
-  tempoText: string;
   measures: MeasureData[];
   /** Safe page boundaries. The reader can combine ranges when the whole score fits. */
   pageRanges: PageRange[];

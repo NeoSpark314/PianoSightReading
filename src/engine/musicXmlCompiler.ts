@@ -385,10 +385,6 @@ export function compileMusicXml(piece: MusicPiece): string {
     const implicitAttr = measure.isPickup ? ' implicit="yes"' : '';
     xml += `    <measure number="${measure.measureNumber}"${implicitAttr}>\n`;
 
-    if (measure.systemBreak && !isFirst) {
-      xml += '      <print new-system="yes"/>\n';
-    }
-
     // Measure attributes (First measure setup)
     if (isFirst) {
       xml += '      <attributes>\n';

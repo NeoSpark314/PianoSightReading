@@ -717,7 +717,6 @@ function realizeWaltzMotifRh(
 export const waltzStyle: StyleRealizer = {
   id: 'waltz',
   displayName: 'Romantic Waltz (3/4 Oom-Pah-Pah)',
-  shortLabel: 'Romantic Waltz',
   titlePrefix: 'Lyrical Waltz',
   tempoText: 'Tempo di Valse',
   tempoByDifficulty: { 1: 100, 2: 116, 3: 130 },

@@ -47,9 +47,8 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   onChangeConfig,
   onStartReading
 }) => {
-  const currentDifficulty: DifficultyLevel = config.difficulty || 2;
   const activeDifficultyMeta =
-    DIFFICULTY_OPTIONS.find(d => d.level === currentDifficulty) || DIFFICULTY_OPTIONS[1];
+    DIFFICULTY_OPTIONS.find(d => d.level === config.difficulty) || DIFFICULTY_OPTIONS[1];
 
   const handleStyleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     onChangeConfig({ ...config, style: e.target.value as StyleType });
@@ -75,13 +74,6 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
     const label = value[0].toUpperCase() + value.slice(1);
     return { value, label, sub: Math.min(...sizes) + '–' + Math.max(...sizes) + ' Bars' };
   });
-
-  const activeLength: 'short' | 'standard' | 'extended' =
-    config.length === 'short' || config.length === 8
-      ? 'short'
-      : config.length === 'extended' || (typeof config.length === 'number' && config.length >= 24)
-        ? 'extended'
-        : 'standard';
 
   return (
     <div className="settings-page">
@@ -150,7 +142,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             aria-label="Difficulty level"
           >
             {DIFFICULTY_OPTIONS.map(opt => {
-              const active = currentDifficulty === opt.level;
+              const active = config.difficulty === opt.level;
               return (
                 <button
                   key={opt.level}
@@ -224,7 +216,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             aria-label="Study length"
           >
             {lengthOptions.map(opt => {
-              const active = activeLength === opt.value;
+              const active = config.length === opt.value;
               return (
                 <button
                   key={opt.value}

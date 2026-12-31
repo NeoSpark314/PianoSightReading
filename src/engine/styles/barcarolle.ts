@@ -764,7 +764,6 @@ function realizeBarcarolleMotifRh(
 export const barcarolleStyle: StyleRealizer = {
   id: 'barcarolle',
   displayName: 'Lyrical 6/8 Barcarolle / Nocturne',
-  shortLabel: '6/8 Barcarolle',
   titlePrefix: 'Barcarolle Nocturne',
   tempoText: 'Andante cantabile',
   tempoByDifficulty: { 1: 48, 2: 56, 3: 64 },
