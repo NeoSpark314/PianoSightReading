@@ -1,8 +1,6 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { OpenSheetMusicDisplay } from 'opensheetmusicdisplay';
-import { fitScore } from './scoreLayout';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { PreparedScore } from './PreparedScore';
 import { Metronome } from './Metronome';
-import type { PageRange } from '../engine/types';
 import { GeneratedResult } from '../engine/generator';
 import {
   ArrowLeft,
@@ -16,11 +14,12 @@ import {
 
 interface ReadingViewProps {
   currentPieceResult: GeneratedResult;
+  /** Pieces one tap away, engraved in advance. */
+  nearbyPieces: GeneratedResult[];
   onGenerateNext: () => void;
   onGeneratePrev: () => void;
   onExit: () => void;
   historyIndex: number;
-  historyCount: number;
 }
 
 const ZOOM_STORAGE_KEY = 'piano_sight_reading_zoom_scale';
@@ -48,23 +47,48 @@ function verticalInsets(element: HTMLElement) {
     parseFloat(css.borderTopWidth) + parseFloat(css.borderBottomWidth);
 }
 
+// Runs one step per idle period, so a tap never waits for more than one.
+function runWhenIdle(steps: (() => void)[]) {
+  let cancelled = false;
+  const next = () => {
+    if (cancelled) return;
+    try {
+      steps.shift()?.();
+    } catch (err) {
+      // The page is engraved again, and any error shown, once it is needed.
+      console.warn('Could not prepare a score:', err);
+    }
+    schedule(50);
+  };
+  // Safari has no requestIdleCallback.
+  const schedule = (delay: number) => {
+    if (steps.length === 0) return;
+    window.setTimeout(() => {
+      if (cancelled) return;
+      if ('requestIdleCallback' in window) window.requestIdleCallback(next, { timeout: 1000 });
+      else next();
+    }, delay);
+  };
+  schedule(300);
+  return () => {
+    cancelled = true;
+  };
+}
+
 export const ReadingView: React.FC<ReadingViewProps> = ({
   currentPieceResult,
+  nearbyPieces,
   onGenerateNext,
   onGeneratePrev,
   onExit,
   historyIndex
 }) => {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const osmdContainerRef = useRef<HTMLDivElement>(null);
-  const osmdInstanceRef = useRef<OpenSheetMusicDisplay | null>(null);
-  const isLoadedRef = useRef<boolean>(false);
+  const engravingRef = useRef<HTMLDivElement>(null);
+  const scoresRef = useRef(new Map<GeneratedResult, PreparedScore>());
+  const cancelPreparationRef = useRef(() => {});
   const isNavigatingRef = useRef<boolean>(false);
   const titleRef = useRef<HTMLElement>(null);
-  const layoutRef = useRef<{
-    width: number; height: number; scale: number; page: number;
-    pages: number;
-  } | null>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   const [leftTouchFlash, setLeftTouchFlash] = useState(false);
@@ -72,165 +96,109 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
   const [isFullscreen, setIsFullscreen] = useState(!!document.fullscreenElement);
   const [showToolbar, setShowToolbar] = useState(true);
   const [zoomScale, setZoomScale] = useState<number>(getInitialZoomScale);
-  const [currentPage, setCurrentPage] = useState<number>(0);
+  const [view, setView] = useState({
+    piece: currentPieceResult, page: 0, pages: currentPieceResult.piece.pageRanges.length
+  });
 
-  const { pageRanges } = currentPieceResult.piece;
-  const [totalPages, setTotalPages] = useState(pageRanges.length);
-  const safePage = Math.min(currentPage, totalPages - 1);
+  // A new piece starts on its first page.
+  const { page: safePage, pages: totalPages } = view.piece === currentPieceResult
+    ? view : { page: 0, pages: currentPieceResult.piece.pageRanges.length };
+  const setCurrentPage = useCallback((page: number) => {
+    setView({ piece: currentPieceResult, page, pages: totalPages });
+  }, [currentPieceResult, totalPages]);
 
   const canGoLeft = safePage > 0 || historyIndex > 0;
   const hasNextPage = safePage < totalPages - 1;
 
-  // Apply responsive layout & page slice on the existing OSMD instance
-  const applyLayoutAndRender = useCallback(
-    (scale: number, pageIdx: number) => {
-      const osmd = osmdInstanceRef.current;
-      const container = osmdContainerRef.current;
-      const viewport = scrollContainerRef.current;
-      const title = titleRef.current;
-      const paper = container?.parentElement;
-      if (!osmd || !container || !viewport || !title || !paper || !isLoadedRef.current) return;
-
-      const width = container.clientWidth;
-      const height = viewport.clientHeight - verticalInsets(viewport) - verticalInsets(paper) - title.offsetHeight;
-      if (width <= 0) return;
-
-      const previous = layoutRef.current;
-      const sameSize = previous && previous.width === width && previous.height === height && previous.scale === scale;
-      if (sameSize && previous.page === pageIdx) return;
-
-      const rules = osmd.EngravingRules;
-      rules.RenderXMeasuresPerLineAkaSystem = width < 560 ? 2 : 0;
-      // Use zero-based indices even for pieces with a pickup.
-      rules.MinMeasureToDrawNumber = 0;
-      rules.MaxMeasureToDrawNumber = 0;
-      const draw = (range: PageRange, zoom: number) => {
-        rules.MinMeasureToDrawIndex = range.startIdx;
-        rules.MaxMeasureToDrawIndex = range.endIdx;
-        const compact = zoom < 0.8 && width >= 560;
-        rules.MinimumDistanceBetweenSystems = compact ? 5 : 7.5;
-        rules.PageBottomMargin = compact ? 1.5 : 3.5;
-        osmd.zoom = zoom;
-        osmd.render();
-        return container.offsetHeight;
-      };
-
-      const { page, pages } = fitScore(pageRanges, width, height, scale, pageIdx, draw,
-        Boolean(sameSize && previous.pages > 1));
-      layoutRef.current = { width, height, scale, page, pages };
-      setTotalPages(pages);
-      if (page !== pageIdx) setCurrentPage(page);
-    },
-    [pageRanges]
-  );
-
-  // 1. Create OSMD instance ONCE on mount and clean up on unmount
-  useEffect(() => {
-    const container = osmdContainerRef.current;
-    if (!container) return;
-
-    const osmd = new OpenSheetMusicDisplay(container, {
-      autoResize: false,
-      drawTitle: false,
-      drawSubtitle: false,
-      drawComposer: false,
-      drawCredits: false,
-      drawPartNames: false,
-      drawMetronomeMarks: true,
-      backend: 'svg',
-      pageFormat: 'Endless',
-      stretchLastSystemLine: false,
-      spacingFactorSoftmax: 8,
-      pageBackgroundColor: '#fdfcf8',
-      defaultFontFamily: "'Playfair Display', Georgia, 'Times New Roman', serif"
-    });
-
-    const rules = osmd.EngravingRules;
-    rules.PageBackgroundColor = '#fdfcf8';
-    rules.DefaultFontFamily = "'Playfair Display', Georgia, 'Times New Roman', serif";
-    rules.PageTopMargin = 2.2;
-    rules.PageBottomMargin = 3.5;
-    rules.PageLeftMargin = 2.2;
-    rules.PageRightMargin = 2.2;
-    rules.TitleTopDistance = 1.8;
-    rules.TitleBottomDistance = 1.5;
-    rules.StaffDistance = 6.5;
-    rules.BetweenStaffDistance = 5.5;
-    // OSMD gates long-slur flattening on the starting tangent alone. A
-    // shallow start with a steep end can otherwise push the bass staff down.
-    rules.SlurHeightFlattenLongSlursCutoffAngle = rules.SlurTangentMinAngle - 1;
-    rules.SlurHeightFlattenLongSlursFactorByWidth = 1.2;
-    rules.MinimumDistanceBetweenSystems = 7.5;
-    rules.MinNoteDistance = 2.2;
-    rules.StretchLastSystemLine = false;
-    rules.LastSystemMaxScalingFactor = 1.4;
-    rules.RenderMeasureNumbersOnlyAtSystemStart = true;
-    rules.MetronomeMarkXShift = 0;
-    rules.MetronomeMarkYShift = -3.2;
-    rules.TempoYSpacing = 1.5;
-
-    osmdInstanceRef.current = osmd;
-
-    return () => {
-      isLoadedRef.current = false;
-      try {
-        osmd.clear();
-      } catch {
-        // Ignore cleanup errors if container is already detached
-      }
-      osmdInstanceRef.current = null;
-    };
+  const getScore = useCallback((piece: GeneratedResult) => {
+    let score = scoresRef.current.get(piece);
+    if (!score) {
+      score = new PreparedScore(piece);
+      scoresRef.current.set(piece, score);
+    }
+    return score;
   }, []);
 
-  // 2. Load new MusicXML whenever the piece changes (resetting to Page 1)
-  useEffect(() => {
-    const osmd = osmdInstanceRef.current;
-    if (!osmd) return;
+  // 1. Put the current page on the stand, then engrave what one tap can reach
+  const showPage = useCallback(() => {
+    const host = engravingRef.current;
+    const viewport = scrollContainerRef.current;
+    const title = titleRef.current;
+    const paper = host?.parentElement;
+    const score = getScore(currentPieceResult);
+    if (!host || !viewport || !title || !paper || !score.ready) return;
 
-    let cancelled = false;
-    isLoadedRef.current = false;
-    layoutRef.current = null;
-    setCurrentPage(0);
+    const width = host.clientWidth;
+    const height = viewport.clientHeight - verticalInsets(viewport) - verticalInsets(paper) - title.offsetHeight;
+    if (width <= 0) return;
+    const size = { width, height, scale: zoomScale };
 
-    osmd
-      .load(currentPieceResult.musicXml)
-      .then(() => {
-        if (cancelled) return;
-        isLoadedRef.current = true;
-        applyLayoutAndRender(zoomScale, 0);
-        if (scrollContainerRef.current) {
-          scrollContainerRef.current.scrollTop = 0;
-        }
-        isNavigatingRef.current = false;
-      })
-      .catch(err => {
-        if (cancelled) return;
-        console.error('Error rendering MusicXML in OSMD:', err);
-        isNavigatingRef.current = false;
+    cancelPreparationRef.current();
+    const { element, page, pages } = score.getPage(safePage, size, host);
+    if (host.firstChild !== element) host.replaceChildren(element);
+    setView(previous => previous.piece === currentPieceResult && previous.page === page && previous.pages === pages
+      ? previous : { piece: currentPieceResult, page, pages });
+
+    const steps: (() => void)[] = [];
+    if (page + 1 < pages) steps.push(() => score.getPage(page + 1, size, host));
+    for (const piece of nearbyPieces) {
+      if (piece === currentPieceResult) continue;
+      steps.push(() => { getScore(piece).loaded.catch(() => {}); });
+      steps.push(() => {
+        const nearby = getScore(piece);
+        if (nearby.ready) nearby.getPage(0, size, host);
       });
+    }
+    cancelPreparationRef.current = runWhenIdle(steps);
+  }, [currentPieceResult, nearbyPieces, zoomScale, safePage, getScore]);
 
+  useLayoutEffect(() => {
+    let cancelled = false;
+    const present = () => {
+      if (cancelled) return;
+      try {
+        showPage();
+      } catch (err) {
+        reportFailure(err);
+      }
+      if (scrollContainerRef.current) {
+        scrollContainerRef.current.scrollTop = 0;
+      }
+      isNavigatingRef.current = false;
+    };
+    const reportFailure = (err: unknown) => {
+      if (cancelled) return;
+      console.error('Error rendering MusicXML in OSMD:', err);
+      isNavigatingRef.current = false;
+    };
+    const score = getScore(currentPieceResult);
+    if (score.ready) present();
+    else score.loaded.then(present, reportFailure);
     return () => {
       cancelled = true;
     };
-    // Intentionally exclude zoomScale so zoom adjustments re-render without reloading XML
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentPieceResult]);
+  }, [currentPieceResult, showPage, getScore]);
 
-  // 3. Re-render when user turns a page or adjusts zoom scale
+  // 2. Forget pieces that are more than one tap away
+  useEffect(() => {
+    for (const piece of scoresRef.current.keys()) {
+      if (piece !== currentPieceResult && !nearbyPieces.includes(piece)) scoresRef.current.delete(piece);
+    }
+  }, [currentPieceResult, nearbyPieces]);
+
+  useEffect(() => () => {
+    cancelPreparationRef.current();
+    scoresRef.current.clear();
+  }, []);
+
+  // 3. Remember the staff size
   useEffect(() => {
     try {
       localStorage.setItem(ZOOM_STORAGE_KEY, String(zoomScale));
     } catch {
       // Ignore storage errors
     }
-    if (isLoadedRef.current) {
-      applyLayoutAndRender(zoomScale, safePage);
-      if (scrollContainerRef.current) {
-        scrollContainerRef.current.scrollTop = 0;
-      }
-      isNavigatingRef.current = false;
-    }
-  }, [zoomScale, safePage, applyLayoutAndRender]);
+  }, [zoomScale]);
 
   // Observe the viewport and title, never the height of the rendered score.
   useEffect(() => {
@@ -240,7 +208,7 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
     let timer: number | undefined;
     const observer = new ResizeObserver(() => {
       window.clearTimeout(timer);
-      timer = window.setTimeout(() => applyLayoutAndRender(zoomScale, safePage), 120);
+      timer = window.setTimeout(showPage, 120);
     });
     observer.observe(viewport);
     observer.observe(title);
@@ -249,7 +217,7 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
       window.clearTimeout(timer);
       observer.disconnect();
     };
-  }, [zoomScale, safePage, applyLayoutAndRender]);
+  }, [showPage]);
 
   // 5. Screen Wake Lock so the tablet stays awake on a music stand
   useEffect(() => {
@@ -312,7 +280,7 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
     } else {
       onGeneratePrev();
     }
-  }, [canGoLeft, safePage, onGeneratePrev]);
+  }, [canGoLeft, safePage, setCurrentPage, onGeneratePrev]);
 
   const triggerRightAction = useCallback(() => {
     if (isNavigatingRef.current) return;
@@ -326,7 +294,7 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
     } else {
       onGenerateNext();
     }
-  }, [hasNextPage, safePage, onGenerateNext]);
+  }, [hasNextPage, safePage, setCurrentPage, onGenerateNext]);
 
   const adjustZoom = useCallback((delta: number) => {
     setZoomScale(prev => {
@@ -505,7 +473,7 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
           </header>
         )}
 
-        <div ref={osmdContainerRef} className="score-engraving" />
+        <div ref={engravingRef} className="score-engraving" />
 
         {totalPages > 1 && (
           <footer className="score-page-footer">

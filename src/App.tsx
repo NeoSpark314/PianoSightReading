@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { GenerationConfig, LengthOption } from './engine/types';
 import { generateSightReadingPiece, GeneratedResult } from './engine/generator';
 import { SettingsScreen } from './components/SettingsScreen';
@@ -42,6 +42,11 @@ export const App: React.FC = () => {
   const [history, setHistory] = useState<GeneratedResult[]>([]);
   const [historyIndex, setHistoryIndex] = useState<number>(0);
 
+  const nearbyPieces = useMemo(
+    () => [historyIndex + 1, historyIndex - 1].flatMap(index => history[index] ?? []),
+    [history, historyIndex]
+  );
+
   const handleConfigChange = (newConfig: GenerationConfig) => {
     setConfig(newConfig);
     try {
@@ -52,8 +57,8 @@ export const App: React.FC = () => {
   };
 
   const handleStartReading = () => {
-    const result = generateSightReadingPiece(config);
-    setHistory([result]);
+    // Stay one piece ahead so that it can be engraved while the pianist reads.
+    setHistory([generateSightReadingPiece(config), generateSightReadingPiece(config)]);
     setHistoryIndex(0);
     setViewMode('reading');
 
@@ -65,13 +70,11 @@ export const App: React.FC = () => {
   };
 
   const handleGenerateNext = () => {
-    if (historyIndex < history.length - 1) {
-      setHistoryIndex(historyIndex + 1);
-    } else {
+    if (historyIndex + 2 >= history.length) {
       const newResult = generateSightReadingPiece(config);
       setHistory(prev => [...prev, newResult]);
-      setHistoryIndex(prev => prev + 1);
     }
+    setHistoryIndex(historyIndex + 1);
   };
 
   const handleGeneratePrev = () => {
@@ -98,11 +101,11 @@ export const App: React.FC = () => {
       ) : (
         <ReadingView
           currentPieceResult={history[historyIndex]}
+          nearbyPieces={nearbyPieces}
           onGenerateNext={handleGenerateNext}
           onGeneratePrev={handleGeneratePrev}
           onExit={handleExit}
           historyIndex={historyIndex}
-          historyCount={history.length}
         />
       )}
     </div>
