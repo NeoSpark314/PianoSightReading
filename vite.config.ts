@@ -1,7 +1,18 @@
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+
+// The commit being built, shown on the start screen. Building it again gives the same files.
+const readCommit = () => {
+  try {
+    const [id, date] = execFileSync('git', ['log', '-1', '--format=%H %cI'], { encoding: 'utf8' }).trim().split(' ');
+    return { id, date };
+  } catch {
+    return null; // Built without git, for example from a downloaded archive.
+  }
+};
 
 // Writes sw.js with the list of built files and a version that changes with them.
 const offline = (): Plugin => ({
@@ -26,6 +37,7 @@ const offline = (): Plugin => ({
 export default defineConfig({
   plugins: [react(), offline()],
   base: './', // Ensures relative assets work on GitHub Pages
+  define: { __COMMIT__: JSON.stringify(readCommit()) },
   server: {
     port: 3000,
     open: true

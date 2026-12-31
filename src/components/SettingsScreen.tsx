@@ -14,7 +14,10 @@ interface SettingsScreenProps {
   config: GenerationConfig;
   onChangeConfig: (newConfig: GenerationConfig) => void;
   onStartReading: () => void;
+  updateReady: boolean;
 }
+
+const COMMIT_URL = 'https://github.com/NeoSpark314/PianoSightReading/commit/';
 
 const DIFFICULTY_OPTIONS: {
   level: DifficultyLevel;
@@ -45,7 +48,8 @@ const DIFFICULTY_OPTIONS: {
 export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   config,
   onChangeConfig,
-  onStartReading
+  onStartReading,
+  updateReady
 }) => {
   const activeDifficultyMeta =
     DIFFICULTY_OPTIONS.find(d => d.level === config.difficulty) || DIFFICULTY_OPTIONS[1];
@@ -77,6 +81,12 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
 
   return (
     <div className="settings-page">
+      {updateReady && (
+        <button type="button" onClick={() => window.location.reload()} className="update-notice">
+          New version ready, tap to reload
+        </button>
+      )}
+
       {/* Masthead */}
       <header className="settings-masthead">
         <div className="settings-kicker">
@@ -248,6 +258,16 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           Tap the left or right page margins to turn pages and navigate studies. Tap the center to
           toggle controls.
         </p>
+        {__COMMIT__ && (
+          <p className="settings-version">
+            Updated{' '}
+            {new Date(__COMMIT__.date).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}
+            {' · '}
+            <a href={COMMIT_URL + __COMMIT__.id} target="_blank" rel="noreferrer">
+              {__COMMIT__.id.slice(0, 7)}
+            </a>
+          </p>
+        )}
       </footer>
     </div>
   );

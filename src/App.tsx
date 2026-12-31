@@ -41,6 +41,16 @@ export const App: React.FC = () => {
     return () => window.clearTimeout(timer);
   }, []);
 
+  // A new version has finished downloading when its service worker replaces the previous one.
+  // This does not happen on the first visit.
+  const [updateReady, setUpdateReady] = useState(false);
+  useEffect(() => {
+    const worker = navigator.serviceWorker; // Missing on plain http
+    const handleUpdate = () => setUpdateReady(true);
+    worker?.addEventListener('controllerchange', handleUpdate);
+    return () => worker?.removeEventListener('controllerchange', handleUpdate);
+  }, []);
+
   const nearbyPieces = useMemo(
     () => [historyIndex + 1, historyIndex - 1].flatMap(index => history[index] ?? []),
     [history, historyIndex]
@@ -96,6 +106,7 @@ export const App: React.FC = () => {
           config={config}
           onChangeConfig={handleConfigChange}
           onStartReading={handleStartReading}
+          updateReady={updateReady}
         />
       ) : (
         <Suspense fallback={<div className="sheet-music-container" />}>

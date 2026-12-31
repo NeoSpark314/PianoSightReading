@@ -1,6 +1,7 @@
 // Keeps the built app on the device so it opens without a connection.
 // The build fills in the version and file list (see vite.config.ts).
-// A new deployment downloads in the background and appears the next time the app opens.
+// A new deployment downloads in the background and appears the next time the app opens,
+// or when the pianist taps the notice on the start screen.
 const PREFIX = 'prima-vista-'; // Other sites on the same github.io address have their own caches.
 const CACHE = PREFIX + __VERSION__;
 
