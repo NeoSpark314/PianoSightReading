@@ -207,10 +207,13 @@ describe('Keyboard movement', () => {
     assert.notDeepEqual(melody(5), melody(1));
   });
 
-  it('respects written variations, ties, contrasting sections and hand transfers', () => {
+  it('respects written variations, ties, contrasting sections and hand transfers', t => {
+    // The recalled notes fit an opening on I, but the planner may also open on vi.
+    t.mock.method(Math, 'random', () => 0.9);
     const meter = getStyleRealizer('pop').timeSignature;
     const { blueprints } = planMusicalForm(16, 'pop', 1);
     const plan = generateHarmonicProgression('C', blueprints, 'pop', meter, 1);
+    assert.equal(plan[0].functionName, 'I');
     const bars = plan.map(() => bar(line(67, 65, 64, 62), line(48)));
     plan[4] = { ...plan[0], blueprint: { ...blueprints[4], sectionId: 'A' } };
     const answer = bar(line(72, 71, 69, 67), line(48));
