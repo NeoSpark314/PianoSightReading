@@ -306,6 +306,8 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
   // 8. Keyboard navigation shortcuts
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      // Leave browser shortcuts such as Ctrl and + to the browser
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key === ' ' && e.target instanceof HTMLButtonElement) return;
       if (e.key === 'ArrowRight' || e.key === ' ') {
         e.preventDefault();
