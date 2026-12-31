@@ -4,6 +4,8 @@ Phase 5 · Score review of 71 reference works and 4,284 generated pieces. [Curre
 
 ## After the first generator revision
 
+The comparison below used fixed lengths. The current tables cycle through the flexible lengths for each preset. Trial zero retains the original examples.
+
 The [theme and bass treatment](../src/engine/styles/themes.ts) revisits the opening two bars on related phrases. It can repeat a gesture or move it through the scale when the harmony supports it. It leaves contrasting sections, hand transfers, counterpoint and chorale writing alone. Level I Alberti and barcarolle figures can exchange chord tones within the hand, and the Alberti bass can continue to a nearby dominant at a half cadence.
 
 | Same Level I sample | Original | Revised |

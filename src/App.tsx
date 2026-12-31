@@ -15,7 +15,7 @@ const DEFAULT_CONFIG: GenerationConfig = {
 
 function normalizeLength(raw: unknown): LengthOption {
   if (raw === 'short' || raw === 8) return 'short';
-  if (raw === 'extended' || raw === 24 || raw === 32) return 'extended';
+  if (raw === 'extended' || raw === 24 || raw === 28 || raw === 32 || raw === 36) return 'extended';
   return 'standard';
 }
 

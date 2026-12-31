@@ -2,7 +2,6 @@ import {
   DifficultyLevel,
   GenerationConfig,
   HarmonicMeasure,
-  LengthOption,
   MeasureData,
   MusicPiece,
   NoteData,
@@ -21,6 +20,8 @@ import {
   stepScaleForEvent
 } from './pitchUtils';
 import { planMusicalForm } from './formPlanner';
+import { resolveBarCount } from './lengths';
+export { resolveBarCount } from './lengths';
 import { choosePlayableTake } from './playability';
 import { shapePhrases } from './styles/phraseTexture';
 import { developThemes } from './styles/themes';
@@ -41,23 +42,6 @@ import {
 export interface GeneratedResult {
   piece: MusicPiece;
   musicXml: string;
-}
-
-export function resolveBarCount(
-  length: LengthOption,
-  style: ResolvedStyleType
-): ResolvedBarCount {
-  if (length === 'short') return 8;
-  if (length === 'standard' || length === 'random') {
-    return style === 'blues' ? 12 : 16;
-  }
-  if (length === 'extended') {
-    return style === 'blues' ? 24 : 32;
-  }
-  if (length === 12 || length === 24) {
-    return style === 'blues' ? length : length === 12 ? 16 : 32;
-  }
-  return length;
 }
 
 function getPitchesOfNote(note: NoteData): NotePitch[] {
@@ -204,16 +188,17 @@ function computePageRanges(
   if (barCount <= 16) {
     return [{ startIdx: 0, endIdx: total - 1 }];
   }
-  // 24-bar Blues -> 2 pages of 12 bars; 32-bar Study -> 2 pages of 16 bars
-  const firstPageFullBars = barCount === 24 ? 12 : 16;
-  const page1EndIdx = firstPageFullBars - 1 + (hasPickup ? 1 : 0);
-  if (page1EndIdx >= total - 1) {
-    return [{ startIdx: 0, endIdx: total - 1 }];
+  // Break at phrase boundaries and keep each blues chorus on one page.
+  const perPage = barCount === 20 ? 8 : barCount >= 28 && barCount <= 32 ? 16 : 12;
+  const ranges: PageRange[] = [];
+  let startIdx = 0;
+  for (let count = perPage; barCount - count >= 8; count += perPage) {
+    const endIdx = count - 1 + Number(hasPickup);
+    ranges.push({ startIdx, endIdx });
+    startIdx = endIdx + 1;
   }
-  return [
-    { startIdx: 0, endIdx: page1EndIdx },
-    { startIdx: page1EndIdx + 1, endIdx: total - 1 }
-  ];
+  ranges.push({ startIdx, endIdx: total - 1 });
+  return ranges;
 }
 
 export function generateSightReadingPiece(config: GenerationConfig): GeneratedResult {
@@ -235,7 +220,7 @@ export function generateSightReadingPiece(config: GenerationConfig): GeneratedRe
         ]
       : config.keyCenter;
 
-  // Resolve bar count decoupled from difficulty (16 bars standard, 12 for Blues)
+  // Pick a complete form independently of difficulty.
   const barCount = resolveBarCount(config.length, style);
 
   const keyInfo = getKeyInfo(keyKey);
@@ -285,7 +270,7 @@ export function generateSightReadingPiece(config: GenerationConfig): GeneratedRe
     );
   }
 
-  // Compute realistic page boundaries (1 page <= 16 bars, 2 pages for 24/32 bars)
+  // Plan safe page turns before adding expression marks.
   const pageRanges = computePageRanges(structuredMeasures, barCount, hasPickup);
 
   // Stage 5: Expressive Markers, Dynamics, Slurs & Pedaling (strictly page-boundary safe!)

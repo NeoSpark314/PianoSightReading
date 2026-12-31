@@ -63,100 +63,26 @@ export function planMusicalForm(
     supportsLhMelodyContrast(style) &&
     ((difficulty === 2 && Math.random() < 0.35) || (difficulty === 3 && Math.random() < 0.55));
 
-  // --- Authentic 12-Bar Blues Form (3 phrases x 4 bars) ---
-  if (length === 12) {
-    const formName = '12-Bar Blues Form';
-    const energies = [
-      0.4, 0.45, 0.52, 0.48, // Bars 1-4: I7 statement
-      0.62, 0.72, 0.65, 0.58, // Bars 5-8: IV7 lift -> I7
-      0.85, 0.78, 0.65, 0.42 // Bars 9-12: V7/ii-V turnaround -> tonic resolution
-    ];
-    for (let i = 0; i < 12; i++) {
-      const phraseIndex = Math.floor(i / 4);
-      const phrasePos = i % 4;
-      const isFinal = i === 11;
-      const sectionId: SectionId = phraseIndex === 0 ? 'A' : phraseIndex === 1 ? 'B' : "A'";
-
-      let motivicRole: MotivicRole;
-      if (sectionId === 'B') {
-        motivicRole =
-          phrasePos === 0 ? 'contrast' : phrasePos === 1 ? 'sequence' : phrasePos === 2 ? 'continuation' : 'cadence';
-      } else {
-        motivicRole =
-          phrasePos === 0 ? 'statement' : phrasePos === 1 ? 'sequence' : phrasePos === 2 ? 'continuation' : 'cadence';
-      }
-
-      let cadenceType: CadenceType = 'none';
-      if (phrasePos === 3) {
-        cadenceType = isFinal ? 'authentic' : 'half';
-      }
-
-      blueprints.push(
-        makeBlueprint(
-          i + 1,
-          sectionId,
-          phraseIndex,
-          phrasePos,
-          motivicRole,
-          cadenceType,
-          baseHandRole,
-          energies[i],
-          isFinal
-        )
-      );
+  if (style === 'blues' && (length === 12 || length === 24 || length === 36)) {
+    const choruses = length / 12;
+    for (let i = 0; i < length; i++) {
+      const chorus = Math.floor(i / 12);
+      const phrase = Math.floor(i / 4);
+      const pos = i % 4;
+      const isFinal = i === length - 1;
+      const section = phrase % 3 === 1 ? 'B' : phrase === 0 ? 'A'
+        : phrase % 3 === 2 && chorus > 0 ? "A''" : "A'";
+      // Each chorus builds from the tonic through IV to the turnaround.
+      const energy = choruses === 1
+        ? [0.4, 0.45, 0.52, 0.48, 0.62, 0.72, 0.65, 0.58, 0.85, 0.78, 0.65, 0.42]
+        : chorus === choruses - 1
+          ? [0.52, 0.58, 0.66, 0.6, 0.72, 0.82, 0.76, 0.68, 0.9, 0.82, 0.68, 0.42]
+          : [0.38, 0.44, 0.5, 0.46, 0.58, 0.66, 0.6, 0.54, 0.74, 0.7, 0.62, 0.55];
+      blueprints.push(makeBlueprint(i + 1, section, phrase, pos,
+        phraseRole(section, pos), pos !== 3 ? 'none' : isFinal ? 'authentic' : 'half',
+        baseHandRole, energy[i % 12] + (chorus === 1 && choruses === 3 ? 0.08 : 0), isFinal));
     }
-    return { formName, blueprints };
-  }
-
-  // --- Authentic 24-Bar Blues Form (Two 12-Bar Choruses) ---
-  if (length === 24) {
-    const formName = '24-Bar Blues (Two Choruses)';
-    const energies = [
-      // Chorus 1 (Page 1: bars 1-12)
-      0.38, 0.44, 0.5, 0.46,
-      0.58, 0.66, 0.6, 0.54,
-      0.74, 0.7, 0.62, 0.55,
-      // Chorus 2 (Page 2: bars 13-24)
-      0.52, 0.58, 0.66, 0.6,
-      0.72, 0.82, 0.76, 0.68,
-      0.9, 0.82, 0.68, 0.42
-    ];
-    const sectionByPhrase: SectionId[] = ['A', 'B', "A'", "A'", 'B', "A''"];
-    for (let i = 0; i < 24; i++) {
-      const phraseIndex = Math.floor(i / 4);
-      const phrasePos = i % 4;
-      const isFinal = i === 23;
-      const sectionId = sectionByPhrase[phraseIndex];
-
-      let motivicRole: MotivicRole;
-      if (sectionId === 'B') {
-        motivicRole =
-          phrasePos === 0 ? 'contrast' : phrasePos === 1 ? 'sequence' : phrasePos === 2 ? 'continuation' : 'cadence';
-      } else {
-        motivicRole =
-          phrasePos === 0 ? 'statement' : phrasePos === 1 ? 'sequence' : phrasePos === 2 ? 'continuation' : 'cadence';
-      }
-
-      let cadenceType: CadenceType = 'none';
-      if (phrasePos === 3) {
-        cadenceType = isFinal ? 'authentic' : 'half';
-      }
-
-      blueprints.push(
-        makeBlueprint(
-          i + 1,
-          sectionId,
-          phraseIndex,
-          phrasePos,
-          motivicRole,
-          cadenceType,
-          baseHandRole,
-          energies[i],
-          isFinal
-        )
-      );
-    }
-    return { formName, blueprints };
+    return { formName: length + '-Bar Blues (' + choruses + (choruses === 1 ? ' Chorus)' : ' Choruses)'), blueprints };
   }
 
   // --- 8-Bar Short Drill Form ---
@@ -289,60 +215,37 @@ export function planMusicalForm(
     return { formName, blueprints };
   }
 
-  // --- 32-Bar Extended 2-Page Study (A – A′ – B – A″) ---
-  const formName = 'Song Form (A – A′ – B – A″)';
-  const sectionByPhrase: SectionId[] = ['A', 'A', "A'", "A'", 'B', 'B', "A''", "A''"];
-  const phraseEnergies = [
-    [0.35, 0.42, 0.52, 0.45],
-    [0.45, 0.55, 0.68, 0.5],
-    [0.45, 0.55, 0.65, 0.52],
-    [0.52, 0.62, 0.75, 0.55],
-    [0.65, 0.75, 0.85, 0.7],
-    [0.72, 0.82, 0.95, 0.75],
-    [0.55, 0.65, 0.75, 0.58],
-    [0.6, 0.72, 0.85, 0.4]
-  ];
-
-  for (let i = 0; i < 32; i++) {
-    const phraseIndex = Math.floor(i / 4);
-    const phrasePos = i % 4;
-    const isFinal = i === 31;
-    const sectionId = sectionByPhrase[phraseIndex];
-
-    let motivicRole: MotivicRole;
-    if (sectionId === 'B') {
-      motivicRole =
-        phrasePos === 0 ? 'contrast' : phrasePos === 1 ? 'sequence' : phrasePos === 2 ? 'continuation' : 'cadence';
-    } else {
-      motivicRole =
-        phrasePos === 0 ? 'statement' : phrasePos === 1 ? 'sequence' : phrasePos === 2 ? 'continuation' : 'cadence';
+  // Each position is a four-bar phrase. Close the opening period before
+  // contrasting material, then bring the theme home in full.
+  const forms: Record<typeof length, { name: string; sections: SectionId[] }> = {
+    12: { name: 'Miniature (A – B – A′)', sections: ['A', 'B', "A'"] },
+    20: { name: 'Ternary (A – B – A′)', sections: ['A', 'A', 'B', "A'", "A'"] },
+    24: { name: 'Ternary (A – B – A′)', sections: ['A', 'A', 'B', 'B', "A'", "A'"] },
+    28: { name: 'Song Form with Short Bridge', sections: ['A', 'A', "A'", "A'", 'B', "A''", "A''"] },
+    32: { name: 'Song Form (A – A′ – B – A″)', sections: ['A', 'A', "A'", "A'", 'B', 'B', "A''", "A''"] },
+    36: { name: 'Song Form with Extended Return', sections: ['A', 'A', "A'", "A'", 'B', 'B', "A''", "A''", "A''"] }
+  };
+  const { name, sections } = forms[length];
+  const bridge = sections.indexOf('B');
+  for (let phrase = 0; phrase < sections.length; phrase++) {
+    const section = sections[phrase];
+    const finalPhrase = phrase === sections.length - 1;
+    const close = finalPhrase || (phrase < bridge && phrase % 2 === 1);
+    const hand = useLhMelodyInB && phrase === bridge ? 'lh-melody' : baseHandRole;
+    const energy = finalPhrase ? [0.6, 0.72, 0.85, 0.4]
+      : section === 'B' ? (sections[phrase + 1] === 'B' ? [0.65, 0.75, 0.85, 0.7] : [0.72, 0.82, 0.95, 0.75])
+      : phrase === 0 ? [0.35, 0.42, 0.52, 0.45]
+      : phrase < bridge ? [0.45, 0.55, 0.68, 0.5] : [0.55, 0.65, 0.75, 0.58];
+    for (let pos = 0; pos < 4; pos++) {
+      blueprints.push(makeBlueprint(phrase * 4 + pos + 1, section, phrase, pos,
+        phraseRole(section, pos), pos !== 3 ? 'none' : close ? 'authentic' : 'half',
+        hand, energy[pos], finalPhrase && pos === 3));
     }
-
-    let cadenceType: CadenceType = 'none';
-    if (phrasePos === 3) {
-      if (phraseIndex === 7) cadenceType = 'authentic';
-      else if (phraseIndex === 1 || phraseIndex === 3) cadenceType = 'authentic';
-      else cadenceType = 'half';
-    }
-
-    // In 32-bar form, optionally give the first 4-bar B phrase (bars 17-20, start of Page 2!) to LH melody
-    const handRole: HandRole =
-      useLhMelodyInB && phraseIndex === 4 ? 'lh-melody' : baseHandRole;
-
-    blueprints.push(
-      makeBlueprint(
-        i + 1,
-        sectionId,
-        phraseIndex,
-        phrasePos,
-        motivicRole,
-        cadenceType,
-        handRole,
-        phraseEnergies[phraseIndex][phrasePos],
-        isFinal
-      )
-    );
   }
+  return { formName: name, blueprints };
+}
 
-  return { formName, blueprints };
+function phraseRole(section: SectionId, pos: number): MotivicRole {
+  if (pos === 0) return section === 'B' ? 'contrast' : 'statement';
+  return pos === 1 ? 'sequence' : pos === 2 ? 'continuation' : 'cadence';
 }

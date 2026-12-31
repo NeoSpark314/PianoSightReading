@@ -877,8 +877,8 @@ export function generateHarmonicProgression(
 
   const barSpecs: string[] = [];
 
-  // Authentic 12-Bar and 24-Bar Blues progressions
-  if (style === 'blues' && (blueprints.length === 12 || blueprints.length === 24)) {
+  // Turn around into the next chorus until the final twelve bars.
+  if (style === 'blues' && blueprints.length % 12 === 0) {
     const numChoruses = blueprints.length / 12;
     for (let c = 0; c < numChoruses; c++) {
       const chorusSpecs = buildBluesChorusSpecs(key.isMinor, difficulty, c === numChoruses - 1);

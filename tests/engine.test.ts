@@ -15,6 +15,7 @@ import { makeNote, makeRest, makeChord } from '../src/engine/durationUtils';
 import assert from 'node:assert/strict';
 import { buildKeyChordPalette, generateHarmonicProgression } from '../src/engine/harmonics';
 import { planMusicalForm } from '../src/engine/formPlanner';
+import { resolveBarCount } from '../src/engine/lengths';
 import {
   barcarollePhrases, baroquePhrases, bluesPhrases, classicalPhrases, developPhrase, popPhrases, waltzPhrases
 } from '../src/engine/styles/phrases';
@@ -195,7 +196,7 @@ describe('Keyboard movement', () => {
     let seed = 8618;
     t.mock.method(Math, 'random', () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 2 ** 32);
     const { piece } = generateSightReadingPiece({
-      style: 'alberti', difficulty: 1, keyCenter: 'C', length: 'standard'
+      style: 'alberti', difficulty: 1, keyCenter: 'C', length: 16
     });
     const bars = piece.measures.filter(m => !m.isPickup);
     const melody = (i: number) => bars[i].trebleNotes.map(n => n.pitch?.midi);
@@ -552,6 +553,50 @@ describe('Harmonics & Enharmonic Spelling (All 18 Keys)', () => {
   });
 });
 
+describe('Flexible study lengths', () => {
+  it('selects every advertised form and ends on a complete phrase', t => {
+    let draw = 0;
+    t.mock.method(Math, 'random', () => draw);
+    for (const style of ALL_STYLES) {
+      const expected = {
+        short: [8, 12],
+        standard: style === 'blues' ? [12, 16] : [12, 16, 20],
+        extended: style === 'blues' ? [24, 36] : [24, 28, 32, 36]
+      };
+      for (const preset of ['short', 'standard', 'extended'] as const) {
+        const sizes = new Set<number>();
+        for (let i = 0; i < 60; i++) {
+          draw = i / 60;
+          const count = resolveBarCount(preset, style);
+          sizes.add(count);
+          const { blueprints, formName } = planMusicalForm(count, style, 2);
+          assert.equal(blueprints.length, count);
+          assert.equal(blueprints.filter(b => b.isFinal).length, 1);
+          assert.equal(blueprints.at(-1)?.cadenceType, 'authentic');
+          assert.equal(blueprints.at(-1)?.isFinal, true);
+          assert.equal(formName.includes('Blues'), style === 'blues');
+        }
+        assert.deepEqual([...sizes], expected[preset]);
+      }
+    }
+  });
+
+  it('keeps pages on phrase boundaries, including pickups and three blues choruses', () => {
+    for (const style of ['waltz', 'blues'] as const) {
+      for (const length of [8, 12, 16, 20, 24, 28, 32, 36] as const) {
+        if (style === 'blues' && (length === 20 || length === 28 || length === 32)) continue;
+        const { piece } = generateSightReadingPiece({ style, difficulty: 1, keyCenter: 'C', length });
+        const ends = piece.pageRanges.map(r => piece.measures[r.endIdx].measureNumber);
+        assert.deepEqual(ends, length <= 16 ? [length] : length === 20 ? [8,20]
+          : length === 24 ? [12,24] : length === 36 ? [12,24,36] : [16,length]);
+      }
+    }
+    const { blueprints } = planMusicalForm(36, 'blues', 1);
+    const plan = generateHarmonicProgression('C', blueprints, 'blues', getStyleRealizer('blues').timeSignature, 1);
+    assert.deepEqual([11, 23, 35].map(i => plan[i].functionName), ['V7', 'V7', 'I7']);
+  });
+});
+
 describe('Universal Musical & Playability Invariants (All Styles x Keys x Levels x Lengths)', () => {
   it('enforces zero hand collisions, balanced ties/slurs/wedges/tuplets/pedals, exact pickups, and valid pagination', () => {
     for (const style of ALL_STYLES) {
@@ -570,17 +615,20 @@ describe('Universal Musical & Playability Invariants (All Styles x Keys x Levels
             const ctxBase = `${style} ${piece.timeSignature.name} ${keyCenter} L${difficulty} ${String(length)}`;
             assert.ok(musicXml.includes('<score-partwise'), `${ctxBase} should emit MusicXML`);
 
-            // 1. Validate Blues 12-bar / 24-bar & Standard 16/32 bar counts and page ranges
+            // 1. Validate complete phrases and bounded page sizes.
             const fullBars = piece.measures.filter(m => !m.isPickup).length;
             if (length === 'short') {
-              assert.equal(fullBars, 8, `${ctxBase} short expected 8 bars`);
-              assert.equal(piece.pageRanges.length, 1, `${ctxBase} short should be 1 page`);
+              assert.ok([8, 12].includes(fullBars), ctxBase);
             } else if (length === 'standard') {
-              assert.equal(fullBars, style === 'blues' ? 12 : 16, `${ctxBase} standard bar count`);
-              assert.equal(piece.pageRanges.length, 1, `${ctxBase} standard should be 1 page`);
+              assert.ok((style === 'blues' ? [12, 16] : [12, 16, 20]).includes(fullBars), ctxBase);
             } else if (length === 'extended') {
-              assert.equal(fullBars, style === 'blues' ? 24 : 32, `${ctxBase} extended bar count`);
-              assert.equal(piece.pageRanges.length, 2, `${ctxBase} extended should be 2 pages`);
+              assert.ok((style === 'blues' ? [24, 36] : [24, 28, 32, 36]).includes(fullBars), ctxBase);
+            }
+            assert.equal(piece.pageRanges.length, Math.ceil(fullBars / 16), ctxBase);
+            for (const range of piece.pageRanges) {
+              const end = piece.measures[range.endIdx].measureNumber;
+              assert.equal(end % 4, 0, ctxBase);
+              assert.ok(range.endIdx - range.startIdx + 1 <= 16 + Number(range.startIdx === 0 && piece.hasPickup));
             }
 
             // Verify pageRanges partition [0..measures.length - 1] contiguously

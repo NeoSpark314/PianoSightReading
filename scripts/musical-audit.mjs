@@ -1,4 +1,5 @@
 import { build } from 'esbuild';
+import { auditLength } from './auditLengths.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
@@ -6,6 +7,7 @@ const references = JSON.parse(readFileSync('references/structure.json')).works;
 // Expose the exact harmonic plan of the selected take in the offline bundle only.
 const bundle = await build({ stdin: { resolveDir: process.cwd(), contents: `
   export { generateSightReadingPiece } from './src/engine/generator';
+  export { lengthChoices } from './src/engine/lengths';
   export { KEYS_BY_DIFFICULTY } from './src/engine/pitchUtils';
   export { ALL_STYLES } from './src/engine/styles';
 ` }, plugins: [{ name: 'inspect-plan', setup(build) {
@@ -101,7 +103,8 @@ for (const level of [1,2,3]) {
   for (const style of engine.ALL_STYLES) {
     let count = 0;
     for (let trial = 0; trial < 6; trial++) for (const key of engine.KEYS_BY_DIFFICULTY[level]) {
-      for (const length of ['short','standard','extended']) {
+      for (const preset of ['short','standard','extended']) {
+        const length = auditLength(engine, style, preset, trial);
         const seed = 891 + count++ * 7727;
         const {piece, harmonicProgression: plan} = generate(style, level, key, length, seed);
         let start = 0;

@@ -35,16 +35,9 @@ export type KeyCenter =
 
 export type ResolvedKeyCenter = Exclude<KeyCenter, 'random'>;
 
-/**
- * Pedagogical length presets decoupled from difficulty:
- * - 'short'    : 8 bars (quick warm-up drill)
- * - 'standard' : 16 bars, or 12-bar Blues
- * - 'extended' : 32 bars, or 24-bar Blues
- * Numeric values (8 | 12 | 16 | 24 | 32) and legacy 'random' are also accepted.
- */
-export type LengthOption = 'short' | 'standard' | 'extended' | 8 | 12 | 16 | 24 | 32 | 'random';
-
-export type ResolvedBarCount = 8 | 12 | 16 | 24 | 32;
+export type LengthPreset = 'short' | 'standard' | 'extended';
+export type ResolvedBarCount = 8 | 12 | 16 | 20 | 24 | 28 | 32 | 36;
+export type LengthOption = LengthPreset | ResolvedBarCount | 'random';
 
 export type TimeSignature = {
   beats: number;

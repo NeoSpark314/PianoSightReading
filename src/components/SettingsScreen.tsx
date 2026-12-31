@@ -1,4 +1,5 @@
 import React from 'react';
+import { lengthChoices } from '../engine/lengths';
 import {
   DifficultyLevel,
   GenerationConfig,
@@ -69,17 +70,16 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   const selectedStyleMeta =
     config.style !== 'random' ? STYLE_REGISTRY[config.style] : undefined;
 
-  const isBlues = config.style === 'blues';
-  const lengthOptions: { value: 'short' | 'standard' | 'extended'; label: string; sub: string }[] = [
-    { value: 'short', label: 'Short', sub: '8 Bars' },
-    { value: 'standard', label: 'Standard', sub: isBlues ? '12 Bars' : '16 Bars' },
-    { value: 'extended', label: 'Extended', sub: isBlues ? '24 Bars' : '32 Bars' }
-  ];
+  const lengthOptions = (['short', 'standard', 'extended'] as const).map(value => {
+    const sizes = lengthChoices(value, config.style);
+    const label = value[0].toUpperCase() + value.slice(1);
+    return { value, label, sub: Math.min(...sizes) + '–' + Math.max(...sizes) + ' Bars' };
+  });
 
   const activeLength: 'short' | 'standard' | 'extended' =
     config.length === 'short' || config.length === 8
       ? 'short'
-      : config.length === 'extended' || config.length === 24 || config.length === 32
+      : config.length === 'extended' || (typeof config.length === 'number' && config.length >= 24)
         ? 'extended'
         : 'standard';
 
