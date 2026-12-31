@@ -10,6 +10,9 @@ import {
 const COLUMNS = 6;
 const MEASURES_PER_SHEET = 36;
 const CELL_HEIGHT = 300;
+const MEASURE_NUMBER_GAP = 0.4;
+// The stylesheet raises .measure-number by 18px, which is 1.8 staff spaces.
+const MEASURE_NUMBER_LIFT = 1.8;
 
 // OSMD spaces staves by drawing every measure to a canvas and finding its
 // topmost and bottommost ink. That was about half of all engraving time. This
@@ -30,6 +33,20 @@ class ScoreCalculator extends VexFlowMusicSheetCalculator {
     let next = 0;
     for (const line of staffLines) {
       line.SkyBottomLineCalculator.updateLines(outlines.slice(next, next += line.Measures.length));
+    }
+  }
+
+  // OSMD places measure numbers before it knows where the slurs run.
+  protected calculateSlurs(): void {
+    super.calculateSlurs();
+    for (const system of this.musicSystems) {
+      const staffLine = system.StaffLines[0];
+      for (const label of system.MeasureNumberLabels) {
+        const { RelativePosition: position, BorderLeft, BorderRight } = label.PositionAndShape;
+        const left = position.x - staffLine.PositionAndShape.RelativePosition.x;
+        const ink = staffLine.SkyBottomLineCalculator.getSkyLineMinInRange(left + BorderLeft, left + BorderRight);
+        position.y = Math.min(position.y, ink - MEASURE_NUMBER_GAP + MEASURE_NUMBER_LIFT);
+      }
     }
   }
 
