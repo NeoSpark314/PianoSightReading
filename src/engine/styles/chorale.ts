@@ -10,6 +10,7 @@ import {
   TimeSignature
 } from '../types';
 import { StyleRealizer } from './types';
+import profiles from './profiles.json';
 import { getFullMeasureDuration, makeChord, makeNote, makeRest } from '../durationUtils';
 import { SATBVoicing, voiceFourPartChorale } from '../voiceLeading';
 import { getClosestChordTone, stepScaleForEvent } from '../pitchUtils';
@@ -136,11 +137,13 @@ export const choraleStyle: StyleRealizer = {
     const bassMin = difficulty === 1 ? 41 : difficulty === 2 ? 38 : 36;
     const bassMax = difficulty === 1 ? 54 : 56;
     const sopMax = difficulty === 1 ? 76 : difficulty === 2 ? 79 : 81;
-    const voiceOptsBase = { bassMinMidi: bassMin, bassMaxMidi: bassMax, sopranoMaxMidi: sopMax };
+    const voiceOptsBase = { bassMinMidi: bassMin, bassMaxMidi: bassMax, sopranoMaxMidi: sopMax,
+      rightHandSpan: difficulty === 1 ? 7 : 9 };
     const fullDur = getFullMeasureDuration(timeSignature);
     const theme = Math.floor(Math.random() * sopranoContours.length);
     const contrast = (theme + 1 + Math.floor(Math.random() * (sopranoContours.length - 1))) % sopranoContours.length;
-    const hymn = timeSignature.name === '4/4' && Math.random() < 0.35;
+    const profile = profiles.chorale[difficulty];
+    const hymn = timeSignature.name === '4/4' && Math.random() < profile.repeat * (1.25 - difficulty * 0.25);
 
     let prevSatb: SATBVoicing | null = null;
 
@@ -311,7 +314,8 @@ export const choraleStyle: StyleRealizer = {
           }
           bassNotes.push(makeLh(satb, 'half', difficulty), makeLh(altSatb, 'quarter', difficulty));
         } else if (difficulty === 1) {
-          if (passingSop && passingSop.midi !== altSatb.soprano.midi && hm.measureNumber % 2 === 0) {
+          if (passingSop && passingSop.midi - satb.alto.midi <= 7 &&
+              passingSop.midi !== altSatb.soprano.midi && hm.measureNumber % 2 === 0) {
             trebleNotes.push(
               makeRh(satb, 'half'),
               makeChord([satb.alto, passingSop], 'quarter'),
@@ -382,6 +386,23 @@ export const choraleStyle: StyleRealizer = {
             bassNotes.push(makeLh(satb, 'half', difficulty), makeLh(altSatb, 'half', difficulty));
           }
         }
+      }
+
+      // When the bass stays on the same key, let it ring through the
+      // answering soprano instead of asking the student to strike it again.
+      if (difficulty === 1 && events.length === 1 && blueprint.phrasePos === 1 &&
+          bassNotes.length === 2 && bassNotes[0].pitch?.midi === bassNotes[1].pitch?.midi) {
+        bassNotes.splice(0, 2, makeLh(prevSatb, fullDur, difficulty));
+      }
+
+      // Avoid simultaneous ornamentation in the outer voices. Preserve
+      // the original SATB voicing at both harmonic arrivals.
+      if (!blueprint.isFinal && blueprint.motivicRole !== 'cadence' &&
+          trebleNotes.length > 2 && bassNotes.length === 3 &&
+          bassNotes[0].duration === 'quarter' && bassNotes[1].duration === 'quarter') {
+        const opening = bassNotes[0];
+        bassNotes.splice(0, 2, opening.pitches
+          ? makeChord(opening.pitches, 'half') : makeNote(opening.pitch!, 'half'));
       }
 
       measures.push({

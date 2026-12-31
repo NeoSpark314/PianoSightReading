@@ -22,8 +22,10 @@ import {
 } from './pitchUtils';
 import { planMusicalForm } from './formPlanner';
 import { choosePlayableTake } from './playability';
-import { shapeAccompaniment } from './styles/accompaniment';
+import { shapePhrases } from './styles/phraseTexture';
+import { developThemes } from './styles/themes';
 import { melodyCost } from './melody';
+import { assessQuality } from './quality';
 import { generateHarmonicProgression } from './harmonics';
 import { ALL_STYLES, getStyleRealizer } from './styles';
 import { applyExpressiveMarkers } from './expressive';
@@ -257,12 +259,14 @@ export function generateSightReadingPiece(config: GenerationConfig): GeneratedRe
   const tempo = config.tempo || styleRealizer.tempoByDifficulty[difficulty];
   const quarterBpm = timeSignature.name === '6/8' ? tempo * 1.5 : tempo;
   const { measures: structuredMeasures, hasPickup } = choosePlayableTake(() => {
-    const raw = styleRealizer.realizePiece(harmonicProgression, timeSignature, keyKey, difficulty)
-      .map((bar, i) => shapeAccompaniment(bar, harmonicProgression[i], style, timeSignature, difficulty));
+    const realized = styleRealizer.realizePiece(harmonicProgression, timeSignature, keyKey, difficulty);
+    const themed = developThemes(realized, harmonicProgression, keyKey, style, difficulty);
+    const raw = shapePhrases(themed, harmonicProgression, style, timeSignature, difficulty);
     const pickup = styleRealizer.getPickupQuarterBeats?.(timeSignature, difficulty) ?? 0;
     return buildPickupAndShortenFinal(raw, harmonicProgression, timeSignature, keyKey, pickup, difficulty);
   }, difficulty, quarterBpm, style === 'baroque' || style === 'chorale'
-    ? undefined : bars => melodyCost(bars, blueprints, style));
+    ? undefined : bars => melodyCost(bars, blueprints, style),
+  bars => assessQuality(bars, difficulty).penalty);
 
   // Validate rhythmic integrity of every generated measure (including pickup & shortened final bar)
   for (let i = 0; i < structuredMeasures.length; i++) {

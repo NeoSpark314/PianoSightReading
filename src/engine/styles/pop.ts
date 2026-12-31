@@ -443,6 +443,7 @@ function realizePopLhMeasure(
 ): { notes: NoteData[]; nextBassMidi: number; nextVoicing: NotePitch[] | null } {
   const { blueprint, events } = hm;
   const chordMin = 45;
+  const maxSpan = difficulty === 1 ? 7 : 12;
 
   if (blueprint.isFinal) {
     const notes = buildFinalPopBass(events[0].chord, prevBassMidi, lhBassMin, lhMax, difficulty);
@@ -456,8 +457,8 @@ function realizePopLhMeasure(
     const b1 = chooseBassNote(c1, prevBassMidi, 38, 48, false);
     const b2 = chooseBassNote(c2, b1.midi, 38, 48, false);
 
-    const v1 = voiceClosePosition(c1, prevVoicing, chordMin, lhMax, 2, false);
-    const v2 = voiceClosePosition(c2, v1, chordMin, lhMax, 2, false);
+    const v1 = voiceClosePosition(c1, prevVoicing, chordMin, lhMax, 2, false, maxSpan);
+    const v2 = voiceClosePosition(c2, v1, chordMin, lhMax, 2, false, maxSpan);
 
     if (texture === 'balladRoll' && difficulty >= 2) {
       const t1 = buildDiatonicBalladTones(c1, prevBassMidi, lhBassMin, lhMax);
@@ -524,7 +525,7 @@ function realizePopLhMeasure(
   }
 
   if (texture === 'blockPulse') {
-    const v = voiceClosePosition(chord, prevVoicing, chordMin, lhMax, difficulty === 1 ? 2 : 3, true);
+    const v = voiceClosePosition(chord, prevVoicing, chordMin, lhMax, difficulty === 1 ? 2 : 3, true, maxSpan);
     return {
       notes: [makeChord(v, 'quarter'), makeChord(v, 'quarter'), makeChord(v, 'quarter'), makeChord(v, 'quarter')],
       nextBassMidi: v[0].midi,
@@ -533,7 +534,7 @@ function realizePopLhMeasure(
   }
 
   if (texture === 'popGroove') {
-    const v = voiceClosePosition(chord, prevVoicing, chordMin, lhMax, difficulty === 1 ? 2 : 3, true);
+    const v = voiceClosePosition(chord, prevVoicing, chordMin, lhMax, difficulty === 1 ? 2 : 3, true, maxSpan);
     const bass = chooseBassNote(chord, prevBassMidi, 40, 52, false);
     return {
       notes: [makeChord(v, 'dotted-quarter'), makeNote(bass, 'eighth'), makeChord(v, 'half')],
@@ -558,6 +559,18 @@ function realizePopLhMeasure(
 
   if (texture === 'quarterPulse') {
     const tones = buildDiatonicBalladTones(chord, prevBassMidi, lhBassMin, lhMax);
+    if (difficulty === 1) {
+      // A low–middle–high–middle arch fits the same pulse in one position.
+      const nearby = getChordTonesInRange(chord.pitches, tones.bass.midi + 2,
+        Math.min(lhMax, tones.bass.midi + 7));
+      if (nearby.length >= 2) {
+        return {
+          notes: [tones.bass, nearby[0], nearby[1], nearby[0]].map(p => makeNote(p, 'quarter')),
+          nextBassMidi: tones.bass.midi,
+          nextVoicing: prevVoicing
+        };
+      }
+    }
     return {
       notes: [
         makeNote(tones.bass, 'quarter'),

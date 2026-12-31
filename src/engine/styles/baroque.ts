@@ -1,4 +1,5 @@
 import { baroquePhrases, phraseBar } from './phrases';
+import profiles from './profiles.json';
 import {
   ArticulationType,
   ChordDefinition,
@@ -568,6 +569,14 @@ function buildCompanionLine(
   difficulty: DifficultyLevel,
   styleVariant: 'foundation' | 'walking' | 'suspension' | 'restEntry'
 ): NoteData[] {
+  // Let a running subject take the foreground in either hand. A sparse
+  // subject can support a walking answer even at the first level.
+  const profile = profiles.baroque[difficulty];
+  const density = activeVoice.filter(n => !n.isRest && n.tie !== 'stop').length / timeSignature.beats;
+  if (styleVariant !== 'restEntry') {
+    if (density > profile.pulse + 0.15 * difficulty) styleVariant = 'foundation';
+    else if (density <= profile.pulse && styleVariant === 'foundation') styleVariant = 'walking';
+  }
   const ev1 = getActiveHarmonicEvent(events, 0);
   const activeBeat1 = getPitchAtBeat(activeVoice, 0);
   const activeBeat2 = getPitchAtBeat(activeVoice, 1.0);
@@ -1211,7 +1220,8 @@ export const baroqueStyle: StyleRealizer = {
     const altSubjects = eligibleSubjects.filter(s => s.id !== subjectA.id);
     const subjectB = altSubjects.length > 0 ? pick(altSubjects) : subjectA;
 
-    const useRestEntryOpening = timeSignature.name === '4/4' && difficulty >= 2 && Math.random() < 0.45;
+    const useRestEntryOpening = timeSignature.name === '4/4' && difficulty >= 2 &&
+      Math.random() > profiles.baroque[difficulty].together;
 
     let prevRhMidi = 67;
     let prevLhMidi = 48;

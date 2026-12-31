@@ -1,0 +1,163 @@
+{
+  "alberti": {
+    "1": {
+      "matches": 3,
+      "together": 0.3,
+      "pulse": 1.174,
+      "repeat": 0.525,
+      "breath": 0.158
+    },
+    "2": {
+      "matches": 12,
+      "together": 0.279,
+      "pulse": 1.253,
+      "repeat": 0.527,
+      "breath": 0.224
+    },
+    "3": {
+      "matches": 14,
+      "together": 0.263,
+      "pulse": 1.661,
+      "repeat": 0.598,
+      "breath": 0.095
+    }
+  },
+  "waltz": {
+    "1": {
+      "matches": 4,
+      "together": 0.371,
+      "pulse": 0.75,
+      "repeat": 0.73,
+      "breath": 0.03
+    },
+    "2": {
+      "matches": 1,
+      "together": 0.355,
+      "pulse": 1.012,
+      "repeat": 0.662,
+      "breath": 0.127
+    },
+    "3": {
+      "matches": 4,
+      "together": 0.425,
+      "pulse": 0.905,
+      "repeat": 0.754,
+      "breath": 0.043
+    }
+  },
+  "baroque": {
+    "1": {
+      "matches": 4,
+      "together": 0.462,
+      "pulse": 0.988,
+      "repeat": 0.375,
+      "breath": 0.042
+    },
+    "2": {
+      "matches": 7,
+      "together": 0.433,
+      "pulse": 1.217,
+      "repeat": 0.516,
+      "breath": 0.021
+    },
+    "3": {
+      "matches": 3,
+      "together": 0.477,
+      "pulse": 1.361,
+      "repeat": 0.447,
+      "breath": 0.049
+    }
+  },
+  "chorale": {
+    "1": {
+      "matches": 5,
+      "together": 0.54,
+      "pulse": 0.652,
+      "repeat": 0.542,
+      "breath": 0.01
+    },
+    "2": {
+      "matches": 0,
+      "together": 0.509,
+      "pulse": 0.77,
+      "repeat": 0.537,
+      "breath": 0.037
+    },
+    "3": {
+      "matches": 0,
+      "together": 0.501,
+      "pulse": 0.851,
+      "repeat": 0.555,
+      "breath": 0.017
+    }
+  },
+  "pop": {
+    "1": {
+      "matches": 8,
+      "together": 0.431,
+      "pulse": 1.083,
+      "repeat": 0.722,
+      "breath": 0.031
+    },
+    "2": {
+      "matches": 4,
+      "together": 0.406,
+      "pulse": 1.219,
+      "repeat": 0.595,
+      "breath": 0.047
+    },
+    "3": {
+      "matches": 0,
+      "together": 0.405,
+      "pulse": 1.249,
+      "repeat": 0.663,
+      "breath": 0.038
+    }
+  },
+  "barcarolle": {
+    "1": {
+      "matches": 1,
+      "together": 0.441,
+      "pulse": 1.366,
+      "repeat": 0.601,
+      "breath": 0.095
+    },
+    "2": {
+      "matches": 6,
+      "together": 0.468,
+      "pulse": 1.355,
+      "repeat": 0.592,
+      "breath": 0.068
+    },
+    "3": {
+      "matches": 2,
+      "together": 0.478,
+      "pulse": 1.88,
+      "repeat": 0.62,
+      "breath": 0.042
+    }
+  },
+  "blues": {
+    "1": {
+      "matches": 2,
+      "together": 0.641,
+      "pulse": 1.392,
+      "repeat": 0.478,
+      "breath": 0.353
+    },
+    "2": {
+      "matches": 3,
+      "together": 0.506,
+      "pulse": 1.404,
+      "repeat": 0.502,
+      "breath": 0.426
+    },
+    "3": {
+      "matches": 3,
+      "together": 0.467,
+      "pulse": 1.652,
+      "repeat": 0.609,
+      "breath": 0.234
+    }
+  }
+}

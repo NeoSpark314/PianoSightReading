@@ -68,6 +68,14 @@ export function voiceClosePosition(
     }
   }
 
+  // A root and third may only fit as a wide sixth in this register.
+  // Try a neighboring chord tone before exceeding a compact dyad limit.
+  if (!candidates.length && noteCount === 2) {
+    const tones = getChordTonesInRange(chord.pitches, minMidi, maxMidi);
+    for (let i = 1; i < tones.length; i++) {
+      if (tones[i].midi - tones[i - 1].midi <= maxSpan) candidates.push([tones[i - 1], tones[i]]);
+    }
+  }
   if (candidates.length === 0) {
     // Fallback: clamp root position into range
     const fallback = baseTones.map((t, idx) => {
@@ -180,6 +188,7 @@ export interface ChoraleVoiceOptions {
   bassMaxMidi?: number;
   sopranoMinMidi?: number;
   sopranoMaxMidi?: number;
+  rightHandSpan?: number;
 }
 
 /**
@@ -204,7 +213,10 @@ export function voiceFourPartChorale(
   );
   const sopranoMin = options.sopranoMinMidi ?? 62; // D4
   const sopranoMax = options.sopranoMaxMidi ?? 77; // F5 (expanded up to A5 at L3)
-  const sopranoCandidates = getChordTonesInRange(chord.pitches, sopranoMin, sopranoMax);
+  // For the final cadence the pitch class is fixed. Optimize the octave
+  // and inner voices without trading away the tonic for less movement.
+  const sopranoCandidates = getChordTonesInRange(
+    options.preferredSopranoPitch ? [options.preferredSopranoPitch] : chord.pitches, sopranoMin, sopranoMax);
   const altoCandidates = getChordTonesInRange(chord.pitches, 55, Math.min(72, sopranoMax - 3));
 
   const desiredSop = options.preferredSopranoPitch
@@ -220,7 +232,7 @@ export function voiceFourPartChorale(
   for (const soprano of sopranoCandidates) {
     for (const alto of altoCandidates) {
       if (alto.midi >= soprano.midi - 1) continue; // Keep at least a minor 2nd/3rd spacing
-      if (soprano.midi - alto.midi > 9) continue; // Comfortable RH span
+      if (soprano.midi - alto.midi > (options.rightHandSpan ?? 9)) continue;
 
       for (const tenor of tenorCandidates) {
         if (tenor.midi >= alto.midi) continue; // No voice crossing
@@ -235,15 +247,7 @@ export function voiceFourPartChorale(
         if (chord.pitches[2] && !stepsPresent.has(chord.pitches[2].step)) cost += hasSeventh ? 1 : 3;
         if (preferSeventh && hasSeventh && !stepsPresent.has(chord.pitches[3].step)) cost += 9;
 
-        // Strong pull toward preferred soprano pitch (e.g., tonic on final PAC)
-        if (options.preferredSopranoPitch) {
-          if (soprano.step !== options.preferredSopranoPitch.step) {
-            cost += 18;
-          }
-          cost += Math.abs(soprano.midi - options.preferredSopranoPitch.midi) * 1.2;
-        } else {
-          cost += Math.abs(soprano.midi - desiredSop) * 1.1;
-        }
+        cost += Math.abs(soprano.midi - desiredSop) * (options.preferredSopranoPitch ? 1.2 : 1.1);
 
         if (prev) {
           cost += Math.abs(soprano.midi - prev.soprano.midi) * 1.0;

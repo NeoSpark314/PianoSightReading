@@ -12,77 +12,105 @@ Phrases are estimates. Returns match the rhythm of attacks and the outer melodic
 | Level 1 | 531 | 145 | 13 | 47.0% | 33.6% | 19.4% | 27.4% | 18.0% |
 | Level 2 | 997 | 261 | 27 | 32.8% | 41.9% | 25.3% | 28.4% | 13.0% |
 | Level 3 | 1075 | 278 | 63 | 40.7% | 43.1% | 16.2% | 28.3% | 12.8% |
-| [mozart-k545-i](./mozart-k545-i/) | 72 | 19 | 1 | 17.7% | 41.2% | 41.0% | 22.3% | 25.0% |
-| [petzold-anh114](./petzold-anh114/) | 32 | 8 | 0 | 44.9% | 47.1% | 8.0% | 46.4% | 8.0% |
-| [chopin-op64-1](./chopin-op64-1/) | 139 | 34 | 7 | 35.8% | 58.1% | 6.1% | 39.3% | 5.7% |
-| [joplin-entertainer](./joplin-entertainer/) | 151 | 39 | 14 | 41.2% | 40.1% | 18.7% | 36.6% | 17.1% |
-| [schumann-op68-4](./schumann-op68-4/) | 32 | 10 | 0 | 96.9% | 3.1% | 0.0% | 3.1% | 0.0% |
-| [mendelssohn-op19-6](./mendelssohn-op19-6/) | 46 | 12 | 0 | 47.8% | 14.9% | 37.3% | 0.7% | 20.1% |
-| [burgmuller-op100-01](./burgmuller-op100-01/) | 23 | 7 | 1 | 24.2% | 60.0% | 15.8% | 57.6% | 10.9% |
-| [burgmuller-op100-02](./burgmuller-op100-02/) | 33 | 9 | 0 | 39.3% | 35.7% | 25.0% | 32.1% | 20.7% |
-| [burgmuller-op100-03](./burgmuller-op100-03/) | 28 | 6 | 0 | 29.7% | 42.9% | 27.4% | 33.7% | 27.4% |
-| [burgmuller-op100-04](./burgmuller-op100-04/) | 29 | 8 | 0 | 29.1% | 55.2% | 15.7% | 43.0% | 3.5% |
-| [burgmuller-op100-05](./burgmuller-op100-05/) | 16 | 4 | 0 | 27.9% | 64.0% | 8.1% | 54.4% | 3.7% |
-| [burgmuller-op100-06](./burgmuller-op100-06/) | 16 | 4 | 0 | 46.4% | 33.6% | 20.0% | 30.7% | 17.1% |
-| [burgmuller-op100-07](./burgmuller-op100-07/) | 16 | 4 | 0 | 17.1% | 67.9% | 15.0% | 63.1% | 0.0% |
-| [burgmuller-op100-08](./burgmuller-op100-08/) | 16 | 4 | 0 | 23.2% | 59.1% | 17.7% | 51.8% | 13.4% |
-| [burgmuller-op100-09](./burgmuller-op100-09/) | 56 | 14 | 3 | 23.5% | 44.7% | 31.7% | 37.5% | 17.7% |
-| [burgmuller-op100-10](./burgmuller-op100-10/) | 23 | 7 | 0 | 32.4% | 51.4% | 16.2% | 22.2% | 16.2% |
-| [burgmuller-op100-11](./burgmuller-op100-11/) | 29 | 8 | 0 | 51.1% | 32.6% | 16.3% | 15.6% | 14.8% |
-| [burgmuller-op100-12](./burgmuller-op100-12/) | 40 | 10 | 1 | 27.6% | 51.2% | 21.2% | 40.3% | 19.3% |
-| [burgmuller-op100-13](./burgmuller-op100-13/) | 26 | 7 | 0 | 24.8% | 66.8% | 8.4% | 64.9% | 7.9% |
-| [burgmuller-op100-14](./burgmuller-op100-14/) | 36 | 9 | 0 | 54.7% | 42.9% | 2.4% | 25.3% | 2.4% |
-| [burgmuller-op100-15](./burgmuller-op100-15/) | 95 | 27 | 5 | 45.0% | 33.9% | 21.1% | 11.8% | 18.2% |
-| [burgmuller-op100-16](./burgmuller-op100-16/) | 17 | 4 | 0 | 23.0% | 39.7% | 37.4% | 19.5% | 28.7% |
-| [burgmuller-op100-17](./burgmuller-op100-17/) | 34 | 8 | 0 | 25.2% | 52.1% | 22.7% | 25.2% | 20.2% |
-| [burgmuller-op100-18](./burgmuller-op100-18/) | 30 | 8 | 1 | 1.8% | 74.3% | 23.9% | 31.0% | 0.0% |
-| [schumann-op68-1](./schumann-op68-1/) | 24 | 7 | 1 | 55.0% | 2.1% | 42.9% | 2.1% | 36.0% |
-| [schumann-op68-2](./schumann-op68-2/) | 47 | 20 | 7 | 100.0% | 0.0% | 0.0% | 0.0% | 0.0% |
-| [schumann-op68-3](./schumann-op68-3/) | 23 | 6 | 0 | 48.9% | 16.3% | 34.8% | 16.3% | 34.8% |
-| [schumann-op68-5](./schumann-op68-5/) | 23 | 6 | 0 | 47.8% | 0.0% | 52.2% | 0.0% | 52.2% |
-| [schumann-op68-6](./schumann-op68-6/) | 31 | 8 | 3 | 69.9% | 22.6% | 7.5% | 0.0% | 7.5% |
-| [schumann-op68-7](./schumann-op68-7/) | 55 | 14 | 3 | 86.6% | 7.3% | 6.1% | 7.3% | 4.0% |
-| [schumann-op68-8](./schumann-op68-8/) | 31 | 8 | 2 | 48.0% | 39.1% | 12.8% | 6.7% | 2.2% |
-| [schumann-op68-9](./schumann-op68-9/) | 24 | 6 | 0 | 44.2% | 47.8% | 8.0% | 23.2% | 5.8% |
-| [schumann-op68-10](./schumann-op68-10/) | 19 | 5 | 0 | 40.8% | 31.6% | 27.6% | 29.6% | 4.6% |
-| [schumann-op68-11](./schumann-op68-11/) | 76 | 20 | 8 | 65.5% | 34.5% | 0.0% | 31.1% | 0.0% |
-| [schumann-op68-12](./schumann-op68-12/) | 112 | 28 | 14 | 81.5% | 16.3% | 2.2% | 14.8% | 1.3% |
-| [schumann-op68-14](./schumann-op68-14/) | 95 | 24 | 11 | 0.7% | 59.8% | 39.5% | 1.4% | 0.0% |
-| [schumann-op68-16](./schumann-op68-16/) | 47 | 11 | 1 | 39.6% | 37.4% | 23.1% | 12.6% | 17.6% |
-| [schumann-op68-36](./schumann-op68-36/) | 57 | 14 | 0 | 80.3% | 12.4% | 7.3% | 3.9% | 7.3% |
-| [tchaikovsky-op39-1](./tchaikovsky-op39-1/) | 24 | 6 | 0 | 58.9% | 16.8% | 24.2% | 16.8% | 20.0% |
-| [tchaikovsky-op39-5](./tchaikovsky-op39-5/) | 47 | 18 | 4 | 58.0% | 29.4% | 12.6% | 10.5% | 0.0% |
-| [tchaikovsky-op39-16](./tchaikovsky-op39-16/) | 32 | 8 | 1 | 49.1% | 34.2% | 16.7% | 31.6% | 16.7% |
-| [petzold-anh115](./petzold-anh115/) | 32 | 8 | 0 | 42.5% | 42.5% | 14.9% | 40.3% | 13.4% |
-| [notebook-anh131](./notebook-anh131/) | 15 | 4 | 0 | 38.8% | 44.8% | 16.4% | 32.8% | 16.4% |
-| [notebook-anh113](./notebook-anh113/) | 32 | 8 | 0 | 43.1% | 44.8% | 12.2% | 40.3% | 11.0% |
-| [notebook-anh116](./notebook-anh116/) | 40 | 10 | 2 | 49.8% | 30.4% | 19.8% | 30.4% | 19.8% |
-| [notebook-anh126](./notebook-anh126/) | 20 | 5 | 0 | 74.5% | 18.4% | 7.1% | 18.4% | 7.1% |
-| [notebook-anh117b](./notebook-anh117b/) | 16 | 4 | 0 | 53.5% | 26.8% | 19.7% | 26.8% | 19.7% |
-| [notebook-anh118](./notebook-anh118/) | 26 | 6 | 0 | 48.0% | 19.1% | 32.9% | 19.1% | 32.9% |
-| [notebook-anh119](./notebook-anh119/) | 16 | 4 | 0 | 45.1% | 46.1% | 8.8% | 46.1% | 8.8% |
-| [notebook-anh120](./notebook-anh120/) | 28 | 7 | 0 | 56.2% | 22.9% | 21.0% | 13.3% | 21.0% |
-| [notebook-anh121](./notebook-anh121/) | 24 | 6 | 0 | 60.2% | 25.8% | 14.0% | 24.7% | 14.0% |
-| [notebook-anh127](./notebook-anh127/) | 28 | 6 | 0 | 46.0% | 43.1% | 10.9% | 43.1% | 10.9% |
-| [notebook-anh128](./notebook-anh128/) | 18 | 5 | 0 | 38.7% | 57.1% | 4.2% | 57.1% | 4.2% |
-| [czerny-op821-1](./czerny-op821-1/) | 7 | 2 | 0 | 10.7% | 89.3% | 0.0% | 32.1% | 0.0% |
-| [czerny-op821-3](./czerny-op821-3/) | 7 | 2 | 0 | 1.0% | 77.5% | 21.6% | 32.4% | 0.0% |
-| [czerny-op821-4](./czerny-op821-4/) | 7 | 2 | 0 | 43.2% | 4.5% | 52.3% | 4.5% | 47.7% |
-| [czerny-op821-5](./czerny-op821-5/) | 7 | 2 | 0 | 34.0% | 59.2% | 6.8% | 59.2% | 1.0% |
-| [czerny-op821-6](./czerny-op821-6/) | 7 | 2 | 0 | 29.9% | 26.5% | 43.6% | 21.4% | 43.6% |
-| [czerny-op821-8](./czerny-op821-8/) | 7 | 2 | 0 | 11.3% | 28.3% | 60.4% | 0.0% | 60.4% |
-| [czerny-op821-12](./czerny-op821-12/) | 7 | 2 | 0 | 22.3% | 77.7% | 0.0% | 43.8% | 0.0% |
-| [czerny-op821-17](./czerny-op821-17/) | 7 | 2 | 0 | 31.7% | 65.9% | 2.4% | 65.9% | 2.4% |
-| [canon-in-d](./canon-in-d/) | 49 | 13 | 0 | 24.7% | 51.4% | 23.9% | 51.4% | 13.8% |
-| [carol-bells](./carol-bells/) | 40 | 10 | 0 | 18.1% | 81.9% | 0.0% | 69.7% | 0.0% |
-| [beethoven-woo59](./beethoven-woo59/) | 104 | 26 | 5 | 19.8% | 50.4% | 29.8% | 7.9% | 21.1% |
-| [greensleeves](./greensleeves/) | 32 | 8 | 0 | 50.9% | 14.8% | 34.3% | 14.8% | 34.3% |
-| [satie-gymnopedie-1](./satie-gymnopedie-1/) | 78 | 19 | 4 | 45.7% | 18.1% | 36.2% | 18.1% | 25.5% |
-| [happy-birthday](./happy-birthday/) | 8 | 2 | 0 | 36.0% | 64.0% | 0.0% | 20.0% | 0.0% |
-| [ode-to-joy](./ode-to-joy/) | 17 | 4 | 0 | 37.1% | 62.9% | 0.0% | 62.9% | 0.0% |
-| [bach-bwv846](./bach-bwv846/) | 34 | 8 | 0 | 0.2% | 75.6% | 24.2% | 75.6% | 0.0% |
-| [swan-lake](./swan-lake/) | 32 | 8 | 0 | 54.5% | 0.5% | 45.0% | 0.0% | 34.6% |
-| [chopin-waltz-am](./chopin-waltz-am/) | 56 | 18 | 4 | 52.3% | 38.1% | 9.6% | 35.4% | 6.9% |
+| mozart-k545-i | 72 | 19 | 1 | 17.7% | 41.2% | 41.0% | 22.3% | 25.0% |
+| petzold-anh114 | 32 | 8 | 0 | 44.9% | 47.1% | 8.0% | 46.4% | 8.0% |
+| chopin-op64-1 | 139 | 34 | 7 | 35.8% | 58.1% | 6.1% | 39.3% | 5.7% |
+| joplin-entertainer | 151 | 39 | 14 | 41.2% | 40.1% | 18.7% | 36.6% | 17.1% |
+| schumann-op68-4 | 32 | 10 | 0 | 96.9% | 3.1% | 0.0% | 3.1% | 0.0% |
+| mendelssohn-op19-6 | 46 | 12 | 0 | 47.8% | 14.9% | 37.3% | 0.7% | 20.1% |
+| burgmuller-op100-01 | 23 | 7 | 1 | 24.2% | 60.0% | 15.8% | 57.6% | 10.9% |
+| burgmuller-op100-02 | 33 | 9 | 0 | 39.3% | 35.7% | 25.0% | 32.1% | 20.7% |
+| burgmuller-op100-03 | 28 | 6 | 0 | 29.7% | 42.9% | 27.4% | 33.7% | 27.4% |
+| burgmuller-op100-04 | 29 | 8 | 0 | 29.1% | 55.2% | 15.7% | 43.0% | 3.5% |
+| burgmuller-op100-05 | 16 | 4 | 0 | 27.9% | 64.0% | 8.1% | 54.4% | 3.7% |
+| burgmuller-op100-06 | 16 | 4 | 0 | 46.4% | 33.6% | 20.0% | 30.7% | 17.1% |
+| burgmuller-op100-07 | 16 | 4 | 0 | 17.1% | 67.9% | 15.0% | 63.1% | 0.0% |
+| burgmuller-op100-08 | 16 | 4 | 0 | 23.2% | 59.1% | 17.7% | 51.8% | 13.4% |
+| burgmuller-op100-09 | 56 | 14 | 3 | 23.5% | 44.7% | 31.7% | 37.5% | 17.7% |
+| burgmuller-op100-10 | 23 | 7 | 0 | 32.4% | 51.4% | 16.2% | 22.2% | 16.2% |
+| burgmuller-op100-11 | 29 | 8 | 0 | 51.1% | 32.6% | 16.3% | 15.6% | 14.8% |
+| burgmuller-op100-12 | 40 | 10 | 1 | 27.6% | 51.2% | 21.2% | 40.3% | 19.3% |
+| burgmuller-op100-13 | 26 | 7 | 0 | 24.8% | 66.8% | 8.4% | 64.9% | 7.9% |
+| burgmuller-op100-14 | 36 | 9 | 0 | 54.7% | 42.9% | 2.4% | 25.3% | 2.4% |
+| burgmuller-op100-15 | 95 | 27 | 5 | 45.0% | 33.9% | 21.1% | 11.8% | 18.2% |
+| burgmuller-op100-16 | 17 | 4 | 0 | 23.0% | 39.7% | 37.4% | 19.5% | 28.7% |
+| burgmuller-op100-17 | 34 | 8 | 0 | 25.2% | 52.1% | 22.7% | 25.2% | 20.2% |
+| burgmuller-op100-18 | 30 | 8 | 1 | 1.8% | 74.3% | 23.9% | 31.0% | 0.0% |
+| schumann-op68-1 | 24 | 7 | 1 | 55.0% | 2.1% | 42.9% | 2.1% | 36.0% |
+| schumann-op68-2 | 47 | 20 | 7 | 100.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| schumann-op68-3 | 23 | 6 | 0 | 48.9% | 16.3% | 34.8% | 16.3% | 34.8% |
+| schumann-op68-5 | 23 | 6 | 0 | 47.8% | 0.0% | 52.2% | 0.0% | 52.2% |
+| schumann-op68-6 | 31 | 8 | 3 | 69.9% | 22.6% | 7.5% | 0.0% | 7.5% |
+| schumann-op68-7 | 55 | 14 | 3 | 86.6% | 7.3% | 6.1% | 7.3% | 4.0% |
+| schumann-op68-8 | 31 | 8 | 2 | 48.0% | 39.1% | 12.8% | 6.7% | 2.2% |
+| schumann-op68-9 | 24 | 6 | 0 | 44.2% | 47.8% | 8.0% | 23.2% | 5.8% |
+| schumann-op68-10 | 19 | 5 | 0 | 40.8% | 31.6% | 27.6% | 29.6% | 4.6% |
+| schumann-op68-11 | 76 | 20 | 8 | 65.5% | 34.5% | 0.0% | 31.1% | 0.0% |
+| schumann-op68-12 | 112 | 28 | 14 | 81.5% | 16.3% | 2.2% | 14.8% | 1.3% |
+| schumann-op68-14 | 95 | 24 | 11 | 0.7% | 59.8% | 39.5% | 1.4% | 0.0% |
+| schumann-op68-16 | 47 | 11 | 1 | 39.6% | 37.4% | 23.1% | 12.6% | 17.6% |
+| schumann-op68-36 | 57 | 14 | 0 | 80.3% | 12.4% | 7.3% | 3.9% | 7.3% |
+| tchaikovsky-op39-1 | 24 | 6 | 0 | 58.9% | 16.8% | 24.2% | 16.8% | 20.0% |
+| tchaikovsky-op39-5 | 47 | 18 | 4 | 58.0% | 29.4% | 12.6% | 10.5% | 0.0% |
+| tchaikovsky-op39-16 | 32 | 8 | 1 | 49.1% | 34.2% | 16.7% | 31.6% | 16.7% |
+| petzold-anh115 | 32 | 8 | 0 | 42.5% | 42.5% | 14.9% | 40.3% | 13.4% |
+| notebook-anh131 | 15 | 4 | 0 | 38.8% | 44.8% | 16.4% | 32.8% | 16.4% |
+| notebook-anh113 | 32 | 8 | 0 | 43.1% | 44.8% | 12.2% | 40.3% | 11.0% |
+| notebook-anh116 | 40 | 10 | 2 | 49.8% | 30.4% | 19.8% | 30.4% | 19.8% |
+| notebook-anh126 | 20 | 5 | 0 | 74.5% | 18.4% | 7.1% | 18.4% | 7.1% |
+| notebook-anh117b | 16 | 4 | 0 | 53.5% | 26.8% | 19.7% | 26.8% | 19.7% |
+| notebook-anh118 | 26 | 6 | 0 | 48.0% | 19.1% | 32.9% | 19.1% | 32.9% |
+| notebook-anh119 | 16 | 4 | 0 | 45.1% | 46.1% | 8.8% | 46.1% | 8.8% |
+| notebook-anh120 | 28 | 7 | 0 | 56.2% | 22.9% | 21.0% | 13.3% | 21.0% |
+| notebook-anh121 | 24 | 6 | 0 | 60.2% | 25.8% | 14.0% | 24.7% | 14.0% |
+| notebook-anh127 | 28 | 6 | 0 | 46.0% | 43.1% | 10.9% | 43.1% | 10.9% |
+| notebook-anh128 | 18 | 5 | 0 | 38.7% | 57.1% | 4.2% | 57.1% | 4.2% |
+| czerny-op821-1 | 7 | 2 | 0 | 10.7% | 89.3% | 0.0% | 32.1% | 0.0% |
+| czerny-op821-3 | 7 | 2 | 0 | 1.0% | 77.5% | 21.6% | 32.4% | 0.0% |
+| czerny-op821-4 | 7 | 2 | 0 | 43.2% | 4.5% | 52.3% | 4.5% | 47.7% |
+| czerny-op821-5 | 7 | 2 | 0 | 34.0% | 59.2% | 6.8% | 59.2% | 1.0% |
+| czerny-op821-6 | 7 | 2 | 0 | 29.9% | 26.5% | 43.6% | 21.4% | 43.6% |
+| czerny-op821-8 | 7 | 2 | 0 | 11.3% | 28.3% | 60.4% | 0.0% | 60.4% |
+| czerny-op821-12 | 7 | 2 | 0 | 22.3% | 77.7% | 0.0% | 43.8% | 0.0% |
+| czerny-op821-17 | 7 | 2 | 0 | 31.7% | 65.9% | 2.4% | 65.9% | 2.4% |
+| canon-in-d | 49 | 13 | 0 | 24.7% | 51.4% | 23.9% | 51.4% | 13.8% |
+| carol-bells | 40 | 10 | 0 | 18.1% | 81.9% | 0.0% | 69.7% | 0.0% |
+| beethoven-woo59 | 104 | 26 | 5 | 19.8% | 50.4% | 29.8% | 7.9% | 21.1% |
+| greensleeves | 32 | 8 | 0 | 50.9% | 14.8% | 34.3% | 14.8% | 34.3% |
+| satie-gymnopedie-1 | 78 | 19 | 4 | 45.7% | 18.1% | 36.2% | 18.1% | 25.5% |
+| happy-birthday | 8 | 2 | 0 | 36.0% | 64.0% | 0.0% | 20.0% | 0.0% |
+| ode-to-joy | 17 | 4 | 0 | 37.1% | 62.9% | 0.0% | 62.9% | 0.0% |
+| bach-bwv846 | 34 | 8 | 0 | 0.2% | 75.6% | 24.2% | 75.6% | 0.0% |
+| swan-lake | 32 | 8 | 0 | 54.5% | 0.5% | 45.0% | 0.0% | 34.6% |
+| chopin-waltz-am | 56 | 18 | 4 | 52.3% | 38.1% | 9.6% | 35.4% | 6.9% |
+
+## Generator preferences
+
+Each row blends the matching works with broader averages. Matches count works in the selected texture group and level. A zero means the estimate uses only the broader averages. See [how the profiles work](README.md#generator-preferences).
+
+| Style | Level | Matches | Shared attacks | Lower attacks per quarter | Repeated bass rhythm | Shared phrase rest |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| alberti | 1 | 3 | 30.0% | 1.174 | 52.5% | 15.8% |
+| alberti | 2 | 12 | 27.9% | 1.253 | 52.7% | 22.4% |
+| alberti | 3 | 14 | 26.3% | 1.661 | 59.8% | 9.5% |
+| waltz | 1 | 4 | 37.1% | 0.75 | 73.0% | 3.0% |
+| waltz | 2 | 1 | 35.5% | 1.012 | 66.2% | 12.7% |
+| waltz | 3 | 4 | 42.5% | 0.905 | 75.4% | 4.3% |
+| baroque | 1 | 4 | 46.2% | 0.988 | 37.5% | 4.2% |
+| baroque | 2 | 7 | 43.3% | 1.217 | 51.6% | 2.1% |
+| baroque | 3 | 3 | 47.7% | 1.361 | 44.7% | 4.9% |
+| chorale | 1 | 5 | 54.0% | 0.652 | 54.2% | 1.0% |
+| chorale | 2 | 0 | 50.9% | 0.77 | 53.7% | 3.7% |
+| chorale | 3 | 0 | 50.1% | 0.851 | 55.5% | 1.7% |
+| pop | 1 | 8 | 43.1% | 1.083 | 72.2% | 3.1% |
+| pop | 2 | 4 | 40.6% | 1.219 | 59.5% | 4.7% |
+| pop | 3 | 0 | 40.5% | 1.249 | 66.3% | 3.8% |
+| barcarolle | 1 | 1 | 44.1% | 1.366 | 60.1% | 9.5% |
+| barcarolle | 2 | 6 | 46.8% | 1.355 | 59.2% | 6.8% |
+| barcarolle | 3 | 2 | 47.8% | 1.88 | 62.0% | 4.2% |
+| blues | 1 | 2 | 64.1% | 1.392 | 47.8% | 35.3% |
+| blues | 2 | 3 | 50.6% | 1.404 | 50.2% | 42.6% |
+| blues | 3 | 3 | 46.7% | 1.652 | 60.9% | 23.4% |
 
 ## Reading references by level
 
@@ -90,74 +118,74 @@ Editorial targets for studying selected patterns at practice tempo. Whole pieces
 
 | Level | Composer or collection | Piece | Study focus | Source |
 | --- | --- | --- | --- | --- |
-| 1 | Christian Petzold (attributed) | [Minuet in G major, BWV Anh. 114](./petzold-anh114/anna-magdalena-04-a4.pdf) | Stepwise recovery after a leap | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=75) |
-| 1 | Robert Schumann | [Album for the Young, Op. 68 No. 4, Chorale](./schumann-op68-4/schumann-op68-04-choral-a4.pdf) | Shared attacks in block harmony | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=782) |
-| 1 | Friedrich Burgmüller | [La Candeur](./burgmuller-op100-01/25EF-01-a4.pdf) | Descending figures and held bass | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=202) |
-| 1 | Friedrich Burgmüller | [La Pastorale](./burgmuller-op100-03/25EF-03-a4.pdf) | Compound meter and sustained notes | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=218) |
-| 1 | Friedrich Burgmüller | [Innocence](./burgmuller-op100-05/25EF-05-a4.pdf) | Compact turns in triple time | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=214) |
-| 1 | Robert Schumann | [Album pour la jeunesse - 1.Mélodie](./schumann-op68-1/schumann-op68-01-melodie-a4.pdf) | Stepwise melody over held harmony | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=647) |
-| 1 | Robert Schumann | [Album pour la jeunesse - 2.Marche militaire](./schumann-op68-2/schumann-op68-02-marche-militaire-a4.pdf) | March pulse and dotted rhythm | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=650) |
-| 1 | Robert Schumann | [Album pour la jeunesse - 3.Chanson fredonnée](./schumann-op68-3/schumann-op68-03-chanson-fredonnee-a4.pdf) | Melody and answering figures | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=651) |
-| 1 | Robert Schumann | [Album pour la jeunesse - 5.Petite pièce](./schumann-op68-5/schumann-op68-05-petite-piece-a4.pdf) | Pickup into a short phrase | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=653) |
-| 1 | Robert Schumann | [Album pour la jeunesse - 6.Pauvre orpheline](./schumann-op68-6/schumann-op68-06-pauvre-orpheline-a4.pdf) | Paired notes and breath | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=687) |
-| 1 | Robert Schumann | [Album pour la jeunesse - 9.Chanson populaire](./schumann-op68-9/schumann-op68-09-chanson-populaire-a4.pdf) | Repeated rhythms and phrase endings | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=675) |
-| 1 | Pyotr Ilyich Tchaikovsky | [Morning Prayer](./tchaikovsky-op39-1/01MorningPrayer-a4.pdf) | Slow chord reading | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2032) |
-| 1 | Pyotr Ilyich Tchaikovsky | [Old French Song](./tchaikovsky-op39-16/16OldFrenchSong-a4.pdf) | Sustained melody and regular bass | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2080) |
-| 1 | Anna Magdalena Bach notebook (collection) | [Air, BWV Anh. 131](./notebook-anh131/air-a4.pdf) | Spaced two-voice phrases | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=767) |
-| 1 | Anna Magdalena Bach notebook (collection) | [Menuet, BWV Anh. 113](./notebook-anh113/anna-magdalena-03-a4.pdf) | Two single lines in triple time | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=74) |
-| 1 | Anna Magdalena Bach notebook (collection) | [Minuet in A minor, BWV Anh. 120](./notebook-anh120/BWV-120-a4.pdf) | Quarter-note pickup and clear pulse | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1612) |
-| 1 | Mykola Leontovych | [Carol of the Bells, easy piano](./carol-bells/Carol_of_the_Bells_easy_piano.mxl) | Short ostinato with sustained support | [MuseTrainer](https://raw.githubusercontent.com/musetrainer/library/master/scores/Carol_of_the_Bells_easy_piano.mxl) |
-| 1 | Traditional | [Greensleeves, easy piano](./greensleeves/Greensleeves_for_Piano_easy_and_beautiful.mxl) | Pickup and broken chord shapes | [MuseTrainer](https://raw.githubusercontent.com/musetrainer/library/master/scores/Greensleeves_for_Piano_easy_and_beautiful.mxl) |
-| 1 | Hill sisters (melody) | [Happy Birthday to You in C](./happy-birthday/Happy_Birthday_To_You_C_Major.mxl) | Phrase repetition and chord changes | [MuseTrainer](https://raw.githubusercontent.com/musetrainer/library/master/scores/Happy_Birthday_To_You_C_Major.mxl) |
-| 1 | Ludwig van Beethoven | [Ode to Joy, easy variation](./ode-to-joy/Ode_to_Joy_Easy_variation.mxl) | Stepwise tune over held chords | [MuseTrainer](https://raw.githubusercontent.com/musetrainer/library/master/scores/Ode_to_Joy_Easy_variation.mxl) |
-| 2 | Wolfgang Amadeus Mozart | [Sonata in C major, K. 545, I. Allegro](./mozart-k545-i/K545-1-a4.pdf) | Triadic opening and Alberti bass | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=998) |
-| 2 | Felix Mendelssohn | [Venetian Gondola Song, Op. 19 No. 6](./mendelssohn-op19-6/Lieder-ohne-Worte-Venetianisches-Gondellied-Op19-No6-a4.pdf) | Sustained melody against a rocking bass | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1679) |
-| 2 | Friedrich Burgmüller | [l'Arabesque](./burgmuller-op100-02/25EF-02-a4.pdf) | Short running figures and rests | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=203) |
-| 2 | Friedrich Burgmüller | [La Petite Réunion](./burgmuller-op100-04/25EF-04-a4.pdf) | Upper intervals in parallel motion | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=219) |
-| 2 | Friedrich Burgmüller | [Progrès](./burgmuller-op100-06/25EF-06-a4.pdf) | Moving lines between hands | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=215) |
-| 2 | Friedrich Burgmüller | [Le Courant Limpide](./burgmuller-op100-07/25EF-07-a4.pdf) | Even triplet groups | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=216) |
-| 2 | Friedrich Burgmüller | [La Gracieuse](./burgmuller-op100-08/25EF-08-a4.pdf) | Ornamented turns | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=217) |
-| 2 | Friedrich Burgmüller | [La Chasse](./burgmuller-op100-09/25EF-09-a4.pdf) | Dotted pulse and hunting calls | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=220) |
-| 2 | Friedrich Burgmüller | [Tendre Fleur](./burgmuller-op100-10/25EF-10-a4.pdf) | Light articulated figures | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=221) |
-| 2 | Friedrich Burgmüller | [La Bergeronnette](./burgmuller-op100-11/25EF-11-a4.pdf) | Short detached phrases | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=222) |
-| 2 | Friedrich Burgmüller | [Consolation](./burgmuller-op100-13/25EF-13-a4.pdf) | Singing line over accompaniment | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=224) |
-| 2 | Friedrich Burgmüller | [Douce Plainte](./burgmuller-op100-16/25EF-16-a4.pdf) | Melody and inner voices | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=228) |
-| 2 | Robert Schumann | [Album pour la jeunesse - 7.Chanson du chasseur](./schumann-op68-7/schumann-op68-07-chanson-du-chasseur-a4.pdf) | Compound pulse and pickup | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=691) |
-| 2 | Robert Schumann | [Album pour la jeunesse - 8.Le cavalier sauvage](./schumann-op68-8/schumann-op68-08-cavalier-sauvage-a4.pdf) | Alternating attacks in compound time | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=655) |
-| 2 | Robert Schumann | [Album pour la jeunesse - 10.Le gai laboureur](./schumann-op68-10/schumann-op68-10-gai-laboureur-a4.pdf) | Lower-staff melody | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=659) |
-| 2 | Robert Schumann | [Album pour la jeunesse - 14.Petite Etude](./schumann-op68-14/schumann-op68-14-petite-etude-a4.pdf) | Broken chords and hand exchange | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=786) |
-| 2 | Robert Schumann | [Album pour la jeunesse - 16.Premier chagrin](./schumann-op68-16/schumann-op68-16-premier-chagrin-a4.pdf) | Melodic hand exchange | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=676) |
-| 2 | Robert Schumann | [Album pour la jeunesse - 36.Chant de marins italiens](./schumann-op68-36/schumann-op68-36-chant-de-marins-italiens-a4.pdf) | Compound meter and two-voice motion | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=688) |
-| 2 | Pyotr Ilyich Tchaikovsky | [March of the Wooden Soldiers](./tchaikovsky-op39-5/05MarchOfTheWoodenSoldiers-a4.pdf) | Detached chord patterns | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1806) |
-| 2 | Christian Petzold (attributed) | [Minuet in G minor, BWV Anh. 115](./petzold-anh115/anna-magdalena-05-a4.pdf) | Minor-key dance phrases | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=76) |
-| 2 | Anna Magdalena Bach notebook (collection) | [Menuet, BWV Anh. 116](./notebook-anh116/anna-magdalena-07-a4.pdf) | Two-voice dance phrasing | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=77) |
-| 2 | Anna Magdalena Bach notebook (collection) | [Musette, BWV Anh. 126](./notebook-anh126/anna-magdalena-22-a4.pdf) | Alternating registers | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=79) |
-| 2 | Anna Magdalena Bach notebook (collection) | [Minuet in B-flat major, BWV Anh. 118](./notebook-anh118/BWV-118-a4.pdf) | Two-voice dance phrasing | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1014) |
-| 2 | Anna Magdalena Bach notebook (collection) | [Polonaise in G minor, BWV Anh. 119](./notebook-anh119/BWV-119-a4.pdf) | Two-voice dance phrasing | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1016) |
-| 2 | Anna Magdalena Bach notebook (collection) | [Polonaise in D minor, BWV Anh. 128](./notebook-anh128/BWV-128-a4.pdf) | Two-voice dance phrasing | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1615) |
-| 2 | Johann Pachelbel | [Canon in D, easy piano](./canon-in-d/Canon_in_D_easy.mxl) | Repeating bass and melodic variation | [MuseTrainer](https://raw.githubusercontent.com/musetrainer/library/master/scores/Canon_in_D_easy.mxl) |
-| 2 | Johann Sebastian Bach | [Prelude in C major, BWV 846](./bach-bwv846/Prelude_I_in_C_major_BWV_846_-_Well_Tempered_Clavier_First_Book.mxl) | Repeated arpeggio shapes across the staves | [MuseTrainer](https://raw.githubusercontent.com/musetrainer/library/master/scores/Prelude_I_in_C_major_BWV_846_-_Well_Tempered_Clavier_First_Book.mxl) |
-| 2 | Pyotr Ilyich Tchaikovsky | [Swan Lake, piano arrangement](./swan-lake/Swan_Lake.mxl) | Regular broken accompaniment under a sustained tune | [MuseTrainer](https://raw.githubusercontent.com/musetrainer/library/master/scores/Swan_Lake.mxl) |
-| 3 | Frédéric Chopin | [Waltz in D-flat major, Op. 64 No. 1](./chopin-op64-1/chopin_valse_op64_no1-a4.pdf) | Circling eighths and register changes | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=483) |
-| 3 | Scott Joplin | [The Entertainer](./joplin-entertainer/entertainer-a4.pdf) | Syncopation over a regular bass | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=263) |
-| 3 | Friedrich Burgmüller | [L'Adieu](./burgmuller-op100-12/25EF-12-a4.pdf) | Pickup and running triplets | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=223) |
-| 3 | Friedrich Burgmüller | [La Styrienne](./burgmuller-op100-14/25EF-14-a4.pdf) | Grace notes in a dance pulse | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=225) |
-| 3 | Friedrich Burgmüller | [Ballade](./burgmuller-op100-15/25EF-15-a4.pdf) | Rapid changes in register | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=227) |
-| 3 | Friedrich Burgmüller | [La Babillarde](./burgmuller-op100-17/25EF-17-a4.pdf) | Continuous short figures | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=229) |
-| 3 | Friedrich Burgmüller | [Inquiétude](./burgmuller-op100-18/25EF-18-a4.pdf) | Offbeat entries and rests | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=230) |
-| 3 | Robert Schumann | [Album pour la jeunesse - 11.Sicilienne](./schumann-op68-11/schumann-op68-11-sicilienne-a4.pdf) | Meter changes and pickups | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=783) |
-| 3 | Robert Schumann | [Album pour la jeunesse - 12.Le Père Fouettard](./schumann-op68-12/schumann-op68-12-Pere-Fouettard-a4.pdf) | Fast articulated patterns | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=784) |
-| 3 | Anna Magdalena Bach notebook (collection) | [Polonaise in F major, BWV Anh. 117b](./notebook-anh117b/BWV-117b-a4.pdf) | Independent subdivisions | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1015) |
-| 3 | Anna Magdalena Bach notebook (collection) | [Minuet in C minor, BWV Anh. 121](./notebook-anh121/BWV-121-a4.pdf) | Two-voice dance phrasing | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1613) |
-| 3 | Anna Magdalena Bach notebook (collection) | [March in E-flat major, BWV Anh. 127](./notebook-anh127/BWV-127-a4.pdf) | Pickup and independent dotted rhythms | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1614) |
-| 3 | Carl Czerny | [Eight-Measure Exercise, Op. 821 No. 1](./czerny-op821-1/Czerny_Op_821_No_001-a4.pdf) | Scalar turns above sparse chords | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2060) |
-| 3 | Carl Czerny | [Eight-Measure Exercise, Op. 821 No. 3](./czerny-op821-3/Czerny_Op_821_No_003-a4.pdf) | Parallel thirds | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2062) |
-| 3 | Carl Czerny | [Eight-Measure Exercise, Op. 821 No. 4](./czerny-op821-4/Czerny_Op_821_No_004-a4.pdf) | Flowing lower staff in compound time | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2063) |
-| 3 | Carl Czerny | [Eight-Measure Exercise, Op. 821 No. 5](./czerny-op821-5/Czerny_Op_821_No_005-a4.pdf) | Sixteenths against a regular pulse | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2066) |
-| 3 | Carl Czerny | [Eight-Measure Exercise, Op. 821 No. 6](./czerny-op821-6/Czerny_Op_821_No_006-a4.pdf) | Coordinated fast motion | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2067) |
-| 3 | Carl Czerny | [Eight-Measure Exercise, Op. 821 No. 8](./czerny-op821-8/Czerny_Op_821_No_008-a4.pdf) | Lower-staff passagework | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2069) |
-| 3 | Carl Czerny | [Eight-Measure Exercise, Op. 821 No. 12](./czerny-op821-12/Czerny_Op_821_No_012-a4.pdf) | Fast upper line against quarter notes | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2077) |
-| 3 | Carl Czerny | [Eight-Measure Exercise, Op. 821 No. 17](./czerny-op821-17/Czerny_Op_821_No_017-a4.pdf) | Broken figures over a steady bass | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2083) |
-| 3 | Ludwig van Beethoven | [Für Elise, WoO 59](./beethoven-woo59/Fur_Elise.mxl) | Pickup, hand exchanges and rapid episodes | [MuseTrainer](https://raw.githubusercontent.com/musetrainer/library/master/scores/Fur_Elise.mxl) |
-| 3 | Erik Satie | [Gymnopédie No. 1](./satie-gymnopedie-1/Gymnopdie_No._1__Satie.mxl) | Slow melody over wide bass-to-chord travel | [MuseTrainer](https://raw.githubusercontent.com/musetrainer/library/master/scores/Gymnopdie_No._1__Satie.mxl) |
-| 3 | Frédéric Chopin | [Waltz in A minor](./chopin-waltz-am/Waltz_in_A_MinorChopin.mxl) | Waltz leaps and ornaments | [MuseTrainer](https://raw.githubusercontent.com/musetrainer/library/master/scores/Waltz_in_A_MinorChopin.mxl) |
+| 1 | Christian Petzold (attributed) | Minuet in G major, BWV Anh. 114 | Stepwise recovery after a leap | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=75) |
+| 1 | Robert Schumann | Album for the Young, Op. 68 No. 4, Chorale | Shared attacks in block harmony | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=782) |
+| 1 | Friedrich Burgmüller | La Candeur | Descending figures and held bass | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=202) |
+| 1 | Friedrich Burgmüller | La Pastorale | Compound meter and sustained notes | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=218) |
+| 1 | Friedrich Burgmüller | Innocence | Compact turns in triple time | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=214) |
+| 1 | Robert Schumann | Album pour la jeunesse - 1.Mélodie | Stepwise melody over held harmony | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=647) |
+| 1 | Robert Schumann | Album pour la jeunesse - 2.Marche militaire | March pulse and dotted rhythm | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=650) |
+| 1 | Robert Schumann | Album pour la jeunesse - 3.Chanson fredonnée | Melody and answering figures | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=651) |
+| 1 | Robert Schumann | Album pour la jeunesse - 5.Petite pièce | Pickup into a short phrase | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=653) |
+| 1 | Robert Schumann | Album pour la jeunesse - 6.Pauvre orpheline | Paired notes and breath | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=687) |
+| 1 | Robert Schumann | Album pour la jeunesse - 9.Chanson populaire | Repeated rhythms and phrase endings | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=675) |
+| 1 | Pyotr Ilyich Tchaikovsky | Morning Prayer | Slow chord reading | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2032) |
+| 1 | Pyotr Ilyich Tchaikovsky | Old French Song | Sustained melody and regular bass | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2080) |
+| 1 | Anna Magdalena Bach notebook (collection) | Air, BWV Anh. 131 | Spaced two-voice phrases | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=767) |
+| 1 | Anna Magdalena Bach notebook (collection) | Menuet, BWV Anh. 113 | Two single lines in triple time | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=74) |
+| 1 | Anna Magdalena Bach notebook (collection) | Minuet in A minor, BWV Anh. 120 | Quarter-note pickup and clear pulse | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1612) |
+| 1 | Mykola Leontovych | Carol of the Bells, easy piano | Short ostinato with sustained support | [MuseTrainer](https://raw.githubusercontent.com/musetrainer/library/master/scores/Carol_of_the_Bells_easy_piano.mxl) |
+| 1 | Traditional | Greensleeves, easy piano | Pickup and broken chord shapes | [MuseTrainer](https://raw.githubusercontent.com/musetrainer/library/master/scores/Greensleeves_for_Piano_easy_and_beautiful.mxl) |
+| 1 | Hill sisters (melody) | Happy Birthday to You in C | Phrase repetition and chord changes | [MuseTrainer](https://raw.githubusercontent.com/musetrainer/library/master/scores/Happy_Birthday_To_You_C_Major.mxl) |
+| 1 | Ludwig van Beethoven | Ode to Joy, easy variation | Stepwise tune over held chords | [MuseTrainer](https://raw.githubusercontent.com/musetrainer/library/master/scores/Ode_to_Joy_Easy_variation.mxl) |
+| 2 | Wolfgang Amadeus Mozart | Sonata in C major, K. 545, I. Allegro | Triadic opening and Alberti bass | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=998) |
+| 2 | Felix Mendelssohn | Venetian Gondola Song, Op. 19 No. 6 | Sustained melody against a rocking bass | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1679) |
+| 2 | Friedrich Burgmüller | l'Arabesque | Short running figures and rests | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=203) |
+| 2 | Friedrich Burgmüller | La Petite Réunion | Upper intervals in parallel motion | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=219) |
+| 2 | Friedrich Burgmüller | Progrès | Moving lines between hands | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=215) |
+| 2 | Friedrich Burgmüller | Le Courant Limpide | Even triplet groups | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=216) |
+| 2 | Friedrich Burgmüller | La Gracieuse | Ornamented turns | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=217) |
+| 2 | Friedrich Burgmüller | La Chasse | Dotted pulse and hunting calls | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=220) |
+| 2 | Friedrich Burgmüller | Tendre Fleur | Light articulated figures | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=221) |
+| 2 | Friedrich Burgmüller | La Bergeronnette | Short detached phrases | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=222) |
+| 2 | Friedrich Burgmüller | Consolation | Singing line over accompaniment | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=224) |
+| 2 | Friedrich Burgmüller | Douce Plainte | Melody and inner voices | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=228) |
+| 2 | Robert Schumann | Album pour la jeunesse - 7.Chanson du chasseur | Compound pulse and pickup | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=691) |
+| 2 | Robert Schumann | Album pour la jeunesse - 8.Le cavalier sauvage | Alternating attacks in compound time | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=655) |
+| 2 | Robert Schumann | Album pour la jeunesse - 10.Le gai laboureur | Lower-staff melody | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=659) |
+| 2 | Robert Schumann | Album pour la jeunesse - 14.Petite Etude | Broken chords and hand exchange | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=786) |
+| 2 | Robert Schumann | Album pour la jeunesse - 16.Premier chagrin | Melodic hand exchange | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=676) |
+| 2 | Robert Schumann | Album pour la jeunesse - 36.Chant de marins italiens | Compound meter and two-voice motion | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=688) |
+| 2 | Pyotr Ilyich Tchaikovsky | March of the Wooden Soldiers | Detached chord patterns | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1806) |
+| 2 | Christian Petzold (attributed) | Minuet in G minor, BWV Anh. 115 | Minor-key dance phrases | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=76) |
+| 2 | Anna Magdalena Bach notebook (collection) | Menuet, BWV Anh. 116 | Two-voice dance phrasing | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=77) |
+| 2 | Anna Magdalena Bach notebook (collection) | Musette, BWV Anh. 126 | Alternating registers | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=79) |
+| 2 | Anna Magdalena Bach notebook (collection) | Minuet in B-flat major, BWV Anh. 118 | Two-voice dance phrasing | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1014) |
+| 2 | Anna Magdalena Bach notebook (collection) | Polonaise in G minor, BWV Anh. 119 | Two-voice dance phrasing | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1016) |
+| 2 | Anna Magdalena Bach notebook (collection) | Polonaise in D minor, BWV Anh. 128 | Two-voice dance phrasing | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1615) |
+| 2 | Johann Pachelbel | Canon in D, easy piano | Repeating bass and melodic variation | [MuseTrainer](https://raw.githubusercontent.com/musetrainer/library/master/scores/Canon_in_D_easy.mxl) |
+| 2 | Johann Sebastian Bach | Prelude in C major, BWV 846 | Repeated arpeggio shapes across the staves | [MuseTrainer](https://raw.githubusercontent.com/musetrainer/library/master/scores/Prelude_I_in_C_major_BWV_846_-_Well_Tempered_Clavier_First_Book.mxl) |
+| 2 | Pyotr Ilyich Tchaikovsky | Swan Lake, piano arrangement | Regular broken accompaniment under a sustained tune | [MuseTrainer](https://raw.githubusercontent.com/musetrainer/library/master/scores/Swan_Lake.mxl) |
+| 3 | Frédéric Chopin | Waltz in D-flat major, Op. 64 No. 1 | Circling eighths and register changes | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=483) |
+| 3 | Scott Joplin | The Entertainer | Syncopation over a regular bass | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=263) |
+| 3 | Friedrich Burgmüller | L'Adieu | Pickup and running triplets | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=223) |
+| 3 | Friedrich Burgmüller | La Styrienne | Grace notes in a dance pulse | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=225) |
+| 3 | Friedrich Burgmüller | Ballade | Rapid changes in register | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=227) |
+| 3 | Friedrich Burgmüller | La Babillarde | Continuous short figures | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=229) |
+| 3 | Friedrich Burgmüller | Inquiétude | Offbeat entries and rests | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=230) |
+| 3 | Robert Schumann | Album pour la jeunesse - 11.Sicilienne | Meter changes and pickups | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=783) |
+| 3 | Robert Schumann | Album pour la jeunesse - 12.Le Père Fouettard | Fast articulated patterns | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=784) |
+| 3 | Anna Magdalena Bach notebook (collection) | Polonaise in F major, BWV Anh. 117b | Independent subdivisions | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1015) |
+| 3 | Anna Magdalena Bach notebook (collection) | Minuet in C minor, BWV Anh. 121 | Two-voice dance phrasing | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1613) |
+| 3 | Anna Magdalena Bach notebook (collection) | March in E-flat major, BWV Anh. 127 | Pickup and independent dotted rhythms | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1614) |
+| 3 | Carl Czerny | Eight-Measure Exercise, Op. 821 No. 1 | Scalar turns above sparse chords | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2060) |
+| 3 | Carl Czerny | Eight-Measure Exercise, Op. 821 No. 3 | Parallel thirds | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2062) |
+| 3 | Carl Czerny | Eight-Measure Exercise, Op. 821 No. 4 | Flowing lower staff in compound time | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2063) |
+| 3 | Carl Czerny | Eight-Measure Exercise, Op. 821 No. 5 | Sixteenths against a regular pulse | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2066) |
+| 3 | Carl Czerny | Eight-Measure Exercise, Op. 821 No. 6 | Coordinated fast motion | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2067) |
+| 3 | Carl Czerny | Eight-Measure Exercise, Op. 821 No. 8 | Lower-staff passagework | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2069) |
+| 3 | Carl Czerny | Eight-Measure Exercise, Op. 821 No. 12 | Fast upper line against quarter notes | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2077) |
+| 3 | Carl Czerny | Eight-Measure Exercise, Op. 821 No. 17 | Broken figures over a steady bass | [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2083) |
+| 3 | Ludwig van Beethoven | Für Elise, WoO 59 | Pickup, hand exchanges and rapid episodes | [MuseTrainer](https://raw.githubusercontent.com/musetrainer/library/master/scores/Fur_Elise.mxl) |
+| 3 | Erik Satie | Gymnopédie No. 1 | Slow melody over wide bass-to-chord travel | [MuseTrainer](https://raw.githubusercontent.com/musetrainer/library/master/scores/Gymnopdie_No._1__Satie.mxl) |
+| 3 | Frédéric Chopin | Waltz in A minor | Waltz leaps and ornaments | [MuseTrainer](https://raw.githubusercontent.com/musetrainer/library/master/scores/Waltz_in_A_MinorChopin.mxl) |

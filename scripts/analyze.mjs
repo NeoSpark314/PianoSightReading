@@ -1,8 +1,10 @@
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseMidi } from 'midi-file';
 import { analyzeGrid, analyzeStructure } from './structure.mjs';
 import { readMusicXml } from './musicxml.mjs';
+import { buildProfiles } from './profiles.mjs';
+import { readingLimits } from './readingLimits.mjs';
 
 const root = new URL('../references/', import.meta.url);
 const catalog = JSON.parse(readFileSync(new URL('catalog.json', root)));
@@ -46,15 +48,25 @@ async function writtenStructure(bytes) {
 }
 
 const structures = [], works = [];
+// A clean checkout can validate the derived reports without redistributing editions.
+const cached = process.argv.includes('--check') &&
+  !catalog.works.some(w => w.files.some(f => existsSync(new URL(w.id + '/' + f.name, root))))
+  ? JSON.parse(readFileSync(new URL('structure.json', root))).works : null;
+if (cached) console.log('Checking derived reports using saved measures. Original scores are not installed.');
 for (const work of catalog.works) {
   const file = work.files.find(f => ['musicxml', 'xml', 'mxl'].includes(f.format))
     ?? work.files.find(f => f.format === 'midi');
   if (!file) throw Error(work.id + ': no supported score');
-  const bytes = readFileSync(new URL(work.id + '/' + file.name, root));
-  if (createHash('sha256').update(bytes).digest('hex') !== file.sha256) throw Error(work.id + ': score changed');
   try {
-    const { ppq, measures, phrases } = file.format === 'midi'
-      ? midiStructure(work, bytes) : await writtenStructure(bytes);
+    let score = cached?.find(w => w.id === work.id);
+    if (!score) {
+      const path = new URL(work.id + '/' + file.name, root);
+      if (!existsSync(path)) throw Error('Missing score. Run npm run references:download.');
+      const bytes = readFileSync(path);
+      if (createHash('sha256').update(bytes).digest('hex') !== file.sha256) throw Error('Score changed');
+      score = file.format === 'midi' ? midiStructure(work, bytes) : await writtenStructure(bytes);
+    }
+    const { ppq, measures, phrases } = score;
     const meta = { id: work.id, sha256: file.sha256, ppq, format: file.format, level: work.level };
     structures.push({ ...meta, measures, phrases });
     works.push({ ...meta, upper: extract(attacks(measures, 'upper'), ppq),
@@ -69,6 +81,11 @@ const report = { schemaVersion: 1, unitsPerQuarter: 12, works };
 const structureFile = new URL('structure.json', root);
 const structureReport = { schemaVersion: 1, works: structures };
 const summaryFile = new URL('structure.md', root);
+const profilesFile = new URL('../src/engine/styles/profiles.json', root);
+const limitsFile = new URL('../src/engine/readingLimits.json', root);
+const limits = JSON.stringify(readingLimits(structures), null, 2) + '\n';
+const estimates = buildProfiles(structures);
+const profiles = JSON.stringify(estimates, null, 2) + '\n';
 function summaryRow(label, works) {
   const bars = works.flatMap(w => w.measures.filter(b => b.complete));
   const groups = works.flatMap(w => w.phrases);
@@ -89,7 +106,15 @@ const summary = [
   '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
   summaryRow('All works', structures),
   ...[1, 2, 3].map(level => summaryRow('Level ' + level, structures.filter(w => w.level === level))),
-  ...structures.map(w => summaryRow('[' + w.id + '](./' + w.id + '/)', [w])), '',
+  ...structures.map(w => summaryRow(w.id, [w])), '',
+  '## Generator preferences', '',
+  'Each row blends the matching works with broader averages. Matches count works in the selected texture group and level. A zero means the estimate uses only the broader averages. See [how the profiles work](README.md#generator-preferences).', '',
+  '| Style | Level | Matches | Shared attacks | Lower attacks per quarter | Repeated bass rhythm | Shared phrase rest |',
+  '| --- | ---: | ---: | ---: | ---: | ---: | ---: |',
+  ...Object.entries(estimates).flatMap(([style, levels]) => Object.entries(levels).map(([level, p]) => {
+    const percent = n => (100 * n).toFixed(1) + '%';
+    return '| ' + [style, level, p.matches, percent(p.together), p.pulse, percent(p.repeat), percent(p.breath)].join(' | ') + ' |';
+  })), '',
   '## Reading references by level', '',
   'Editorial targets for studying selected patterns at practice tempo. Whole pieces may be harder. See [method](README.md#reading-levels).', '',
   '| Level | Composer or collection | Piece | Study focus | Source |',
@@ -97,11 +122,17 @@ const summary = [
   ...catalog.works.filter(w => w.level).sort((a, b) => a.level - b.level).map(w => {
     const file = w.files.find(f => f.format === 'pdf') ?? w.files[0];
     const url = file.format === 'mxl' ? w.edition.sourceDirectory + file.name : w.edition.url;
-    return '| ' + w.level + ' | ' + w.composer + ' | [' + w.title + '](./' + w.id + '/' + file.name + ') | ' + w.focus +
+    return '| ' + w.level + ' | ' + w.composer + ' | ' + w.title + ' | ' + w.focus +
       ' | [' + w.edition.publisher + '](' + url + ') |';
   }), ''
 ].join('\n');
 if (process.argv.includes('--check')) {
+  if (readFileSync(limitsFile, 'utf8').replaceAll('\r\n', '\n') !== limits) {
+    throw Error('Stale reading limits. Run npm run analyze.');
+  }
+  if (readFileSync(profilesFile, 'utf8').replaceAll('\r\n', '\n') !== profiles) {
+    throw Error('Stale style profiles. Run npm run analyze.');
+  }
   if (readFileSync(summaryFile, 'utf8').replaceAll('\r\n', '\n') !== summary) {
     throw Error('Stale structure summary. Run npm run analyze.');
   }
@@ -111,6 +142,8 @@ if (process.argv.includes('--check')) {
   const saved = JSON.parse(readFileSync(output));
   if (JSON.stringify(saved) !== JSON.stringify(report)) throw Error('Stale analysis. Run npm run analyze.');
 } else {
+  writeFileSync(limitsFile, limits);
+  writeFileSync(profilesFile, profiles);
   // Keep a single readable diff line per measure or phrase.
   const rows = items => items.map(item => '        ' + JSON.stringify(item)).join(',\n');
   const entries = structures.map(({ measures, phrases, ...meta }) => [

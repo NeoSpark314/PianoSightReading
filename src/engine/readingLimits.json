@@ -1,0 +1,29 @@
+{
+  "1": {
+    "works": 20,
+    "density": 2.3333,
+    "switches": 0,
+    "reach": 12,
+    "span": 10,
+    "recall": 0.5,
+    "leaps": 0.1282
+  },
+  "2": {
+    "works": 28,
+    "density": 3,
+    "switches": 0.5,
+    "reach": 12,
+    "span": 10,
+    "recall": 0.4375,
+    "leaps": 0.297
+  },
+  "3": {
+    "works": 23,
+    "density": 4,
+    "switches": 0.6667,
+    "reach": 14,
+    "span": 10,
+    "recall": 0.4286,
+    "leaps": 0.2283
+  }
+}

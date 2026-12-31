@@ -295,6 +295,7 @@ function realizeWaltzLhMeasure(
 ): { notes: NoteData[]; nextBassMidi: number; nextVoicing: NotePitch[] | null } {
   const { blueprint, events } = hm;
   const chordSize = difficulty === 1 ? 2 : 3;
+  const maxSpan = difficulty === 1 ? 7 : 12;
   const [bassMin, bassMax] = bassRanges[difficulty];
   const chordMin = 45;
 
@@ -306,8 +307,8 @@ function realizeWaltzLhMeasure(
 
   if (events.length === 2) {
     const b1 = chooseBassNote(events[0].chord, prevBassMidi, bassMin, bassMax, false);
-    const c1 = voiceClosePosition(events[0].chord, prevChordVoicing, chordMin, chordCeiling(b1, lhChordMax, difficulty), chordSize, false);
-    const c2 = voiceClosePosition(events[1].chord, c1, chordMin, lhChordMax, chordSize, true);
+    const c1 = voiceClosePosition(events[0].chord, prevChordVoicing, chordMin, chordCeiling(b1, lhChordMax, difficulty), chordSize, false, maxSpan);
+    const c2 = voiceClosePosition(events[1].chord, c1, chordMin, lhChordMax, chordSize, true, maxSpan);
     return {
       notes: [
         makeNote(b1, 'quarter'),
@@ -333,7 +334,8 @@ function realizeWaltzLhMeasure(
     chordMin,
     chordCeiling(bassNote, lhChordMax, difficulty),
     chordSize,
-    false
+    false,
+    maxSpan
   );
 
   if (blueprint.motivicRole === 'cadence' && blueprint.cadenceType === 'half') {

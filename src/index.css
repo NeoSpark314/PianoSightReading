@@ -423,6 +423,11 @@ html, body, #root {
   display: block;
 }
 
+/* SVG coordinates scale with the score. Clear the top of the treble clef. */
+.score-engraving .measure-number {
+  translate: 0 -18px;
+}
+
 /* Edge tap zones (leaves center ~72% unobstructed for scrolling & toolbar toggle) */
 .touch-zone-left, .touch-zone-right {
   position: fixed;

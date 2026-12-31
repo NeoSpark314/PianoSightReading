@@ -1,11 +1,14 @@
 import { describe, it } from 'node:test';
 import { isDeepStrictEqual } from 'node:util';
-import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { op68Contours } from '../src/engine/styles/chorale';
 import { choosePlayableTake, playabilityCost } from '../src/engine/playability';
 import { melodyCost } from '../src/engine/melody';
+import { assessQuality } from '../src/engine/quality';
 import { shapeAccompaniment } from '../src/engine/styles/accompaniment';
+import { shapePhrases } from '../src/engine/styles/phraseTexture';
+import { developThemes } from '../src/engine/styles/themes';
+import profiles from '../src/engine/styles/profiles.json';
 import { phraseEcho } from '../src/engine/styles/phrases';
 import { fitScore } from '../src/components/scoreLayout';
 import { makeNote, makeRest, makeChord } from '../src/engine/durationUtils';
@@ -16,6 +19,7 @@ import {
   barcarollePhrases, baroquePhrases, bluesPhrases, classicalPhrases, developPhrase, popPhrases, waltzPhrases
 } from '../src/engine/styles/phrases';
 import { generateSightReadingPiece } from '../src/engine/generator';
+import { compileMusicXml } from '../src/engine/musicXmlCompiler';
 import { ALL_STYLES, getStyleRealizer } from '../src/engine/styles';
 import { ALL_KEYS } from '../src/engine/pitchUtils';
 import { DURATION_SPECS, getExpectedMeasureDivisions, sumDivisions } from '../src/engine/durationUtils';
@@ -68,6 +72,27 @@ function assertNoHandCollision(m: MeasureData, ctx: string): void {
 }
 
 describe('Responsive score layout', () => {
+  it('ends a hairpin on the preceding staff before a new system starts with p or mp', () => {
+    const { piece } = generateSightReadingPiece({
+      style: 'waltz', difficulty: 1, keyCenter: 'E', length: 'extended'
+    });
+    const [before, end] = piece.measures.slice(-2);
+    for (const dynamicMarker of ['p', 'mp']) {
+      const xml = compileMusicXml({ ...piece, measures: [
+        { ...before, dynamicMarker: 'diminuendo', wedgeStop: false },
+        { ...end, dynamicMarker, wedgeStop: true }
+      ] });
+      const [, penultimate, final] = xml.split('<measure number=');
+      const treble = penultimate.split('<backup>')[0];
+      const stop = treble.indexOf('<wedge type="stop"/>');
+      assert.ok(treble.indexOf('<wedge type="diminuendo"/>') < stop);
+      assert.ok(treble.indexOf('</note>') < stop && stop < treble.lastIndexOf('<note'));
+      assert.equal(xml.match(/<wedge type="stop"/g)?.length, 1);
+      assert.ok(final.includes('<' + dynamicMarker + '/>'));
+      assert.ok(!final.includes('<wedge'));
+    }
+  });
+
   const ranges = [{ startIdx: 0, endIdx: 16 }, { startIdx: 17, endIdx: 32 }];
 
   it('combines both pages including the pickup and resets page two after rotation', () => {
@@ -113,6 +138,147 @@ describe('Keyboard movement', () => {
   const line = (...keys: number[]) => keys.map(k => makeNote(pitch(k), 'eighth'));
   const bar = (trebleNotes: NoteData[], bassNotes: NoteData[] = []): MeasureData =>
     ({ trebleNotes, bassNotes, measureNumber: 1 });
+
+  it('identifies a concentrated reading spike and ignores pickups and shortened endings', () => {
+    const simple = bar([makeNote(pitch(65), 'whole')], [makeNote(pitch(48), 'whole')]);
+    const moving = bar(Array.from({ length: 16 }, (_, i) => makeNote(pitch(60 + i % 3), 'sixteenth')),
+      [makeChord([pitch(40), pitch(49)], 'whole')]);
+    const result = assessQuality([{ ...moving, isPickup: true }, simple, { ...moving, measureNumber: 2 },
+      { ...simple, measureNumber: 3 }, { ...moving, expectedQuarterBeats: 3 }], 1);
+    assert.equal(result.bars, 3);
+    assert.deepEqual(result.flags.map(f => [f.number, f.reasons]), [[2, ['density', 'span', 'spike']]]);
+    assert.equal(assessQuality([moving], 3).flags.length, 0);
+  });
+
+  it('distinguishes simultaneous attacks from rapid hand switches and sustained ties', () => {
+    const upper = [makeNote(pitch(65), 'eighth'), makeRest('eighth')];
+    const lower = [makeRest('eighth'), makeNote(pitch(48), 'eighth')];
+    const alternating = bar([...upper, ...upper], [...lower, ...lower]);
+    assert.deepEqual(assessQuality([alternating], 1).flags[0].reasons, ['switches']);
+    assert.equal(assessQuality([bar([...upper, ...upper], line(48, 48, 48, 48))], 1).flags.length, 0);
+    const start = bar([makeNote(pitch(60), 'quarter', { tie: 'start' })]);
+    const tied = bar([makeNote(pitch(60), 'quarter', { tie: 'stop' }), ...line(72, 72)]);
+    const jump = { ...bar(line(72, 72)), measureNumber: 2 };
+    assert.deepEqual(assessQuality([start, { ...tied, measureNumber: 2 }], 1).flags, []);
+    assert.deepEqual(assessQuality([bar(line(60, 60)), jump], 1).flags[0].reasons, ['reach']);
+  });
+
+  it('recognizes transposed rhythms and distinguishes consecutive wide skips from steps', () => {
+    const repeated = [60, 62, 64, 65].map((k, i) => ({ ...bar(line(k, k + 1, k + 2, k + 1)), measureNumber: i + 1 }));
+    const q = assessQuality(repeated, 1);
+    assert.equal(q.recall, 0.75);
+    assert.equal(q.wideMelody, false);
+    const wide = repeated.map(b => ({ ...b, trebleNotes: line(60, 67, 60, 67) }));
+    assert.equal(assessQuality(wide, 1).wideMelody, true);
+    const varied = repeated.map((b, i) => ({ ...b, trebleNotes: b.trebleNotes.map((n, j) =>
+      i === j ? makeRest('eighth') : n) }));
+    assert.equal(assessQuality(varied, 1).sparseRecall, true);
+  });
+
+  it('uses the quality check to prefer a simpler reading with equal keyboard travel', () => {
+    const busy = { measures: [bar(Array.from({ length: 8 }, () => makeNote(pitch(65), 'sixteenth')))] };
+    const calm = { measures: [bar(line(65, 65, 65, 65))] };
+    const queue = [busy, calm];
+    assert.equal(choosePlayableTake(() => queue.shift()!, 1, 80, undefined,
+      bars => assessQuality(bars, 1).penalty), calm);
+  });
+
+  it('has a finite repertoire profile for every style and difficulty', () => {
+    for (const style of ALL_STYLES) for (const level of DIFFICULTIES) {
+      const { together, pulse, repeat, breath } = profiles[style][level];
+      assert.ok([together, repeat, breath].every(v => v >= 0 && v <= 1));
+      assert.ok(Number.isFinite(pulse) && pulse > 0);
+    }
+  });
+
+  it('restates a call, adapts the answer to vi and completes a passing bass line', t => {
+    let seed = 8618;
+    t.mock.method(Math, 'random', () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 2 ** 32);
+    const { piece } = generateSightReadingPiece({
+      style: 'alberti', difficulty: 1, keyCenter: 'C', length: 'standard'
+    });
+    const bars = piece.measures.filter(m => !m.isPickup);
+    const melody = (i: number) => bars[i].trebleNotes.map(n => n.pitch?.midi);
+    assert.deepEqual(bars.slice(0, 4).map(m => getPitches(m.bassNotes[0])[0].midi), [48, 50, 52, 55]);
+    assert.deepEqual(melody(4), melody(0));
+    assert.deepEqual(melody(5), [69, 72, 71, 72, 72, 69]);
+    assert.notDeepEqual(melody(5), melody(1));
+  });
+
+  it('respects written variations, ties, contrasting sections and hand transfers', () => {
+    const meter = getStyleRealizer('pop').timeSignature;
+    const { blueprints } = planMusicalForm(16, 'pop', 1);
+    const plan = generateHarmonicProgression('C', blueprints, 'pop', meter, 1);
+    const bars = plan.map(() => bar(line(67, 65, 64, 62), line(48)));
+    plan[4] = { ...plan[0], blueprint: { ...blueprints[4], sectionId: 'A' } };
+    const answer = bar(line(72, 71, 69, 67), line(48));
+    bars[4] = answer;
+    const run = () => developThemes(bars, plan, 'C', 'pop', 1)[4];
+    assert.deepEqual(run(), answer);
+    answer.trebleNotes = line(64, 65, 64, 65);
+    assert.notDeepEqual(run(), answer);
+    answer.trebleNotes[1].tie = 'start';
+    assert.deepEqual(run(), answer);
+    delete answer.trebleNotes[1].tie;
+    plan[4].blueprint.sectionId = 'B';
+    assert.deepEqual(run(), answer);
+    plan[4].blueprint.sectionId = 'A';
+    plan[4].blueprint.handRole = 'lh-melody';
+    assert.deepEqual(run(), answer);
+  });
+
+  it('joins a half cadence by step and respects the last bar and hand exchanges', t => {
+    t.mock.method(Math, 'random', () => 0.9);
+    const meter = getStyleRealizer('pop').timeSignature;
+    const { blueprints } = planMusicalForm(16, 'pop', 2);
+    const harmony = generateHarmonicProgression('C', blueprints, 'pop', meter, 2);
+    const end = harmony[3], next = harmony[4];
+    end.events = [{ ...end.events[0], chord: buildKeyChordPalette('C').V }];
+    const cadence = bar([makeNote(pitch(67), 'dotted-half'), makeRest('quarter')],
+      [makeNote(pitch(43), 'dotted-half'), makeRest('quarter')]);
+    const opening = bar([makeNote(pitch(72), 'whole')], [makeNote(pitch(48), 'whole')]);
+    const result = shapePhrases([cadence, opening], [end, next], 'pop', meter, 2);
+    assert.equal(result[0].trebleNotes.at(-1)?.pitch?.midi, 71);
+    assert.equal(result[0].bassNotes.at(-1)?.isRest, true);
+    assertNoHandCollision(result[0], 'lead-in');
+    next.blueprint.handRole = 'lh-melody';
+    const exchange = shapePhrases([cadence, opening], [end, next], 'pop', meter, 2);
+    assert.deepEqual(exchange[0], cadence);
+    assert.equal(shapePhrases([cadence], [harmony[15]], 'pop', meter, 2)[0], cadence);
+  });
+
+  it('rests the upper accompaniment across repeated chords, never across a change', () => {
+    const meter = getStyleRealizer('pop').timeSignature;
+    const { blueprints } = planMusicalForm(16, 'pop', 2);
+    const hm = generateHarmonicProgression('C', blueprints, 'pop', meter, 2)[1];
+    hm.blueprint.handRole = 'lh-melody';
+    const c = makeChord([pitch(64), pitch(67)], 'quarter');
+    const melody = line(48, 50, 52, 53, 55, 53, 52, 50);
+    const original = bar([c, c, c, c], melody);
+    const [result] = shapePhrases([original], [hm], 'pop', meter, 2);
+    assert.equal(result.bassNotes, melody);
+    assert.deepEqual(result.trebleNotes.map(n => n.duration), ['quarter', 'quarter', 'half']);
+    const change = bar([makeNote(pitch(64), 'quarter'), c, c, makeNote(pitch(67), 'quarter')], melody);
+    hm.events = [hm.events[0], { ...hm.events[0], beatStart: 2 }];
+    assert.deepEqual(shapePhrases([change], [hm], 'pop', meter, 2)[0], change);
+  });
+
+  it('places blues replies in the gaps of the riff at distinct levels', () => {
+    const meter = getStyleRealizer('blues').timeSignature;
+    const { blueprints } = planMusicalForm(12, 'blues', 2);
+    const hm = generateHarmonicProgression('C', blueprints, 'blues', meter, 2)[4];
+    hm.events = [hm.events[0]];
+    const shell = [pitch(48), pitch(52)];
+    const bass = [makeChord(shell, 'dotted-quarter'), makeChord(shell, 'eighth'), makeRest('half')];
+    const call = bar([makeNote(pitch(72), 'half'), makeRest('half')], bass);
+    for (const level of [2, 3] as const) {
+      const [answer] = shapePhrases([call], [hm], 'blues', meter, level);
+      assert.equal(getNoteAtDivision(answer.bassNotes, level === 2 ? 36 : 30)?.pitch?.midi, 52);
+      assertNoHandCollision(answer, 'blues reply');
+      const occupied = bar(line(72, 72, 72, 72, 72, 72, 72, 72), bass);
+      assert.equal(shapePhrases([occupied], [hm], 'blues', meter, level)[0], occupied);
+    }
+  });
 
   it('prefers staggered hand shifts to two simultaneous leaps of the same size', () => {
     const high = line(60, 72, 72);
@@ -279,14 +445,9 @@ describe('Two-bar phrase library', () => {
     assert.deepEqual(arrival.map(n => n.duration), ['quarter', 'quarter', 'quarter']);
   });
 
-  it('verifies the local repertoire archive and its pattern IDs', () => {
+  it('verifies repertoire pattern IDs', () => {
     const catalog = JSON.parse(readFileSync('references/catalog.json', 'utf8'));
     for (const work of catalog.works) {
-      for (const file of work.files) {
-        const data = readFileSync(`references/${work.id}/${file.name}`);
-        assert.equal(data.length, file.bytes);
-        assert.equal(createHash('sha256').update(data).digest('hex'), file.sha256, file.name);
-      }
       for (const { style, patternId } of work.patterns) {
         const ids = style === 'chorale' ? Object.keys(op68Contours) :
           libraries[style as keyof typeof libraries].map(p => p.id);

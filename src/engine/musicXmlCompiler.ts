@@ -449,16 +449,6 @@ export function compileMusicXml(piece: MusicPiece): string {
       xml += '      </direction>\n';
     }
 
-    // Close active hairpin wedge before new dynamic
-    if (measure.wedgeStop) {
-      xml += '      <direction placement="below">\n';
-      xml += '        <direction-type>\n';
-      xml += '          <wedge type="stop"/>\n';
-      xml += '        </direction-type>\n';
-      xml += '        <staff>1</staff>\n';
-      xml += '      </direction>\n';
-    }
-
     // Dynamic marker direction (placed between grand staves via staff 1 below)
     if (measure.dynamicMarker) {
       if (measure.dynamicMarker === 'crescendo' || measure.dynamicMarker === 'diminuendo') {
@@ -495,7 +485,18 @@ export function compileMusicXml(piece: MusicPiece): string {
 
     // Treble Notes (Voice 1, Staff 1)
     let trebleTotalDivisions = 0;
-    beamedTrebleNotes.forEach(n => {
+    // OSMD draws a wedge through its stop note. End on the preceding
+    // bar's last note so a line break cannot strand a wedge under p/mp.
+    const closeHairpin = piece.measures[idx + 1]?.wedgeStop;
+    beamedTrebleNotes.forEach((n, noteIndex) => {
+      if (closeHairpin && noteIndex === beamedTrebleNotes.length - 1) {
+        xml += '      <direction placement="below">\n';
+        xml += '        <direction-type>\n';
+        xml += '          <wedge type="stop"/>\n';
+        xml += '        </direction-type>\n';
+        xml += '        <staff>1</staff>\n';
+        xml += '      </direction>\n';
+      }
       const { divisions } = DURATION_SPECS[n.duration];
       trebleTotalDivisions += divisions;
       xml += compileNoteDataXml(

@@ -73,7 +73,8 @@ export function playabilityCost(bars: MeasureData[], level: DifficultyLevel, qua
 // harmony, break ties, or splice unrelated phrases at the bar line.
 export function choosePlayableTake<T extends { measures: MeasureData[] }>(
   realize: () => T, level: DifficultyLevel, quarterBpm: number,
-  melodyCost?: (bars: MeasureData[]) => number
+  melodyCost?: (bars: MeasureData[]) => number,
+  qualityPenalty?: (bars: MeasureData[]) => number
 ): T {
   // Limit the musical preference to a small fraction of the movement budget.
   // Preserve the same three-take ceiling regardless of the number of checks.
@@ -82,9 +83,11 @@ export function choosePlayableTake<T extends { measures: MeasureData[] }>(
   function evaluate({ measures }: T) {
     const movement = playabilityCost(measures, level, quarterBpm);
     const melody = melodyCost?.(measures) ?? 0;
+    const quality = qualityPenalty?.(measures) ?? 0;
     return {
-      cost: movement + Math.min(budget / 2, melody * 3),
-      retry: movement > budget || melody >= Math.max(2, Math.ceil(measures.length / 4))
+      cost: movement + Math.min(budget / 2, melody * 3) + Math.min(budget, quality),
+      retry: movement > budget || melody >= Math.max(2, Math.ceil(measures.length / 4)) ||
+        quality >= (level === 1 ? 1 : Math.max(2, measures.length / 4))
     };
   }
   let score = evaluate(best);

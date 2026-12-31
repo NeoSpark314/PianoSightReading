@@ -1159,6 +1159,17 @@ export const classicalStyle: StyleRealizer = {
       );
       prevLhVoicing = lhResult.nextVoicing;
 
+      // The tonic can be available in two octaves. Approach it from the
+      // last sounding bass note rather than the bottom of its entire chord.
+      if (difficulty === 1 && blueprint.isFinal && i > 0) {
+        const last = getLastPitch(measures[i - 1].bassNotes);
+        const tonic = lhResult.notes[0];
+        if (last && tonic.pitch && Math.abs(last.midi - tonic.pitch.midi) > 9) {
+          const closer = getClosestChordTone(last.midi, [tonic.pitch], lhMin, lhMax);
+          lhResult.notes = [makeNote(closer, tonic.duration)];
+        }
+      }
+
       const lhHighest = getMaxMidi(lhResult.notes);
       const dynamicRhMin = Math.max(baseRhMin, lhHighest + 2);
       const registerLift =

@@ -2,3 +2,6 @@ node_modules
 dist
 .DS_Store
 *.local
+
+# Local repertoire editions. Keep the catalog and analysis at the top level.
+/references/*/

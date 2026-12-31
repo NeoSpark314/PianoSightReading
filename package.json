@@ -5,11 +5,15 @@
   "type": "module",
   "scripts": {
     "benchmark": "node scripts/benchmark.mjs",
+    "references:download": "node scripts/references.mjs --download",
+    "references:check": "node scripts/references.mjs && node scripts/analyze.mjs --check",
     "analyze": "node scripts/analyze.mjs",
+    "quality": "node scripts/quality.mjs",
+    "audit:music": "node scripts/musical-audit.mjs",
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "test": "node scripts/run-tests.mjs && node --test tests/structure.test.mjs && node scripts/analyze.mjs --check"
+    "test": "node scripts/run-tests.mjs && node --test tests/structure.test.mjs tests/references.test.mjs && node scripts/analyze.mjs --check && node scripts/quality.mjs --check"
   },
   "dependencies": {
     "lucide-react": "^0.344.0",

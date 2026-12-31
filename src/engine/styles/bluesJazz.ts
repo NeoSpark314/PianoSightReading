@@ -552,7 +552,10 @@ function realizeBluesLhMeasure(
       sixthMidi <= lhMax ? midiToPitch(sixthMidi, keyKey, chord.quality === 'minor7') : fifth;
 
     const dyad5 = fifth ? [root, fifth] : [root];
-    const dyad6 = sixth ? [root, sixth] : dyad5;
+    // Keep the shuffle's moving top voice. Bring the thumb and little
+    // finger closer by moving the bottom note to the third on the sixth.
+    const third = getChordTonesInRange([chord.pitches[1]], root.midi + 3, root.midi + 4)[0];
+    const dyad6 = sixth ? [difficulty === 1 && third ? third : root, sixth] : dyad5;
 
     return {
       notes: [makeChord(dyad5, 'quarter'), makeChord(dyad6, 'quarter'), makeChord(dyad5, 'quarter'), makeChord(dyad6, 'quarter')],
@@ -605,7 +608,13 @@ function realizeBluesLhMeasure(
       chord.quality === 'minor7' || chord.quality === 'minor' || chord.quality === 'halfDim7';
     const topInterval = isMinorLike ? 10 : 9;
     const topMidi = Math.min(lhMax, root.midi + topInterval);
-    const beat4 = midiToPitch(topMidi, keyKey, isMinorLike);
+    // Turn the line back towards the next bass rather than making a
+    // beginner jump down an octave immediately after the high point.
+    const landing = nextHm && chooseBassNote(nextHm.chord, root.midi, lhBassMin,
+      nextHm.events.length > 1 ? 48 : 47, false);
+    const beat4 = difficulty === 1 && landing && topMidi - landing.midi > 9
+      ? third.midi - landing.midi <= 9 ? third : root
+      : midiToPitch(topMidi, keyKey, isMinorLike);
 
     return {
       notes: [makeNote(root, 'quarter'), makeNote(third, 'quarter'), makeNote(fifth, 'quarter'), makeNote(beat4, 'quarter')],
@@ -930,7 +939,7 @@ export const bluesJazzStyle: StyleRealizer = {
   tempoText: 'Moderato swing',
   tempoByDifficulty: { 1: 92, 2: 108, 3: 124 },
   timeSignature: { beats: 4, beatType: 4, name: '4/4' },
-  pedagogicalTags: ['12-Bar & 24-Bar Blues', 'Walking Bass & Shells', 'Swing Triplets & Blue Notes'],
+  pedagogicalTags: ['Blues Forms', 'Walking Bass & Shells', 'Swing Triplets & Blue Notes'],
 
   getTitlePrefix(_timeSignature: TimeSignature, barCount: number): string {
     if (barCount === 12) return '12-Bar Swing Blues';
