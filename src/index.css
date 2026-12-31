@@ -461,10 +461,13 @@ html, body, #root {
 
 .metronome button[aria-pressed=false] { background: var(--surface-subtle); }
 .metronome button[aria-pressed=true] { color: white; background: var(--accent-brass); }
-.metronome .subdivision { background: var(--surface-subtle); font: 600 0.85rem var(--font-body); }
-.metronome button:disabled { opacity: 0.3; cursor: default; }
-.metronome button:enabled:active { transform: scale(0.94); }
-.metronome output { width: 52px; text-align: center; font-size: 0.85rem; font-weight: 600; }
+.metronome .subdivision, .metronome .practice-speed {
+  background: var(--surface-subtle);
+  font: 600 0.85rem var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+.metronome .practice-speed { width: 72px; border-radius: 20px; align-content: center; }
+.metronome button:active { transform: scale(0.94); }
 .pulse-bpm { display: block; font-size: 0.67rem; font-weight: 400; color: var(--ink-secondary); }
 .metronome [role=alert] {
   position: absolute;
@@ -475,7 +478,7 @@ html, body, #root {
 }
 
 /* Keep the scrolling score entirely above the controls on narrow desks. */
-@media (max-width: 1450px) {
+@media (max-width: 1320px) {
   .sheet-music-container {
     --pulse-space: calc(56px + max(7px, env(safe-area-inset-bottom)));
     height: calc(100dvh - var(--pulse-space));

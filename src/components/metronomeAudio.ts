@@ -1,4 +1,4 @@
-export const speeds = [50, 70, 85, 100] as const;
+export const speeds = [100, 75, 50] as const;
 export type Subdivision = 1 | 2 | 3;
 
 // One full beat, including the silence. The audio device repeats it even

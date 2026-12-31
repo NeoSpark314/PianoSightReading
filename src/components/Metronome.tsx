@@ -1,11 +1,12 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { Minus, Plus, Square } from 'lucide-react';
+import { Square } from 'lucide-react';
 import type { MusicPiece } from '../engine/types';
 import { Pulse, speeds, type Subdivision } from './metronomeAudio';
 
 export function Metronome({ piece }: { piece: MusicPiece }) {
   const pulse = useRef<Pulse | null>(null);
-  const [index, setIndex] = useState(speeds.length - 1);
+  const [index, setIndex] = useState(0);
+  const nextIndex = (index + 1) % speeds.length;
   const [clicks, setClicks] = useState<Subdivision>(1);
   const [running, setRunning] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -61,15 +62,11 @@ export function Metronome({ piece }: { piece: MusicPiece }) {
             <path d="M4 21 9 3h5l5 18Z M6 16h11 M11 16l9-13 M15 7l4 3" />
           </svg>}
       </button>
-      <button type="button" aria-label="Slower" disabled={index === 0} onClick={() => setIndex(index - 1)}>
-        <Minus size={16} />
-      </button>
-      <output aria-label="Practice tempo" title={bpm + ' beats per minute'}>
-        {speeds[index]}%
+      <button type="button" className="practice-speed" title={`Change speed to ${speeds[nextIndex]}%`}
+        aria-label={`Practice speed ${speeds[index]}%, ${Math.round(bpm)} bpm. Change to ${speeds[nextIndex]}%`}
+        onClick={() => setIndex(nextIndex)}>
+        <span>{speeds[index]}%</span>
         <span className="pulse-bpm">{Math.round(bpm)} bpm</span>
-      </output>
-      <button type="button" aria-label="Faster" disabled={index === speeds.length - 1} onClick={() => setIndex(index + 1)}>
-        <Plus size={16} />
       </button>
       <button type="button" className="subdivision" title="Cycle through 1, 2 or 3 clicks per beat"
         aria-label={`Clicks per beat, currently ${clicks}`}
