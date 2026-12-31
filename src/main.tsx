@@ -18,5 +18,10 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
 
 // Offline use is optional, so the app carries on if registration fails.
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js').catch(() => {});
+  navigator.serviceWorker.register('./sw.js').then(registration => {
+    // A tablet often resumes the open app without loading it again, so look for a new version then too.
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') registration.update().catch(() => {});
+    });
+  }).catch(() => {});
 }

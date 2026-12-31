@@ -39,6 +39,7 @@ html, body, #root {
    ========================================================================== */
 
 .settings-page {
+  position: relative;
   min-height: 100vh;
   min-height: 100dvh;
   display: flex;
@@ -285,6 +286,32 @@ html, body, #root {
   font-size: 0.82rem;
   line-height: 1.5;
   max-width: 440px;
+}
+
+.settings-version {
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+}
+
+.settings-version a {
+  color: inherit;
+}
+
+/* Sits in the page's top padding, so nothing moves when it appears. */
+.update-notice {
+  position: absolute;
+  top: 0.3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 2.4rem;
+  padding: 0 1rem;
+  border: none;
+  border-radius: 1.2rem;
+  background-color: var(--accent-brass);
+  color: white;
+  font: 500 0.85rem var(--font-body);
+  white-space: nowrap;
+  cursor: pointer;
 }
 
 /* ==========================================================================
