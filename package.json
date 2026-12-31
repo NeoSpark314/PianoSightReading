@@ -16,6 +16,8 @@
     "test": "node scripts/run-tests.mjs && node --test tests/structure.test.mjs tests/references.test.mjs && node scripts/analyze.mjs --check && node scripts/quality.mjs --check"
   },
   "dependencies": {
+    "@fontsource/inter": "^6.0.2",
+    "@fontsource/playfair-display": "^6.0.2",
     "lucide-react": "^0.344.0",
     "opensheetmusicdisplay": "^1.8.8",
     "react": "^18.2.0",
